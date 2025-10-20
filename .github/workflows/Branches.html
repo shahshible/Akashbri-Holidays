@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact - Akashbari Holidays</title>
+  <style>
+    body {font-family: Arial, sans-serif; margin: 0; padding: 0;}
+    header {background:#0d1e30;color:#fff;padding:10px;text-align:center;}
+    h2 {text-align:center;margin-top:20px;}
+    .branches {display: grid;grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));gap: 1rem;padding: 2rem;}
+    .branch {background:#fff;padding:1rem;border:1px solid #ddd;border-radius:6px;box-shadow:0 2px 6px rgba(0,0,0,0.1);text-align:center;}
+    .branch h3 {margin-top:0;}
+    .branch .branch-icon {max-width:60px;margin:0 auto 10px auto;display:block;}
+    .numbers ul {list-style:none;padding:0;margin:0;}
+    .numbers li {margin:8px 0;font-size: 1rem;}
+    .numbers a {text-decoration:none;color:#0d1e30;font-weight:500;}
+    .wp-icon {width:18px;vertical-align:middle;margin-right:6px;filter: hue-rotate(90deg) saturate(200%);}
+    iframe {width:100%;height:200px;border:0;margin-top:1rem;}
+
+    /* Contact Form Styling */
+    .contact-form {padding:2rem;text-align:center;background:#f9f9f9;border-top:1px solid #ddd;}
+    .contact-form form {display:flex;flex-direction:column;gap:0.5rem;max-width:400px;margin:auto;}
+    .contact-form input,
+    .contact-form textarea,
+    .contact-form select {
+      border: 2px solid #fff7cc;
+      background: #fffef5;
+      padding: 6px;
+      border-radius: 4px;
+    }
+    .contact-form input:focus,
+    .contact-form textarea:focus,
+    .contact-form select:focus {
+      border: 2px solid #fff7cc;
+      outline: none;
+      background: #fffef5;
+      box-shadow: 0 0 5px rgba(255, 247, 204, 0.9);
+    }
+
+    /* Button Styling */
+    .btn {
+      background:#ffe044;
+      color:#0d1e30;
+      padding:0.5rem 1rem;
+      border-radius:6px;
+      text-decoration:none;
+      border:none;
+      cursor:pointer;
+      transition: all 0.2s ease;
+    }
+    .btn:hover {
+      background:#fff7cc;
+      box-shadow: 0 0 8px rgba(255, 247, 204, 0.9);
+      transform: scale(1.05);
+    }
+    .btn:active {
+      transform: scale(0.95);
+      box-shadow: 0 0 4px rgba(255, 247, 204, 0.7);
+    }
+
+    /* Popup Styling */
+    .popup {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.5);
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+    }
+    .popup-content {
+      background: #fff;
+      padding: 2rem;
+      border-radius: 10px;
+      text-align: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+      max-width: 350px;
+    }
+    .popup-content h2 { color: #0d1e30; margin-bottom: 10px; }
+    .popup-content p { margin-bottom: 15px; color:#333; }
+
+    footer {background:#0d1e30;color:#fff;text-align:center;padding:20px;}
+  </style>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+
+<style>
+  :root{ --header-h:72px; --brand-accent:#ffe044; --foot-sep:rgba(255,255,255,.14); }
+  body{ padding-top:var(--header-h) !important; }
+
+  /* ===== Fixed Header (replicated) ===== */
+  header.site-header{
+    position:fixed; inset:0 0 auto 0; height:var(--header-h); z-index: 1400;
+    display:flex; align-items:center; gap:5px; padding:20px 20px;
+    background:rgba(13,30,48,.55);
+    -webkit-backdrop-filter:saturate(120%) blur(8px);
+    backdrop-filter:saturate(120%) blur(8px);
+    border-bottom:1px solid rgba(255,255,255,.08);
+  }
+  header.site-header .head-left{display:flex;align-items:center;gap:12px}
+  header.site-header .brand{display:flex;align-items:center;gap:10px}
+  header.site-header .brand img{height:50px}
+  header.site-header .brand .name{font-weight:800;color:#dc8e07}
+
+
+  header.site-header nav{
+    position:absolute; left:50%; top:50%;
+    transform:translate(-50%,-50%);
+    display:flex; gap:8px; flex-wrap:wrap; justify-content:center;
+  }
+  header.site-header nav a{
+    background:var(--brand-accent);
+    color:#0d1e30 !important;
+    padding:.24rem .48rem;
+    border-radius:999px;
+    font-weight:800;
+    font-size:.78rem;
+    display:inline-block;
+    transition:transform .15s ease, filter .15s ease, box-shadow .15s ease;
+    white-space:nowrap;
+  }
+  nav a:hover, nav a:focus-visible{ transform:translateY(-1px); filter:brightness(.96); box-shadow:0 6px 16px rgba(13,30,48,.25); }
+
+  /* Dropdowns */
+  header.site-header .dropdown{position:relative; display:inline-flex; align-items:center}
+  header.site-header .dropdown > a.drop-toggle{ position:relative; padding-right:1.1rem; }
+  header.site-header .dropdown > a.drop-toggle::after{
+    content:"\f0d7";
+    font-family:"Font Awesome 6 Free"; font-weight:900;
+    position:absolute; right:.4rem; top:50%; transform:translateY(-50%);
+    font-size:.65rem; color:#0d1e30; transition:color .2s ease;
+  }
+  .dropdown:hover > a.drop-toggle::after{ color:var(--brand-accent); }
+  header.site-header .dropdown-menu{
+    position:absolute; top:calc(100% + 8px); left:50%; transform:translateX(-50%);
+    min-width:220px; background:#f4f0f0;
+    border-radius:12px; box-shadow:0 14px 34px rgba(13,30,48,.18);
+    border:1px solid rgba(13,30,48,.10); padding:8px; display:none; z-index:1400;
+  }
+  header.site-header .dropdown-menu a{
+    display:block; background:#fff; color:#0b1e31 !important;
+    border-radius:10px; padding:.48rem .6rem; font-weight:800; font-size:.8rem;
+    transition:background .15s ease, transform .15s ease;
+  }
+  header.site-header .dropdown-menu a:hover, .dropdown-menu a:focus-visible{ background:#8ae1c4; transform:translateX(2px); }
+  .dropdown:hover .dropdown-menu, .dropdown:focus-within .dropdown-menu{ display:block; }
+
+  /* FB circular badge */
+  .fb-badge{
+    position:fixed; top:88px; right:16px; z-index:1300;
+    width:92px; height:92px; border-radius:50%;
+    background:rgba(13,30,48,.55);
+    border:2px solid var(--brand-accent);
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px;
+    text-align:center; color:#fff; font-weight:800;
+    box-shadow:0 0 0 6px rgba(255,224,68,.18), 0 12px 26px rgba(0,0,0,.28);
+    text-shadow:0 1px 2px rgba(0,0,0,.35);
+    padding:6px;
+  }
+  .fb-badge i{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:30px; height:30px; border-radius:50%;
+    background:#1877F2; color:#fff; font-size:1rem;
+    box-shadow:0 2px 6px rgba(0,0,0,.25);
+  }
+  .fb-badge .count{max-width:72px;font-size:11px;font-weight:900;color:var(--brand-accent);line-height:1.1}
+
+  /* ===== Footer (replicated) ===== */
+  footer{background:#0d1e30;color:#fff;margin-top:24px}
+  .footer-wrap{max-width:1180px;margin:0 auto;padding:28px 20px}
+  .fgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .fcol{padding-right:18px;border-right:1px solid var(--foot-sep)}
+  .fcol:last-child{border-right:none;padding-right:0}
+  @media (max-width:900px){
+    .fgrid{grid-template-columns:repeat(2,1fr)}
+    .fcol{border-right:none;padding-right:0;border-bottom:1px solid var(--foot-sep);padding-bottom:18px;margin-bottom:18px}
+  }
+  @media (max-width:540px){.fgrid{grid-template-columns:1fr}}
+  .fcol h3{margin:0 0 12px;color:var(--brand-accent)}
+  .fcol ul{list-style:none;padding:0;margin:0}
+  .fcol li{margin:6px 0}
+  .fcol a{color:#fff;opacity:.95;transition:opacity .15s ease, transform .15s ease, filter .15s ease}
+  .fcol a:hover,.fcol a:focus-visible{opacity:1;transform:translateX(2px);filter:brightness(1.08)}
+  .footer-social{display:flex;gap:12px;align-items:center}
+  .footer-social a{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:transparent;transition:transform .15s ease, filter .15s ease}
+  .footer-social a:hover,.footer-social a:focus-visible{transform:translateY(-1px) scale(1.05);filter:brightness(1.1)}
+  .footer-social i{color:var(--brand-accent);font-size:1.2rem;filter:drop-shadow(0 0 3px rgba(255,224,68,.35))}
+  .copy{border-top:1px solid var(--foot-sep);text-align:center;padding:12px;color:#d7dbe2}
+
+  .btn{ height:38px; border:0; border-radius:8px; padding:0 .9rem; font-weight:800; background:var(--brand-accent); color:#111; cursor:pointer; transition:transform .15s ease, filter .15s ease, box-shadow .15s ease; }
+  .btn:hover,.btn:focus-visible{ transform:translateY(-1px); filter:brightness(.97); box-shadow:0 8px 18px rgba(13,30,48,.18); }
+</style>
+
+
+<style>
+  /* Page-local: smaller nav height for Branches */
+  :root{ --header-h: 60px; }
+  header.site-header{ height: var(--header-h); padding: 12px 16px; }
+  header.site-header .brand img{ height: 42px; }
+</style>
+
+
+<style>
+  /* Links only: remove underlines (preserve decorative heading underlines) */
+  a, a:visited, a:hover, a:focus, a:active,
+  a * { text-decoration: none !important; }
+  /* Preserve explicit <u> underlines, especially in headings */
+  u, h1 u, h2 u, h3 u, h4 u, h5 u, h6 u { text-decoration: underline !important; }
+</style>
+
+</head>
+<body>
+
+<header class="site-header">
+    <div class="head-left">
+      <div class="social-head">
+        <a href="https://facebook.com/akashbariholidays" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://youtube.com/@akashbariholidays" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        <a href="https://instagram.com/akashbariholidays" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+      </div>
+      <a class="brand" href="index.html">
+        <img src="images/logo.png" alt="Akashbari Holidays">
+        <span class="name">Akashbari Holidays</span>
+      </a>
+    </div>
+
+    <!-- Pill-style centered nav with dropdowns -->
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="Holidays.html">Holiday</a>
+
+      <div class="dropdown">
+        <a href="Attraction Asia_heroized_hero_fullbg_no-pagehead_fixed.html" class="drop-toggle">Attractions</a>
+        <div class="dropdown-menu">
+          <a href="Attraction First_page.html">First World</a>
+          <a href="Attraction Asia_heroized_hero_fullbg_no-pagehead_fixed.html">Asian</a>
+        </div>
+      </div>
+
+      <a href="Akashbari Health Tourism_heroized_hero_fullbg.html">Medical Tourism</a>
+
+      
+        <a href="Akashbari Global Study.html" class="drop-toggle">Study Abroad</a>
+        
+      </div>
+
+      <a href="Top operator.html">Operators</a>
+
+        <a href="Branches.html" class="drop-toggle">Contact</a>
+        
+
+      <div class="dropdown">
+        <a href="#" class="drop-toggle">Others</a>
+        <div class="dropdown-menu">
+          <a href="About.html">About</a>
+          <a href="Why Akashbari.html">Why Akashbari?</a>
+          <a href="faq_support.html">FAQ &amp; Support</a>
+          <a href="news.html">News</a>
+          <a href="careenfinal.html">Career</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+<h1 class="page-headline" style="max-width:1180px;margin: calc(var(--header-h) + 8px) auto 12px; padding: 0 20px; font-size: clamp(1.4rem, 2.4vw, 2rem); font-weight: 800; color:#0d1e30;">
+  Akashbari Holidays — Branches
+</h1>
+
+
+<a class="fb-badge" href="https://www.facebook.com/akashbariholidays/" target="_blank" aria-label="Facebook Page">
+  <i class="fab fa-facebook-f"></i><span class="count">2M+ Followers</span>
+</a>
+
+
+<h2>Our Branches</h2>
+
+<div class="branches">
+
+  <!-- Head Office -->
+  <section class="branch head-office">
+    <img src="images/logo.png" alt="Akashbari Holidays" class="branch-icon">
+    <h3>Head Office</h3>
+    <p>House -43, Road-7, Block-G,<br>Banani, Dhaka, Bangladesh</p>
+    <div class="numbers">
+      <h4>Contact Numbers:</h4>
+      <ul>
+        <li><a href="https://wa.me/8801700000001" target="_blank"><img src="images/wp.png" class="wp-icon"> +8801700000001</a></li>
+        <li><a href="https://wa.me/8801700000002" target="_blank"><img src="images/wp.png" class="wp-icon"> +8801700000002</a></li>
+        <li><a href="https://wa.me/8801700000003" target="_blank"><img src="images/wp.png" class="wp-icon"> +8801700000003</a></li>
+      </ul>
+    </div>
+    <iframe src="https://www.google.com/maps?q=House-43,Road-7,Block-G,Banani,Dhaka&output=embed"></iframe>
+  </section>
+
+  <!-- Dhanmondi Branch -->
+  <section class="branch dhanmondi">
+    <img src="images/logo.png" alt="Akashbari Holidays" class="branch-icon">
+    <h3>Dhanmondi Branch</h3>
+    <p>Sultana Tower, Level-7,<br>2 Mirpur Road, Kalabagan,<br>Dhanmondi, Dhaka-1205</p>
+    <div class="numbers">
+      <h4>Contact Numbers:</h4>
+      <ul>
+        <li><a href="https://wa.me/8801711000001" target="_blank"><img src="images/wp.png" class="wp-icon"> +8801711000001</a></li>
+        <li><a href="https://wa.me/8801711000002" target="_blank"><img src="images/wp.png" class="wp-icon"> +8801711000002</a></li>
+        <li><a href="https://wa.me/8801711000003" target="_blank"><img src="images/wp.png" class="wp-icon"> +8801711000003</a></li>
+      </ul>
+    </div>
+    <iframe src="https://www.google.com/maps?q=Sultana+Tower,Kalabagan,Dhanmondi,Dhaka&output=embed"></iframe>
+  </section>
+
+  <!-- Uttara Branch -->
+  <section class="branch uttara">
+    <img src="images/logo.png" alt="Akashbari Holidays" class="branch-icon">
+    <h3>Uttara Branch</h3>
+    <p>Shareef Auckland Center, House-11,<br>Level-7, Road-6, Sector-4,<br>Jashim Uddin, Dhaka-1230</p>
+    <div class="numbers">
+      <h4>Contact Numbers:</h4>
+      <ul>
+        <li><a href="https://wa.me/8801722000001" target="_blank"><img src="images/wp.png" class="wp-icon"> +8801722000001</a></li>
+        <li><a href="https://wa.me/8801722000002" target="_blank"><img src="images/wp.png" class="wp-icon"> +8801722000002</a></li>
+        <li><a href="https://wa.me/8801722000003" target="_blank"><img src="images/wp.png" class="wp-icon"> +8801722000003</a></li>
+      </ul>
+    </div>
+    <iframe src="https://www.google.com/maps?q=Jashim+Uddin+Road,Uttara,Dhaka&output=embed"></iframe>
+  </section>
+
+  <!-- Sylhet Branch -->
+  <section class="branch sylhet">
+    <img src="images/logo.png" alt="Akashbari Holidays" class="branch-icon">
+    <h3>Sylhet Branch</h3>
+    <p>Milon Monjil, Rasus-4,<br>East Mirabazar,<br>Near All Countries VFS,<br>Sylhet-3351</p>
+    <div class="numbers">
+      <h4>Contact Numbers:</h4>
+      <ul>
+        <li><a href="https://wa.me/8801733000001" target="_blank"><img src="images/wp.png" class="wp-icon"> +8801733000001</a></li>
+        <li><a href="https://wa.me/8801733000002" target="_blank"><img src="images/wp.png" class="wp-icon"> +8801733000002</a></li>
+        <li><a href="https://wa.me/8801733000003" target="_blank"><img src="images/wp.png" class="wp-icon"> +8801733000003</a></li>
+      </ul>
+    </div>
+    <iframe src="https://www.google.com/maps?q=East+Mirabazar,Sylhet&output=embed"></iframe>
+  </section>
+
+</div>
+
+<!-- Contact Form -->
+<section class="contact-form">
+  <h2>Send Us a Message</h2>
+  <div class="popup-box">
+    <form>
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Your Email" required>
+      <textarea placeholder="Message" rows="5" required></textarea>
+      <button type="submit" class="btn">Send</button>
+    </form>
+  </div>
+  </form>
+  <p style="margin-top:10px; font-size:0.9rem; color:#0d1e30; background:#fff7cc; padding:6px; border-radius:4px;">
+    <em>All emails are CC’d to info@akashbariholidays.com</em>
+  </p>
+</section>
+
+<!-- Thank You Popup -->
+<div id="thankYouPopup" class="popup">
+  <div class="popup-content">
+    <h2>✅ Thank You!</h2>
+    <p>Your message has been sent successfully.<br>We’ll get back to you soon.</p>
+    <button class="btn" onclick="closePopup()">Close</button>
+  </div>
+</div>
+
+<script>
+document.getElementById("contactForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+  const name = document.getElementById("cname").value;
+  const email = document.getElementById("cemail").value;
+  const message = document.getElementById("cmessage").value;
+  const branch = document.getElementById("cbranch").value;
+
+  // WhatsApp + Email placeholders
+  const branchContacts = {
+    head:      { wa: "8801700000001", email: "head@akashbariholidays.com" },
+    dhanmondi: { wa: "8801711000001", email: "dhanmondi@akashbariholidays.com" },
+    uttara:    { wa: "8801722000001", email: "uttara@akashbariholidays.com" },
+    sylhet:    { wa: "8801733000001", email: "sylhet@akashbariholidays.com" }
+  };
+
+  const contact = branchContacts[branch];
+
+  // WhatsApp message
+  const waURL = `https://wa.me/${contact.wa}?text=Message%20from%20Contact%20Form:%0AName:%20${name}%0AEmail:%20${email}%0ABranch:%20${branch}%0AMessage:%20${message}`;
+  window.open(waURL, "_blank");
+
+  // Email fallback with CC
+  const mailto = `mailto:${contact.email}?cc=info@akashbariholidays.com&subject=Message%20from%20${branch}%20branch&body=Name:%20${name}%0AEmail:%20${email}%0ABranch:%20${branch}%0AMessage:%20${message}`;
+  window.location.href = mailto;
+
+  // Show popup instead of redirect
+  const popup = document.getElementById("thankYouPopup");
+  popup.style.display = "flex";
+
+  // Auto-close after 5 seconds
+  setTimeout(() => {
+    popup.style.display = "none";
+  }, 5000);
+});
+
+function closePopup() {
+  document.getElementById("thankYouPopup").style.display = "none";
+}
+</script>
+
+<!-- Footer -->
+
+<footer>
+    <div class="footer-wrap">
+      <div class="fgrid">
+        <div class="fcol">
+          <h3>Newsletter</h3>
+          <form onsubmit="return false;" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+            <input style="height:38px;border:1px solid #d9d9d9;border-radius:8px;padding:0 .7rem;min-width:220px" type="email" placeholder="Enter your email">
+            <button class="btn">Subscribe</button>
+          </form>
+        </div>
+        <div class="fcol">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="Holidays.html">Tours</a></li>
+            <li><a href="Top operator.html">Operators</a></li>
+            <li><a href="Branches.html">Branches</a></li>
+            <li><a href="Branches.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="fcol">
+          <h3>Information</h3>
+          <ul>
+            <li><a href="#">Help</a></li>
+            <li><a href="#">Privacy</a></li>
+            <li><a href="#">Terms</a></li>
+          </ul>
+        </div>
+        <div class="fcol">
+          <h3>Follow Us</h3>
+          <div class="footer-social">
+            <a href="https://facebook.com/akashbariholidays" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://youtube.com/@akashbariholidays" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+            <a href="https://instagram.com/akashbariholidays" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="https://linkedin.com/company/akashbariholidays" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="copy">© 2025 Akashbari Holidays</div>
+    </div>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Akashbari Health Tourism — Trusted Medical Travel from Bangladesh</title>
+  <meta name="description" content="End-to-end medical travel from Bangladesh: shortlist hospitals, confirm treatment plans, arrange visas, interpreters, and recovery stays with Akashbari Health Tourism." />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --brand:#0d1e30;
+      --accent:#ffe044;
+      --green:#25d366;
+      --muted:#6b7c8c;
+      --bg:#7ea8be;          /* page background (requested) */
+      --card:#ffffff;
+      --shadow:0 8px 24px rgba(13,30,48,.08);
+      --radius:18px;
+      --radius-lg:22px;
+      --container:1180px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;font-family:Inter,system-ui,Segoe UI,Arial,sans-serif;color:#102538}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    .container{max-width:var(--container);margin:0 auto;padding:0 20px}
+
+    /* Header (menu removed; only call buttons kept) */
+    :root{
+      --brand-dark:#0d1e30;
+      --brand-accent:#ffe044;
+      --green:#25d366;
+      --container:1180px;
+      --radius:14px;
+      --shadow-sm:0 4px 14px rgba(13,30,48,.10);
+      --shadow-md:0 14px 34px rgba(13,30,48,.18);
+      --foot-sep:rgba(255,255,255,.14);
+      --bg-overlay:rgba(221, 214, 12, 0.985);
+      --header-h:72px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0}
+    body{
+      font-family:Arial,Helvetica,sans-serif;
+      
+      color:#222;
+      padding-top:var(--header-h);
+    }
+
+
+    /* ===== Fixed header ===== */
+    header{
+      position:fixed; inset:0 0 auto 0; height:var(--header-h); z-index:1200;
+      display:flex; align-items:center; gap:5px; padding:20px 20px;
+      background:rgba(13,30,48,.55);
+      -webkit-backdrop-filter:saturate(120%) blur(8px);
+      backdrop-filter:saturate(120%) blur(8px);
+      border-bottom:1px solid rgba(255,255,255,.08);
+    }
+    .head-left{display:flex;align-items:center;gap:12px}
+    .brand{display:flex;align-items:center;gap:10px}
+    .brand img{height:75px;} /* larger logo */
+    .brand .name{font-weight:800;color:#dc8e07;font-size:1.1rem;}
+
+    /* Centered navigation */
+    nav{
+      position:absolute; left:50%; top:50%;
+      transform:translate(-50%,-50%);
+      display:flex; gap:8px; flex-wrap:wrap; justify-content:center;
+      z-index:1300;
+    }
+    nav a{
+      background:var(--brand-accent);
+      color:var(--brand-dark) !important;
+      padding:.24rem .48rem;
+      border-radius:999px;
+      font-weight:800;
+      font-size:.78rem;
+      display:inline-block;
+      transition:transform .15s ease, filter .15s ease, box-shadow .15s ease;
+      white-space:nowrap;
+      box-shadow:0 0 0 rgba(0,0,0,0);
+    }
+    nav a:hover,
+    nav a:focus-visible{
+      transform:translateY(-1px);
+      filter:brightness(.96);
+      box-shadow:0 6px 16px rgba(13,30,48,.25);
+    }
+
+    .social-head{display:flex;gap:10px;margin-right:8px}
+    .social-head a{
+      color:var(--brand-accent);font-size:1rem;line-height:0;
+      transition:transform .15s ease, filter .15s ease;
+    }
+    .social-head a:hover,
+    .social-head a:focus-visible{
+      transform:translateY(-1px) scale(1.05);
+      filter:brightness(1.1);
+    }
+
+    /* ===== Dropdown styles ===== */
+    .dropdown{position:relative; display:inline-flex; align-items:center}
+    .dropdown > a.drop-toggle{ position:relative; padding-right:1.1rem; }
+    .dropdown > a.drop-toggle::after{
+      content:"\f0d7";
+      font-family:"Font Awesome 6 Free"; font-weight:900;
+      position:absolute; right:.4rem; top:50%; transform:translateY(-50%);
+      font-size:.65rem; color:var(--brand-dark);
+      transition:color .2s ease;
+    }
+    .dropdown:hover > a.drop-toggle::after{
+      color:var(--brand-accent);
+    }
+    .dropdown-menu{
+      position:absolute; top:calc(100% + 8px); left:50%; transform:translateX(-50%);
+      min-width:220px; background:#f4f0f0;
+      border-radius:12px; box-shadow:0 14px 34px rgba(13,30,48,.18);
+      border:1px solid rgba(13,30,48,.10); padding:8px; display:none; z-index:1400;
+    }
+    .dropdown-menu a{
+      display:block; background:#fff; color:#0b1e31 !important;
+      border-radius:10px; padding:.48rem .6rem; font-weight:800; font-size:.8rem;
+      transition:background .15s ease, transform .15s ease;
+    }
+    .dropdown-menu a:hover,
+    .dropdown-menu a:focus-visible{
+      background:#8ae1c4; transform:translateX(2px);
+    }
+    .dropdown:hover .dropdown-menu,
+    .dropdown:focus-within .dropdown-menu{ display:block; }
+
+    /* ===== FB badge ===== */
+    .fb-badge{
+      position:fixed; top:88px; right:16px; z-index:1100;
+      width:92px; height:92px; border-radius:50%;
+      background:rgba(13,30,48,.55);
+      border:2px solid var(--brand-accent);
+      display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px;
+      text-align:center; color:#fff; font-weight:800;
+      box-shadow:0 0 0 6px rgba(255,224,68,.18), 0 12px 26px rgba(0,0,0,.28);
+      text-shadow:0 1px 2px rgba(0,0,0,.35);
+      padding:6px;
+      transition:transform .15s ease, filter .15s ease;
+    }
+    .fb-badge:hover,
+    .fb-badge:focus-visible{
+      transform:translateY(-2px);
+      filter:brightness(1.05);
+    }
+    .fb-badge i{
+      display:inline-flex; align-items:center; justify-content:center;
+      width:30px; height:30px; border-radius:50%;
+      background:#1877F2;
+      color:#fff; font-size:1rem;
+      box-shadow:0 2px 6px rgba(0,0,0,.25);
+    }
+    .fb-badge .count{
+      display:inline-block; max-width:72px;
+      font-size:11px; font-weight:900; color:var(--brand-accent);
+      white-space:normal; line-height:1.1;
+    }
+    .hero{position:relative;margin-top:74px}
+    .slider{
+      position:relative;
+      height:60vh;            /* baseline; JS will adjust to fit hero-card */
+      min-height:480px;
+      border-radius:0 0 var(--radius-lg) var(--radius-lg);
+      overflow:hidden;
+       /* Use a proper CSS background image (no HTML inside CSS). Fallback image kept local */
+    background:
+      linear-gradient(180deg, rgba(0,0,0,.45), rgba(0,0,0,.35)),
+      url("images/Hospital bed.jpg");
+    background-size:cover; background-position:center;
+      
+    }
+    .slide{position:absolute;inset:0;opacity:0;transition:opacity .8s ease}
+    .slide.active{opacity:1}
+    .slide img{width:100%;height:100%;object-fit:cover;filter:brightness(.72)}
+    .hero-overlay{
+      position:absolute; inset:0; display:grid; place-items:center; pointer-events:none;
+      padding:24px; padding-left:0;      /* allow hero-card to touch left edge */
+      justify-items:start;               /* move hero-card to left border */
+    }
+    .hero-card{
+      pointer-events:auto; width:min(940px,92vw);
+      background:rgba(255,255,255,.72); backdrop-filter:blur(12px);
+      border:1px solid rgba(255,255,255,.6); border-radius:24px; box-shadow:var(--shadow);
+      padding:22px; margin-left:0
+    }
+    .hero-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .hero-brand{display:flex;align-items:center;gap:12px}
+    .hero-brand img{width:56px;height:56px;border-radius:14px}
+    .hero-brand .title{font-weight:800;font-size:22px;color:#0b1c2b}
+    .badge{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;background:#fff;border-radius:999px;border:1px solid #e6eef7;font-weight:700}
+    .badge span{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--green)}
+    .hero-pills{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+    .pill{background:#fff;border:1px solid #e6eef7;border-radius:999px;padding:10px 14px;font-weight:700;color:#163047}
+
+    .hero-grid{display:grid;grid-template-columns:1.6fr .9fr;gap:16px;margin-top:14px}
+
+    /* Search form (compact + requested inner color) */
+    .search{
+      display:grid;grid-template-columns:1fr 1fr 1fr auto;
+      gap:8px;
+      padding:6px 8px;
+      background:#f6f0ed;          /* inner form color */
+      border:1px solid #e6dfdb;
+      border-radius:16px;
+    }
+    .search .field{display:flex;flex-direction:column;gap:4px}
+    .search label{font-size:11px;color:#627488;font-weight:700}
+    .search input, .search select{
+      padding:8px 10px;height:38px;line-height:38px;border-radius:10px;
+      border:1px solid #d9d2cd;background:#fff;font-weight:600
+    }
+    .search .go{
+      padding:8px 12px;height:38px;line-height:38px;border-radius:10px;
+      background:var(--brand);color:#fff;font-weight:800;border:none;cursor:pointer
+    }
+
+    .hero-side{background:#0f2235;border:1px solid rgba(255,255,255,.08);border-radius:16px;color:#eaf2fb;padding:14px}
+    .hero-side h3{margin:0 0 8px;font-size:16px}
+    .hero-side .row{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-top:1px dashed rgba(255,255,255,.12)}
+    .hero-side .row:first-child{border-top:none}
+    .hero-actions{display:flex;gap:10px;margin-top:12px}
+    .btn-call{background:var(--green);color:#062512;border:none;padding:12px 14px;border-radius:12px;font-weight:800;cursor:pointer}
+    .btn-callnow{background:#fff;color:#0b1c2b;border:1px solid #e3edf6;padding:12px 14px;border-radius:12px;font-weight:800;cursor:pointer}
+    .fb-badge{position:absolute; right:22px; bottom:-26px; width:56px; height:56px; border-radius:50%; background:#1877f2; display:grid; place-items:center; color:#fff; font-weight:900; box-shadow:var(--shadow)}
+
+    /* Sections */
+    .section{padding:48px 0}
+    .section-head{display:flex;align-items:end;justify-content:space-between;margin-bottom:18px}
+    .section-head .eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--green);color:#072012;padding:6px 12px;border-radius:999px;font-weight:800}
+    .section-head h2{margin:10px 0 0;font-size:28px;color:#0b1c2b;letter-spacing:.2px}
+    .view-all{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;background:#fff;border:1px solid #e6eef7;border-radius:12px;font-weight:800;color:#163047}
+
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .card{background:var(--card); border:1px solid #e9f0f7; border-radius:16px; overflow:hidden; box-shadow:var(--shadow)}
+    .card .thumb{height:180px;overflow:hidden}
+    .card .thumb img{width:100%;height:100%;object-fit:cover}
+    .card .body{padding:14px}
+    .meta{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px}
+    .chip{background:#f1f6fb;color:#33556f;border:1px solid #e2edf6;border-radius:999px;padding:6px 10px;font-weight:700;font-size:12px}
+    .small{color:#6a7b8e;font-weight:600;font-size:13px}
+
+    /* ====== Top Operators: 200x200 full-bleed cards ====== */
+    .section-ops{padding:40px 0}
+    .section-ops .section-head{margin-bottom:14px}
+    .ops-grid{display:grid;grid-template-columns:repeat(auto-fill,200px);gap:14px;justify-content:center}
+    .op{
+      width:200px;height:200px;background:#fff;border:1px solid #e6eef7;border-radius:16px;box-shadow:var(--shadow);
+      position:relative; padding:0; overflow:hidden; text-align:left;
+    }
+    .op img{
+      position:absolute; inset:0; width:100%; height:100%; object-fit:cover; border-radius:16px;
+    }
+    .op::after{
+      content:""; position:absolute; inset:0;
+      background:linear-gradient(to top, rgba(0,0,0,.6) 28%, rgba(0,0,0,0) 70%);
+      border-radius:16px;
+    }
+    .op-info{
+      position:absolute; left:10px; right:10px; bottom:56px; margin:0; gap:2px;
+      display:flex; flex-direction:column; align-items:flex-start; color:#fff;
+    }
+    .op-info strong{font-size:14px; line-height:1.15}
+    .op-info .small{font-size:12px; opacity:.9}
+    .op-actions{position:absolute; left:10px; right:10px; bottom:10px; margin:0}
+    .wa-btn{
+      display:inline-flex;justify-content:center;align-items:center;gap:8px;width:100%;
+      padding:10px 12px;border-radius:10px;background:var(--green);color:#062512;font-weight:800;font-size:12px;
+      text-decoration:none;border:1px solid rgba(0,0,0,.04);box-shadow:0 8px 20px rgba(37,211,102,.20);
+    }
+
+    /* Branches */
+    .branches{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+    .branch{background:#fff;border:1px solid #e6eef7;border-radius:14px;padding:14px;box-shadow:var(--shadow)}
+    .branch .title{font-weight:800}
+    .addr{margin-top:8px; font-size:13px; color:#415568; line-height:1.4}
+    .addr address{font-style:normal}
+    .addr .label{display:inline-block; font-weight:700; margin-right:6px; color:#0b1c2b}
+
+    /* Footer */
+    footer{background:#0d1e30;color:#fff;margin-top:40px}
+  .footer-wrap{max-width:var(--container);margin:0 auto;padding:28px 20px}
+  .fgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .fcol{padding-right:18px;border-right:1px solid var(--foot-sep)}
+  .fcol:last-child{border-right:none;padding-right:0}
+  @media (max-width:900px){
+    .fgrid{grid-template-columns:repeat(2,1fr)}
+    .fcol{border-right:none;padding-right:0;border-bottom:1px solid var(--foot-sep);padding-bottom:18px;margin-bottom:18px}
+    .fcol:last-child{border-bottom:none;margin-bottom:0}
+  }
+  @media (max-width:540px){.fgrid{grid-template-columns:1fr}}
+  .fcol h3{margin:0 0 12px;color:var(--brand-accent)}
+  .fcol ul{list-style:none;padding:0;margin:0}
+  .fcol li{margin:6px 0}
+
+  /* Footer links hover (no underline) */
+  .fcol a{
+    color:#fff; opacity:.95;
+    transition:opacity .15s ease, transform .15s ease, filter .15s ease;
+  }
+  .fcol a:hover,
+  .fcol a:focus-visible{
+    opacity:1;
+    transform:translateX(2px);
+    filter:brightness(1.08);
+  }
+
+  .footer-social{display:flex;gap:12px;align-items:center}
+  .footer-social a{
+    display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:transparent;
+    transition:transform .15s ease, filter .15s ease;
+  }
+  .footer-social a:hover,
+  .footer-social a:focus-visible{
+    transform:translateY(-1px) scale(1.05);
+    filter:brightness(1.1);
+  }
+  .footer-social i{color:var(--brand-accent);font-size:1.2rem;filter:drop-shadow(0 0 3px rgba(255,224,68,.35))}
+  .copy{border-top:1px solid var(--foot-sep);text-align:center;padding:12px;color:#d7dbe2}
+
+
+    /* Floating WhatsApp bubble */
+    .wa-bubble{
+      position:fixed; right:18px; bottom:18px; width:58px; height:58px;
+      background:var(--green); border-radius:50%; display:grid; place-items:center;
+      box-shadow:0 12px 30px rgba(37,211,102,.35); z-index:60;
+      transition:transform .2s ease, box-shadow .2s ease;
+    }
+    .wa-bubble:hover{ transform:translateY(-2px); box-shadow:0 16px 36px rgba(37,211,102,.45); }
+    .wa-bubble svg{ width:28px; height:28px; fill:#062512 }
+    .wa-pulse{
+      position:fixed; right:18px; bottom:18px; width:58px; height:58px; border-radius:50%;
+      pointer-events:none; z-index:59; box-shadow:0 0 0 0 rgba(37,211,102,.5); animation:pulse 2s infinite;
+    }
+    @keyframes pulse{
+      0%{box-shadow:0 0 0 0 rgba(37,211,102,.35)}
+      70%{box-shadow:0 0 0 18px rgba(37,211,102,0)}
+      100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}
+    }
+
+    /* Responsive */
+    @media (max-width:1100px){ .branches{grid-template-columns:repeat(3,1fr)} }
+    @media (max-width:900px){
+      .hero-grid{grid-template-columns:1fr}
+      .search{grid-template-columns:1fr 1fr}
+      .slider{height:56vh}
+      .grid{grid-template-columns:1fr 1fr}
+    }
+    @media (max-width:640px){
+      .search{grid-template-columns:1fr}
+      .grid{grid-template-columns:1fr}
+      .branches{grid-template-columns:repeat(2,1fr)}
+      .footer .cols{grid-template-columns:1fr 1fr}
+      .hero-card{padding:16px}
+      /* re-center hero-card on mobile */
+      .hero-overlay{ justify-items:center; padding-left:24px; }
+    }
+    @media (max-height:720px){
+      .slider{ height:auto; min-height:unset; }
+    }
+  </style>
+
+<style>
+  :root{ --header-h:72px; --brand-accent:#ffe044; --foot-sep:rgba(255,255,255,.14); }
+  body{ padding-top:var(--header-h) !important; }
+
+  /* ===== Fixed Header (standardized) ===== */
+  header.site-header{
+    position:fixed; inset:0 0 auto 0; height:var(--header-h); z-index: 1400;
+    display:flex; align-items:center; gap:5px; padding:20px 20px;
+    background:rgba(13,30,48,.55);
+    -webkit-backdrop-filter:saturate(120%) blur(8px);
+    backdrop-filter:saturate(120%) blur(8px);
+    border-bottom:1px solid rgba(255,255,255,.08);
+  }
+  header.site-header .head-left{display:flex;align-items:center;gap:12px}
+  header.site-header .brand{display:flex;align-items:center;gap:10px}
+  header.site-header .brand img{height:50px}
+  header.site-header .brand .name{font-weight:800;color:#dc8e07}
+
+
+  header.site-header nav{
+    position:absolute; left:50%; top:50%;
+    transform:translate(-50%,-50%);
+    display:flex; gap:8px; flex-wrap:wrap; justify-content:center;
+    z-index:1500;
+  }
+  header.site-header nav a{
+    background:var(--brand-accent);
+    color:#0d1e30 !important;
+    padding:.24rem .48rem;
+    border-radius:999px;
+    font-weight:800;
+    font-size:.78rem;
+    display:inline-block;
+    transition:transform .15s ease, filter .15s ease, box-shadow .15s ease;
+    white-space:nowrap;
+  }
+  nav a:hover, nav a:focus-visible{ transform:translateY(-1px); filter:brightness(.96); box-shadow:0 6px 16px rgba(13,30,48,.25); }
+
+  /* Dropdowns */
+  header.site-header .dropdown{position:relative; display:inline-flex; align-items:center}
+  header.site-header .dropdown > a.drop-toggle{ position:relative; padding-right:1.1rem; }
+  header.site-header .dropdown > a.drop-toggle::after{
+    content:"\f0d7";
+    font-family:"Font Awesome 6 Free"; font-weight:900;
+    position:absolute; right:.4rem; top:50%; transform:translateY(-50%);
+    font-size:.65rem; color:#0d1e30; transition:color .2s ease;
+  }
+  .dropdown:hover > a.drop-toggle::after{ color:var(--brand-accent); }
+  header.site-header .dropdown-menu{
+    position:absolute; top:calc(100% + 8px); left:50%; transform:translateX(-50%);
+    min-width:220px; background:#f4f0f0;
+    border-radius:12px; box-shadow:0 14px 34px rgba(13,30,48,.18);
+    border:1px solid rgba(13,30,48,.10); padding:8px; display:none; z-index:1600;
+  }
+  header.site-header .dropdown-menu a{
+    display:block; background:#fff; color:#0b1e31 !important;
+    border-radius:10px; padding:.48rem .6rem; font-weight:800; font-size:.8rem;
+    transition:background .15s ease, transform .15s ease;
+  }
+  header.site-header .dropdown-menu a:hover, .dropdown-menu a:focus-visible{ background:#8ae1c4; transform:translateX(2px); }
+  .dropdown:hover .dropdown-menu, .dropdown:focus-within .dropdown-menu{ display:block; }
+
+  /* FB circular badge */
+  .fb-badge{
+    position:fixed; top:88px; right:16px; z-index:1300;
+    width:92px; height:92px; border-radius:50%;
+    background:rgba(13,30,48,.55);
+    border:2px solid var(--brand-accent);
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px;
+    text-align:center; color:#fff; font-weight:800;
+    box-shadow:0 0 0 6px rgba(255,224,68,.18), 0 12px 26px rgba(0,0,0,.28);
+    text-shadow:0 1px 2px rgba(0,0,0,.35);
+    padding:6px;
+  }
+  .fb-badge i{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:30px; height:30px; border-radius:50%;
+    background:#1877F2; color:#fff; font-size:1rem;
+    box-shadow:0 2px 6px rgba(0,0,0,.25);
+  }
+  .fb-badge .count{max-width:72px;font-size:11px;font-weight:900;color:var(--brand-accent);line-height:1.1}
+
+  /* ===== Footer (standardized) ===== */
+  footer{background:#0d1e30;color:#fff;margin-top:24px}
+  .footer-wrap{max-width:1180px;margin:0 auto;padding:28px 20px}
+  .fgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .fcol{padding-right:18px;border-right:1px solid var(--foot-sep)}
+  .fcol:last-child{border-right:none;padding-right:0}
+  @media (max-width:900px){
+    .fgrid{grid-template-columns:repeat(2,1fr)}
+    .fcol{border-right:none;padding-right:0;border-bottom:1px solid var(--foot-sep);padding-bottom:18px;margin-bottom:18px}
+  }
+  @media (max-width:540px){.fgrid{grid-template-columns:1fr}}
+  .fcol h3{margin:0 0 12px;color:var(--brand-accent)}
+  .fcol ul{list-style:none;padding:0;margin:0}
+  .fcol li{margin:6px 0}
+  .fcol a{color:#fff;opacity:.95;transition:opacity .15s ease, transform .15s ease, filter .15s ease}
+  .fcol a:hover,.fcol a:focus-visible{opacity:1;transform:translateX(2px);filter:brightness(1.08)}
+  .footer-social{display:flex;gap:12px;align-items:center}
+  .footer-social a{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:transparent;transition:transform .15s ease, filter .15s ease}
+  .footer-social a:hover,.footer-social a:focus-visible{transform:translateY(-1px) scale(1.05);filter:brightness(1.1)}
+  .footer-social i{color:var(--brand-accent);font-size:1.2rem;filter:drop-shadow(0 0 3px rgba(255,224,68,.35))}
+  .copy{border-top:1px solid var(--foot-sep);text-align:center;padding:12px;color:#d7dbe2}
+  .btn{ height:38px; border:0; border-radius:8px; padding:0 .9rem; font-weight:800; background:var(--brand-accent); color:#111; cursor:pointer; transition:transform .15s ease, filter .15s ease, box-shadow .15s ease; }
+  .btn:hover,.btn:focus-visible{ transform:translateY(-1px); filter:brightness(.97); box-shadow:0 8px 18px rgba(13,30,48,.18); }
+</style>
+
+
+<style>
+  /* Remove underline ONLY in header, footer, and FB badge */
+  header.site-header a,
+  header.site-header nav a,
+  header.site-header .social-head a,
+  a.fb-badge,
+  a.fb-badge i,
+  footer .fcol a,
+  footer .footer-social a{
+    text-decoration: none !important;
+  }
+  header.site-header a:hover,
+  header.site-header a:focus-visible,
+  a.fb-badge:hover,
+  a.fb-badge:focus-visible,
+  footer .fcol a:hover,
+  footer .fcol a:focus-visible,
+  footer .footer-social a:hover,
+  footer .footer-social a:focus-visible{
+    text-decoration: none !important;
+  }
+</style>
+
+
+<style>
+  /* Fix: prevent hero overlay from covering eyebrow bars */
+  .hero{ overflow: hidden; }
+  .hero-overlay{ z-index: 0; }
+  .eyebrow{ position: relative; z-index: 5; }
+</style>
+
+
+<style>
+  /* Lift hero aside so its lower part stays visible */
+  .hero aside.hero-aside,
+  aside.hero-aside{
+    position: relative;
+    transform: translateY(-12%);
+  }
+  @media (max-width: 720px){
+    .hero aside.hero-aside,
+    aside.hero-aside{
+      transform: translateY(-8%);
+    }
+  }
+</style>
+
+
+<style>
+  /* Ensure overlays don't block clicks */
+  .hero-overlay, .page-overlay { pointer-events: none; }
+  /* Make WA anchors reliably clickable */
+  a[href*="wa.me"]{
+    position: relative;
+    z-index: 10;
+    pointer-events: auto !important;
+  }
+</style>
+
+
+<style>
+  /* Corrected selector: move hero aside up for visibility */
+  .hero aside.hero-side,
+  aside.hero-side{
+    position: relative;
+    transform: translateY(-12%) !important;
+  }
+  @media (max-width: 720px){
+    .hero aside.hero-side,
+    aside.hero-side{
+      transform: translateY(-8%) !important;
+    }
+  }
+</style>
+
+
+<style>
+  /* Remove underline from all Call buttons/links */
+  a[href^="tel:"],
+  a[href^="tel:"] *,
+  a[aria-label^="Call"],
+  a[aria-label^="Call"] * {
+    text-decoration: none !important;
+  }
+  a[href^="tel:"]:hover,
+  a[href^="tel:"]:focus-visible,
+  a[aria-label^="Call"]:hover,
+  a[aria-label^="Call"]:focus-visible,
+  a[href^="tel:"] *:hover,
+  a[href^="tel:"] *:focus-visible,
+  a[aria-label^="Call"] *:hover,
+  a[aria-label^="Call"] *:focus-visible {
+    text-decoration: none !important;
+  }
+</style>
+
+
+<style>
+  /* Links only: remove underlines (preserve decorative heading underlines) */
+  a, a:visited, a:hover, a:focus, a:active,
+  a * { text-decoration: none !important; }
+  /* Preserve explicit <u> underlines, especially in headings */
+  u, h1 u, h2 u, h3 u, h4 u, h5 u, h6 u { text-decoration: underline !important; }
+</style>
+
+
+<style>
+  /* === Auto hero header (scoped) === */
+  .page-hero{position:relative;background:#f4f7fb;border-bottom:1px solid rgba(13,30,48,.08);color:#0d1e30;overflow:hidden}
+  .page-hero .wrap{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1.2fr .8fr;gap:18px;align-items:center;padding:calc(var(--header-h,72px) + 12px) 20px 24px}
+  .page-hero .eyebrow{display:inline-block;font-weight:800;font-size:.9rem;color:#0b6b4f;background:#c9f2e4;padding:.22rem .5rem;border-radius:.5rem;margin-bottom:8px}
+  .page-hero h1{margin:0 0 8px;font-size:clamp(1.6rem,2.8vw,2.4rem);font-weight:900;letter-spacing:-.02em}
+  .page-hero p.subcopy{margin:6px 0 0;opacity:.9;max-width:60ch}
+  .page-hero .hero-media{min-height:200px;border-radius:16px;overflow:hidden;box-shadow:0 12px 28px rgba(13,30,48,.12);background-position:center;background-size:cover;background-repeat:no-repeat}
+  @media (max-width:840px){.page-hero .wrap{grid-template-columns:1fr;padding-bottom:18px}.page-hero .hero-media{min-height:180px}}
+</style>
+
+
+<style>
+  /* Full-width hero background slideshow */
+  .page-hero{ position:relative; background:#111; color:#fff; }
+  .page-hero .wrap{ position:relative; z-index:2; }
+  .page-hero .bg-layer{ position:absolute; inset:0; background-size:cover; background-position:center; opacity:0; transition:opacity .9s ease; z-index:0; }
+  .page-hero .bg-layer.show{ opacity:1; }
+  .page-hero::after{
+    content:""; position:absolute; inset:0; z-index:1;
+    background:linear-gradient(180deg, rgba(0,0,0,.45) 0%, rgba(0,0,0,.35) 45%, rgba(0,0,0,.35) 100%);
+    pointer-events:none;
+  }
+</style>
+
+</head>
+<body>
+
+<header class="site-header">
+    <div class="head-left">
+      <div class="social-head">
+        <a href="https://facebook.com/akashbariholidays" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://youtube.com/@akashbariholidays" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        <a href="https://instagram.com/akashbariholidays" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+      </div>
+      <a class="brand" href="index.html">
+        <img src="images/logo.png" alt="Akashbari Holidays">
+        <span class="name">Akashbari Holidays</span>
+      </a>
+    </div>
+
+    <!-- Pill-style centered nav with dropdowns -->
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="Holidays.html">Holiday</a>
+
+      <div class="dropdown">
+        <a href="Attraction Asia_heroized_hero_fullbg_no-pagehead_fixed.html" class="drop-toggle">Attractions</a>
+        <div class="dropdown-menu">
+          <a href="Attraction First_page.html">First World</a>
+          <a href="Attraction Asia_heroized_hero_fullbg_no-pagehead_fixed.html">Asian</a>
+        </div>
+      </div>
+
+      <a href="Akashbari Health Tourism_heroized_hero_fullbg.html">Medical Tourism</a>
+
+      
+        <a href="Akashbari Global Study.html" class="drop-toggle">Study Abroad</a>
+        
+      </div>
+
+      <a href="Top operator.html">Operators</a>
+
+        <a href="Branches.html" class="drop-toggle">Contact</a>
+        
+
+      <div class="dropdown">
+        <a href="#" class="drop-toggle">Others</a>
+        <div class="dropdown-menu">
+          <a href="About.html">About</a>
+          <a href="Why Akashbari.html">Why Akashbari?</a>
+          <a href="faq_support.html">FAQ &amp; Support</a>
+          <a href="news.html">News</a>
+          <a href="careenfinal.html">Career</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+<section class="page-hero" data-hero="Akashbari Health Tourism">
+
+<script>
+  (function(){
+    try{
+      var hero = document.querySelector('.page-hero');
+      if(!hero) return;
+      // Create two layers for crossfade
+      var a = document.createElement('div'); a.className = 'bg-layer show';
+      var b = document.createElement('div'); b.className = 'bg-layer';
+      hero.prepend(b); hero.prepend(a);
+
+  // Use local slide image(s). Ensure images/slide5.jpg exists.
+  var imgs = [ 'images/cardiac Bypass (CABG) — China.jpg', 'images/slide5.jpg'];
+      var idx = 0;
+      function setBg(el, url){ el.style.backgroundImage = 'url("'+url+'")'; }
+      setBg(a, imgs[0]);
+
+      setInterval(function(){
+        idx = (idx + 1) % imgs.length;
+        setBg(b, imgs[idx]);
+        // crossfade
+        b.classList.add('show');
+        a.classList.remove('show');
+        // swap refs
+        var tmp = a; a = b; b = tmp;
+      }, 4500);
+    }catch(e){}
+  })();
+</script>
+
+  <div class="wrap">
+    <div class="copy">
+      <span class="eyebrow">Akashbari Health Tourism</span>
+      <h1>Akashbari Holidays — Akashbari Health Tourism</h1>
+      <p class="subcopy">Explore curated experiences, compare options, and plan with confidence.</p>
+    </div>
+  <!-- <div class="hero-media" style="background-image:url('images/slide5.jpg');"></div> -->
+  </div>
+</section>
+
+  <!-- Popular Treatments (now 6 cards; no pricing) -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Popular Treatments</div>
+          <h2>Curated packages with clear inclusions (no hidden costs)</h2>
+        </div>
+        <a class="view-all" href="#">View All</a>
+      </div>
+
+      <div class="grid">
+        <!-- Card 1 -->
+        <article class="card">
+          <div class="thumb">
+            <img src="images/Cardiac Bypass (CABG) — China.jpg" alt="Cardiac Care">
+          </div>
+          <div class="body">
+            <h3>Cardiac Bypass (CABG) — China</h3>
+            <div class="meta">
+              <span class="chip">7 nights</span>
+              <span class="chip">ICU & private room</span>
+              <span class="chip">Post-op rehab</span>
+            </div>
+            <div class="small">JCI/TEMOS hospitals • Case review before travel • Bangla interpreter</div>
+            <div class="meta" style="justify-content:flex-end;margin-top:12px">
+              <a href="https://wa.me/8801884711107" target="_blank" rel="noopener" class="view-all">Get Quote</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="card">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?q=80&w=1200&auto=format&fit=crop" alt="Orthopedic">
+          </div>
+          <div class="body">
+            <h3>Total Knee Replacement — Thailand</h3>
+            <div class="meta">
+              <span class="chip">5 nights</span>
+              <span class="chip">Physiotherapy</span>
+              <span class="chip">City recovery hotel</span>
+            </div>
+            <div class="small">Fast-track surgery pathway • Visa support • Airport pickup</div>
+            <div class="meta" style="justify-content:flex-end;margin-top:12px">
+              <a href="https://wa.me/8801884711107" target="_blank" rel="noopener" class="view-all">Get Quote</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="card">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?q=80&w=1200&auto=format&fit=crop" alt="Oncology">
+          </div>
+          <div class="body">
+            <h3>Oncology Care — Turkey</h3>
+            <div class="meta">
+              <span class="chip">Day-care chemo</span>
+              <span class="chip">Tumor board review</span>
+              <span class="chip">Care coordinator</span>
+            </div>
+            <div class="small">Evidence-based protocols • English-speaking team • Care navigation</div>
+            <div class="meta" style="justify-content:flex-end;margin-top:12px">
+              <a href="https://wa.me/8801884711107" target="_blank" rel="noopener" class="view-all">Get Quote</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 4: Cancer -->
+        <article class="card">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?q=80&w=1200&auto=format&fit=crop" alt="Cancer care">
+          </div>
+          <div class="body">
+            <h3>Comprehensive Cancer Care — China</h3>
+            <div class="meta">
+              <span class="chip">Multidisciplinary board</span>
+              <span class="chip">Chemo / Radiation</span>
+              <span class="chip">Supportive care</span>
+            </div>
+            <div class="small">Personalized protocols • JCI/TEMOS centers • Interpreter support</div>
+            <div class="meta" style="justify-content:flex-end;margin-top:12px">
+              <a href="https://wa.me/8801884711107" target="_blank" rel="noopener" class="view-all">Get Quote</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 5: Cosmetic Surgery -->
+        <article class="card">
+          <div class="thumb">
+            <img src="images/Cosmetic Surgery.jpeg" alt="Cosmetic surgery">
+          </div>
+          <div class="body">
+            <h3>Cosmetic Surgery (Rhinoplasty/Facelift) — Turkey</h3>
+            <div class="meta">
+              <span class="chip">Accredited surgeons</span>
+              <span class="chip">Pre-op consult</span>
+              <span class="chip">Recovery hotel</span>
+            </div>
+            <div class="small">Natural-looking results • Post-op follow-up • Airport pickup</div>
+            <div class="meta" style="justify-content:flex-end;margin-top:12px">
+              <a href="https://wa.me/8801884711107" target="_blank" rel="noopener" class="view-all">Get Quote</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 6: Kidney -->
+        <article class="card">
+          <div class="thumb">
+            <img src="images/Kidney & Urology (Transplant Eval) — Singapore images.webp" alt="Kidney & Urology">
+          </div>
+          <div class="body">
+            <h3>Kidney & Urology (Transplant Eval) — Singapore</h3>
+            <div class="meta">
+              <span class="chip">Transplant team review</span>
+              <span class="chip">Dialysis support</span>
+              <span class="chip">Coordinator</span>
+            </div>
+            <div class="small">Comprehensive workup • Donor assessment • Tele-follow-up</div>
+            <div class="meta" style="justify-content:flex-end;margin-top:12px">
+              <a href="https://wa.me/8801884711107" target="_blank" rel="noopener" class="view-all">Get Quote</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Top Operators / Hospitals (full-bleed images; PUMCH removed) -->
+  <section class="section section-ops" style="padding-top:8px">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Top Operators</div>
+          <h2>Trusted hospitals & facilitators</h2>
+        </div>
+        <a class="view-all" href="#">View All</a>
+      </div>
+
+      <div class="ops-grid">
+        <div class="op">
+          <img src="images/reza hasan.jpg" alt="Bumrungrad">
+          <div class="op-info">
+            <strong>Bumrungrad</strong>
+            <div class="small">Thailand · Multi-specialty</div>
+          </div>
+          <div class="op-actions">
+            <a class="wa-btn" href="https://wa.me/8801884711107" target="_blank" rel="noopener" aria-label="WhatsApp chat">Call on WhatsApp</a>
+          </div>
+        </div>
+
+        <div class="op">
+          <img src="images/jara.jpg" alt="Medipol Mega">
+          <div class="op-info">
+            <strong>Medipol Mega</strong>
+            <div class="small">Turkey · Oncology</div>
+          </div>
+          <div class="op-actions">
+            <a class="wa-btn" href="https://wa.me/8801884711107" target="_blank" rel="noopener" aria-label="WhatsApp chat">Call on WhatsApp</a>
+          </div>
+        </div>
+
+        <div class="op">
+          <img src="images/khusbu.jpg" alt="Prince Court">
+          <div class="op-info">
+            <strong>Prince Court</strong>
+            <div class="small">Malaysia · Ortho & Uro</div>
+          </div>
+          <div class="op-actions">
+            <a class="wa-btn" href="https://wa.me/8801884711107" target="_blank" rel="noopener" aria-label="WhatsApp chat">Call on WhatsApp</a>
+          </div>
+        </div>
+
+        <div class="op">
+          <img src="images/saosan.jpg" alt="Mount Elizabeth">
+          <div class="op-info">
+            <strong>Mount Elizabeth</strong>
+            <div class="small">Singapore · Neuro</div>
+          </div>
+          <div class="op-actions">
+            <a class="wa-btn" href="https://wa.me/8801884711107" target="_blank" rel="noopener" aria-label="WhatsApp chat">Call on WhatsApp</a>
+          </div>
+        </div>
+
+        <div class="op">
+          <img src="images/sadia.jpg" alt="Zhongshan Hospital, Fudan University">
+          <div class="op-info">
+            <strong>Zhongshan Hospital, Fudan University</strong>
+            <div class="small">China · Multi-specialty</div>
+          </div>
+          <div class="op-actions">
+            <a class="wa-btn" href="https://wa.me/8801884711107" target="_blank" rel="noopener" aria-label="WhatsApp chat">Call on WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Branches (with addresses) -->
+  <section class="section" style="padding-top:8px">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Our Branches</div>
+          <h2>Visit a nearby medical travel desk</h2>
+        </div>
+      </div>
+
+      <div class="branches">
+        <div class="branch">
+          <div class="title">Head Office — Uttara</div>
+          <div class="small">Primary coordination & case review</div>
+          <div class="addr">
+            <span class="label">Address:</span>
+            <address>House -43, Road-7, Block-G, Banani, Dhaka, Bangladesh.</address>
+          </div>
+        </div>
+
+        <div class="branch">
+          <div class="title">Dhanmondi</div>
+          <div class="small">Patient consultation lounge</div>
+          <div class="addr">
+            <span class="label">Address:</span>
+            <address>Sultana Tower, Level-7, 2 Mirpur Road, Kalabagan, Dhanmondi, Dhaka-1205.</address>
+          </div>
+        </div>
+
+        <div class="branch">
+          <div class="title">Sylhet</div>
+          <div class="small">Visa & tickets desk</div>
+          <div class="addr">
+            <span class="label">Address:</span>
+            <address>ilon Monjil, Rasus-4, East Mirabazar, Near all Countries VFS, Sylhet-3351.</address>
+          </div>
+        </div>
+
+        <div class="branch">
+          <div class="title">Uttara</div>
+          <div class="small">Regional service hub</div>
+          <div class="addr">
+            <span class="label">Address:</span>
+            <address>Shareef Auckland Center, House-11, Level-7, Road-6, Sector-4, Jashim Uddin, Dhaka-1230.</address>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  
+<footer>
+    <div class="footer-wrap">
+      <div class="fgrid">
+        <div class="fcol">
+          <h3>Newsletter</h3>
+          <form onsubmit="return false;" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+            <input style="height:38px;border:1px solid #d9d9d9;border-radius:8px;padding:0 .7rem;min-width:220px" type="email" placeholder="Enter your email">
+            <button class="btn">Subscribe</button>
+          </form>
+        </div>
+        <div class="fcol">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="Holidays.html">Tours</a></li>
+            <li><a href="Top operator.html">Operators</a></li>
+            <li><a href="Branches.html">Branches</a></li>
+            <li><a href="Branches.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="fcol">
+          <h3>Information</h3>
+          <ul>
+            <li><a href="#">Help</a></li>
+            <li><a href="#">Privacy</a></li>
+            <li><a href="#">Terms</a></li>
+          </ul>
+        </div>
+        <div class="fcol">
+          <h3>Follow Us</h3>
+          <div class="footer-social">
+            <a href="https://facebook.com/akashbariholidays" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://youtube.com/@akashbariholidays" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+            <a href="https://instagram.com/akashbariholidays" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="https://linkedin.com/company/akashbariholidays" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="copy">© 2025 Akashbari Holidays</div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp bubble -->
+  <a class="wa-pulse" aria-hidden="true"></a>
+  <a class="wa-bubble" href="https://wa.me/8801884711107" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9.37 3 4 8.37 4 15c0 2.4.7 4.64 1.9 6.53L5 29l7.7-1.86C14 27.7 15 28 16 28c6.63 0 12-5.37 12-12S22.63 3 16 3zm0 22c-.86 0-1.7-.13-2.49-.38l-.18-.06-4.9 1.18 1.2-4.78-.08-.18A8.96 8.96 0 0 1 7 15c0-4.97 4.03-9 9-9s9 4.03 9 9-4.03 9-9 9zm5.06-6.49c-.28-.14-1.66-.82-1.92-.91-.26-.1-.45-.14-.64.14-.19.28-.74.91-.9 1.1-.17.19-.33.21-.61.07-.28-.14-1.18-.43-2.25-1.36-.83-.74-1.4-1.66-1.56-1.94-.16-.28-.02-.43.12-.57.12-.12.28-.33.42-.49.14-.16.19-.28.28-.47.09-.19.04-.35-.02-.49-.07-.14-.64-1.54-.88-2.1-.23-.55-.47-.48-.64-.49h-.55c-.19 0-.49.07-.75.35s-.98.96-.98 2.33 1.01 2.7 1.15 2.89c.14.19 1.99 3.04 4.81 4.26.67.29 1.2.46 1.61.59.68.21 1.29.18 1.78.11.54-.08 1.66-.68 1.89-1.34.23-.66.23-1.22.16-1.34-.07-.12-.26-.19-.54-.33z"/></svg>
+  </a>
+
+  <!-- Floating Facebook badge -->
+  <a class="fb-badge" href="https://www.facebook.com/akashbariholidays/" target="_blank" aria-label="Facebook Page">
+    <i class="fab fa-facebook-f"></i>
+    <span class="count">2M+ Followers</span>
+  </a>
+
+  <script>
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Slider autoplay
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    let idx = 0;
+    setInterval(()=>{
+      slides[idx].classList.remove('active');
+      idx = (idx + 1) % slides.length;
+      slides[idx].classList.add('active');
+    }, 4200);
+
+    // Ensure hero is tall enough to show the full Service Snapshot
+    function sizeHero(){
+      const slider = document.getElementById('slider');
+      const card   = document.querySelector('.hero-card');
+      if(!slider || !card) return;
+      const pad = 32, min = 480;
+      const byCard = card.offsetHeight + pad;
+      const byViewport = Math.floor(window.innerHeight * 0.64);
+      const target = Math.max(min, byCard, byViewport);
+      slider.style.height = target + 'px';
+    }
+    window.addEventListener('load', sizeHero);
+    window.addEventListener('resize', sizeHero);
+  </script>
+</body>
+</html>

@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Package Details — Akashbari Holidays</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+  :root{
+    --brand-dark:#0d1e30;
+    --brand-accent:#ffe044;
+    --green:#25d366;
+    --container:1180px;
+    --radius:14px;
+    --shadow-sm:0 6px 18px rgba(13,30,48,.12);
+    --header-h:72px;
+    --foot-sep:rgba(255,255,255,.14);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    font-family:Arial,Helvetica,sans-serif;
+    color:#222;
+    
+    padding-top:var(--header-h);
+  }
+
+
+  /* Fixed translucent header (from home) */
+  header{
+    position:fixed; inset:0 0 auto 0; height:var(--header-h); z-index:1200;
+    display:flex; align-items:center; justify-content:space-between; padding:0 20px;
+    background:rgba(13,30,48,.55);
+    -webkit-backdrop-filter:saturate(120%) blur(8px);
+    backdrop-filter:saturate(120%) blur(8px);
+    border-bottom:1px solid rgba(255,255,255,.08);
+  }
+  header.site-header .brand{display:flex;align-items:center;gap:10px}
+  header.site-header .brand img{height:50px}
+  header.site-header .brand .name{font-weight:800;color:#fff}
+  header.site-header nav{display:flex;gap:10px;flex-wrap:wrap}
+  header.site-header nav a{background:var(--brand-accent);color:var(--brand-dark);padding:.44rem .85rem;border-radius:999px;font-weight:800}
+  .auth{display:flex;gap:8px}
+  .auth a{background:var(--brand-accent);color:var(--brand-dark);padding:.44rem .9rem;border-radius:999px;font-weight:800}
+
+  /* Floating FB badge */
+  .fb-badge{
+    position:fixed; top:88px; right:16px; z-index:1300;
+    width:92px; height:92px; border-radius:50%;
+    background:rgba(13,30,48,.55);
+    border:2px solid var(--brand-accent);
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px;
+    text-align:center; color:#fff; font-weight:800;
+    box-shadow:0 0 0 6px rgba(255,224,68,.18), 0 12px 26px rgba(0,0,0,.28);
+    text-shadow:0 1px 2px rgba(0,0,0,.35);
+    padding:6px;
+  }
+  .fb-badge i{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:30px; height:30px; border-radius:50%;
+    background:var(--brand-dark);
+    color:var(--brand-accent);
+    font-size:1rem;
+    box-shadow:0 2px 6px rgba(0,0,0,.25);
+  }
+  .fb-badge .count{max-width:72px;font-size:11px;font-weight:900;color:var(--brand-accent);line-height:1.1}
+
+  /* Banner */
+  .banner{
+    height:220px; display:flex; align-items:flex-end; justify-content:center;
+    padding:92px 20px 20px;
+    background:linear-gradient(180deg, rgba(13,30,48,.85), rgba(13,30,48,.45)), url('images/slide6.jpg') center/cover no-repeat;
+  }
+  .banner h1{color:#fff;margin:0;text-shadow:0 2px 8px rgba(0,0,0,.35)}
+
+  main{max-width:var(--container); margin:0 auto; padding:20px}
+
+  /* Details card */
+  .details{
+    background:#fff; border-radius:12px; box-shadow:var(--shadow-sm); padding:20px;
+  }
+  .pkg-title{color:#0d1e30;font-size:1.4rem;margin:0 0 6px;text-align:center}
+  .pkg-meta{color:#666;text-align:center;margin:0 0 18px}
+
+  /* Gallery */
+  .gallery{display:flex;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+  .gcard{flex:1 1 280px;border:2px solid #ddd;border-radius:10px;overflow:hidden;transition:transform .25s}
+  .gcard img{width:100%;height:200px;object-fit:cover;display:block}
+  .gcard:hover{transform:scale(1.03)}
+
+  /* Itinerary + logo side-by-side */
+  .itilogo{display:flex;gap:38px;align-items:flex-start;margin-bottom:20px}
+  .itinerary{flex:1;max-width:55%}
+  .itinerary h3{margin:0 0 8px;color:#0d1e30}
+  .day{background:#f4f4f4;margin-bottom:6px;padding:8px;border-radius:8px;cursor:pointer}
+  .day strong{color:#0d1e30}
+  .day .arrow{font-weight:bold;margin-right:6px}
+  .day-details{display:none;margin-top:4px;color:#444;padding-left:18px}
+  .day.open .day-details{display:block}
+
+  .logo-box{flex:1;display:flex;align-items:center;justify-content:center}
+  .logo-box img{max-width:180px;filter:drop-shadow(0 8px 22px rgba(0,0,0,.22))}
+
+  .map{margin:14px 0 6px;text-align:center}
+  .map img{width:70%;border-radius:8px;border:2px solid #ddd}
+
+  .btn{
+    display:inline-block;background:var(--brand-accent);color:var(--brand-dark);
+    padding:.6rem 1rem;border-radius:10px;font-weight:800
+  }
+
+  /* Footer (home footer) */
+  footer{background:#0d1e30;color:#fff;margin-top:24px}
+  .footer-wrap{max-width:var(--container);margin:0 auto;padding:28px 20px}
+  .fgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .fcol{padding-right:18px;border-right:1px solid var(--foot-sep)}
+  .fcol:last-child{border-right:none;padding-right:0}
+  .fcol h3{margin:0 0 12px;color:var(--brand-accent)}
+  .fcol ul{list-style:none;padding:0;margin:0}
+  .fcol li{margin:6px 0}
+  .fcol a{color:#fff;opacity:.95}
+  .footer-social{display:flex;gap:12px;align-items:center}
+  .footer-social a{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:transparent}
+  .footer-social i{color:var(--brand-accent);font-size:1.2rem}
+  .copy{border-top:1px solid var(--foot-sep);text-align:center;padding:12px;color:#d7dbe2}
+</style>
+
+<style>
+  :root{ --header-h:72px; --brand-accent:#ffe044; --foot-sep:rgba(255,255,255,.14); }
+  body{ padding-top:var(--header-h) !important; }
+
+  /* ===== Fixed Header (replicated) ===== */
+  header.site-header{
+    position:fixed; inset:0 0 auto 0; height:var(--header-h); z-index: 1400;
+    display:flex; align-items:center; gap:5px; padding:20px 20px;
+    background:rgba(13,30,48,.55);
+    -webkit-backdrop-filter:saturate(120%) blur(8px);
+    backdrop-filter:saturate(120%) blur(8px);
+    border-bottom:1px solid rgba(255,255,255,.08);
+  }
+  header.site-header .head-left{display:flex;align-items:center;gap:12px}
+  header.site-header .brand{display:flex;align-items:center;gap:10px}
+  header.site-header .brand img{height:50px}
+  header.site-header .brand .name{font-weight:800;color:#dc8e07}
+
+
+  header.site-header nav{
+    position:absolute; left:50%; top:50%;
+    transform:translate(-50%,-50%);
+    display:flex; gap:8px; flex-wrap:wrap; justify-content:center;
+    z-index:1300;
+  }
+  header.site-header nav a{
+    background:var(--brand-accent);
+    color:#0d1e30 !important;
+    padding:.24rem .48rem;
+    border-radius:999px;
+    font-weight:800;
+    font-size:.78rem;
+    display:inline-block;
+    transition:transform .15s ease, filter .15s ease, box-shadow .15s ease;
+    white-space:nowrap;
+  }
+  nav a:hover, nav a:focus-visible{ transform:translateY(-1px); filter:brightness(.96); box-shadow:0 6px 16px rgba(13,30,48,.25); }
+
+  /* Dropdowns */
+  header.site-header .dropdown{position:relative; display:inline-flex; align-items:center}
+  header.site-header .dropdown > a.drop-toggle{ position:relative; padding-right:1.1rem; }
+  header.site-header .dropdown > a.drop-toggle::after{
+    content:"\f0d7";
+    font-family:"Font Awesome 6 Free"; font-weight:900;
+    position:absolute; right:.4rem; top:50%; transform:translateY(-50%);
+    font-size:.65rem; color:#0d1e30; transition:color .2s ease;
+  }
+  .dropdown:hover > a.drop-toggle::after{ color:var(--brand-accent); }
+  header.site-header .dropdown-menu{
+    position:absolute; top:calc(100% + 8px); left:50%; transform:translateX(-50%);
+    min-width:220px; background:#f4f0f0;
+    border-radius:12px; box-shadow:0 14px 34px rgba(13,30,48,.18);
+    border:1px solid rgba(13,30,48,.10); padding:8px; display:none; z-index:1400;
+  }
+  header.site-header .dropdown-menu a{
+    display:block; background:#fff; color:#0b1e31 !important;
+    border-radius:10px; padding:.48rem .6rem; font-weight:800; font-size:.8rem;
+    transition:background .15s ease, transform .15s ease;
+  }
+  header.site-header .dropdown-menu a:hover, .dropdown-menu a:focus-visible{ background:#8ae1c4; transform:translateX(2px); }
+  .dropdown:hover .dropdown-menu, .dropdown:focus-within .dropdown-menu{ display:block; }
+
+  /* FB circular badge */
+  .fb-badge{
+    position:fixed; top:88px; right:16px; z-index:1300;
+    width:92px; height:92px; border-radius:50%;
+    background:rgba(13,30,48,.55);
+    border:2px solid var(--brand-accent);
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px;
+    text-align:center; color:#fff; font-weight:800;
+    box-shadow:0 0 0 6px rgba(255,224,68,.18), 0 12px 26px rgba(0,0,0,.28);
+    text-shadow:0 1px 2px rgba(0,0,0,.35);
+    padding:6px;
+  }
+  .fb-badge i{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:30px; height:30px; border-radius:50%;
+    background:#1877F2; color:#fff; font-size:1rem;
+    box-shadow:0 2px 6px rgba(0,0,0,.25);
+  }
+  .fb-badge .count{max-width:72px;font-size:11px;font-weight:900;color:var(--brand-accent);line-height:1.1}
+
+  /* ===== Footer (replicated) ===== */
+  footer{background:#0d1e30;color:#fff;margin-top:24px}
+  .footer-wrap{max-width:1180px;margin:0 auto;padding:28px 20px}
+  .fgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .fcol{padding-right:18px;border-right:1px solid var(--foot-sep)}
+  .fcol:last-child{border-right:none;padding-right:0}
+  @media (max-width:900px){
+    .fgrid{grid-template-columns:repeat(2,1fr)}
+    .fcol{border-right:none;padding-right:0;border-bottom:1px solid var(--foot-sep);padding-bottom:18px;margin-bottom:18px}
+  }
+  @media (max-width:540px){.fgrid{grid-template-columns:1fr}}
+  .fcol h3{margin:0 0 12px;color:var(--brand-accent)}
+  .fcol ul{list-style:none;padding:0;margin:0}
+  .fcol li{margin:6px 0}
+  .fcol a{color:#fff;opacity:.95;transition:opacity .15s ease, transform .15s ease, filter .15s ease}
+  .fcol a:hover,.fcol a:focus-visible{opacity:1;transform:translateX(2px);filter:brightness(1.08)}
+  .footer-social{display:flex;gap:12px;align-items:center}
+  .footer-social a{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:transparent;transition:transform .15s ease, filter .15s ease}
+  .footer-social a:hover,.footer-social a:focus-visible{transform:translateY(-1px) scale(1.05);filter:brightness(1.1)}
+  .footer-social i{color:var(--brand-accent);font-size:1.2rem;filter:drop-shadow(0 0 3px rgba(255,224,68,.35))}
+  .copy{border-top:1px solid var(--foot-sep);text-align:center;padding:12px;color:#d7dbe2}
+
+  .btn{ height:38px; border:0; border-radius:8px; padding:0 .9rem; font-weight:800; background:var(--brand-accent); color:#111; cursor:pointer; transition:transform .15s ease, filter .15s ease, box-shadow .15s ease; }
+  .btn:hover,.btn:focus-visible{ transform:translateY(-1px); filter:brightness(.97); box-shadow:0 8px 18px rgba(13,30,48,.18); }
+</style>
+
+
+<style>
+  /* Remove underline from all Call buttons/links */
+  a[href^="tel:"],
+  a[href^="tel:"] *,
+  a[aria-label^="Call"],
+  a[aria-label^="Call"] * {
+    text-decoration: none !important;
+  }
+  a[href^="tel:"]:hover,
+  a[href^="tel:"]:focus-visible,
+  a[aria-label^="Call"]:hover,
+  a[aria-label^="Call"]:focus-visible,
+  a[href^="tel:"] *:hover,
+  a[href^="tel:"] *:focus-visible,
+  a[aria-label^="Call"] *:hover,
+  a[aria-label^="Call"] *:focus-visible {
+    text-decoration: none !important;
+  }
+</style>
+
+
+<style>
+  /* Links only: remove underlines (preserve decorative heading underlines) */
+  a, a:visited, a:hover, a:focus, a:active,
+  a * { text-decoration: none !important; }
+  /* Preserve explicit <u> underlines, especially in headings */
+  u, h1 u, h2 u, h3 u, h4 u, h5 u, h6 u { text-decoration: underline !important; }
+</style>
+
+</head>
+<body>
+
+<header class="site-header">
+    <div class="head-left">
+      <div class="social-head">
+        <a href="https://facebook.com/akashbariholidays" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://youtube.com/@akashbariholidays" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        <a href="https://instagram.com/akashbariholidays" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+      </div>
+      <a class="brand" href="index.html">
+        <img src="images/logo.png" alt="Akashbari Holidays">
+        <span class="name">Akashbari Holidays</span>
+      </a>
+    </div>
+
+    <!-- Pill-style centered nav with dropdowns -->
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="Holidays.html">Holiday</a>
+
+      <div class="dropdown">
+        <a href="Attraction Asia_heroized_hero_fullbg_no-pagehead_fixed.html" class="drop-toggle">Attractions</a>
+        <div class="dropdown-menu">
+          <a href="Attraction First_page.html">First World</a>
+          <a href="Attraction Asia_heroized_hero_fullbg_no-pagehead_fixed.html">Asian</a>
+        </div>
+      </div>
+
+      <a href="Akashbari Health Tourism_heroized_hero_fullbg.html">Medical Tourism</a>
+
+      
+        <a href="Akashbari Global Study.html" class="drop-toggle">Study Abroad</a>
+        
+      </div>
+
+      <a href="Top operator.html">Operators</a>
+
+        <a href="Branches.html" class="drop-toggle">Contact</a>
+        
+
+      <div class="dropdown">
+        <a href="#" class="drop-toggle">Others</a>
+        <div class="dropdown-menu">
+          <a href="About.html">About</a>
+          <a href="Why Akashbari.html">Why Akashbari?</a>
+          <a href="faq_support.html">FAQ &amp; Support</a>
+          <a href="news.html">News</a>
+          <a href="careenfinal.html">Career</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+<!-- FB badge -->
+<a class="fb-badge" href="https://www.facebook.com/akashbariholidays/" target="_blank" aria-label="Facebook Page">
+  <i class="fab fa-facebook-f"></i><span class="count">2M+ Followers</span>
+</a>
+
+
+<a class="fb-badge" href="https://www.facebook.com/akashbariholidays/" target="_blank" aria-label="Facebook Page">
+  <i class="fab fa-facebook-f"></i><span class="count">2M+ Followers</span>
+</a>
+
+<div class="banner"><h1>Package Details</h1></div>
+
+<main>
+  <section class="details">
+    <h2 class="pkg-title">Singapore, Malaysia & Thailand — 7 Days</h2>
+    <p class="pkg-meta"><strong>Duration:</strong> 7 Days &nbsp;|&nbsp; <strong>Price:</strong> 99,900/-</p>
+
+    <!-- Gallery -->
+    <div class="gallery">
+      <div class="gcard"><img src="images/beach.jpg" alt="Singapore Skyline"></div>
+      <div class="gcard"><img src="images/beach.jpg" alt="Malaysia City"></div>
+      <div class="gcard"><img src="images/beach.jpg" alt="Thailand Beach"></div>
+    </div>
+
+    <!-- Itinerary + logo -->
+    <div class="itilogo">
+      <div class="itinerary">
+        <h3>Itinerary</h3>
+        <div class="day open"><span class="arrow">▼</span><strong>Day 1:</strong> Arrival in Singapore<div class="day-details">City tour, Marina Bay Sands.</div></div>
+        <div class="day"><span class="arrow">►</span><strong>Day 2:</strong> Singapore Highlights<div class="day-details">Sentosa, Gardens by the Bay.</div></div>
+        <div class="day"><span class="arrow">►</span><strong>Day 3:</strong> Kuala Lumpur<div class="day-details">Petronas Towers, Batu Caves.</div></div>
+        <div class="day"><span class="arrow">►</span><strong>Day 4:</strong> Malacca<div class="day-details">Colonial heritage tour.</div></div>
+        <div class="day"><span class="arrow">►</span><strong>Day 5:</strong> Bangkok<div class="day-details">Temples, street food.</div></div>
+        <div class="day"><span class="arrow">►</span><strong>Day 6:</strong> Pattaya<div class="day-details">Beach leisure.</div></div>
+        <div class="day"><span class="arrow">►</span><strong>Day 7:</strong> Departure<div class="day-details">Shopping & flight home.</div></div>
+      </div>
+      <div class="logo-box"><img src="images/logo.png" alt="Akashbari Holidays"></div>
+    </div>
+
+    <div class="map">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/World_map_blank_without_borders.svg/1200px-World_map_blank_without_borders.svg.png" alt="Map">
+    </div>
+
+    <p style="text-align:center;margin-top:10px">
+      <a class="btn" href="mon-morning_booking_dropdown.html">Book This Tour</a>
+    </p>
+  </section>
+</main>
+
+
+<footer>
+ <footer>
+    <div class="footer-wrap">
+      <div class="fgrid">
+        <div class="fcol">
+          <h3>Newsletter</h3>
+          <form onsubmit="return false;" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+            <input style="height:38px;border:1px solid #d9d9d9;border-radius:8px;padding:0 .7rem;min-width:220px" type="email" placeholder="Enter your email">
+            <button class="btn">Subscribe</button>
+          </form>
+        </div>
+        <div class="fcol">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="Holidays.html">Tours</a></li>
+            <li><a href="Top operator.html">Operators</a></li>
+            <li><a href="Branches.html">Branches</a></li>
+            <li><a href="Branches.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="fcol">
+          <h3>Information</h3>
+          <ul>
+            <li><a href="#">Help</a></li>
+            <li><a href="#">Privacy</a></li>
+            <li><a href="#">Terms</a></li>
+          </ul>
+        </div>
+        <div class="fcol">
+          <h3>Follow Us</h3>
+          <div class="footer-social">
+            <a href="https://facebook.com/akashbariholidays" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://youtube.com/@akashbariholidays" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+            <a href="https://instagram.com/akashbariholidays" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="https://linkedin.com/company/akashbariholidays" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="copy">© 2025 Akashbari Holidays</div>
+    </div>
+  </footer>
+
+
+<script>
+  // Toggle itinerary days
+  document.querySelectorAll('.day').forEach(day=>{
+    day.addEventListener('click',()=>{
+      const det=day.querySelector('.day-details');
+      const arr=day.querySelector('.arrow');
+      const open=det.style.display==='block';
+      det.style.display=open?'none':'block';
+      arr.textContent=open?'►':'▼';
+      day.classList.toggle('open',!open);
+    });
+  });
+</script>
+</body>
+</html>

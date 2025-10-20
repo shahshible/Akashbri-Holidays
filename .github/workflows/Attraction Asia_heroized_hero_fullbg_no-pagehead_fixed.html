@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Countries & Famous Locations — Akashbari Holidays</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --brand-dark:#0d1e30;
+      --brand-accent:#ffe044;
+      --green:#25d366;
+      --container:1180px;
+      --radius:14px;
+      --shadow-sm:0 4px 14px rgba(13,30,48,.10);
+      --shadow-md:0 14px 34px rgba(13,30,48,.18);
+      --foot-sep:rgba(255,255,255,.14);
+      --header-h:72px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{margin:0}
+    body{
+      font-family:"Inter",system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+      
+      color:#222;
+      padding-top:var(--header-h);
+      opacity:0; transform:translateY(6px); transition:opacity .45s ease, transform .45s ease;
+    }
+    body.loaded{opacity:1; transform:none}
+
+
+    /* ===== Fixed Header (replicated) ===== */
+    header.site-header{
+      position:fixed; inset:0 0 auto 0; height:var(--header-h); z-index: 1400;
+      display:flex; align-items:center; gap:5px; padding:20px 20px;
+      background:rgba(13,30,48,.55);
+      -webkit-backdrop-filter:saturate(120%) blur(8px);
+      backdrop-filter:saturate(120%) blur(8px);
+      border-bottom:1px solid rgba(255,255,255,.08);
+    }
+    .head-left{display:flex;align-items:center;gap:12px}
+    .brand{display:flex;align-items:center;gap:10px}
+    .brand img{height:50px}
+    .brand .name{font-weight:800;color:#dc8e07}
+
+    nav{
+      position:absolute; left:50%; top:50%;
+      transform:translate(-50%,-50%);
+      display:flex; gap:10px; flex-wrap:wrap; justify-content:center;
+      z-index:1300;
+    }
+    nav a{
+      background:var(--brand-accent);
+      color:var(--brand-dark) !important;
+      padding:.324rem .612rem;
+      border-radius:999px;
+      font-weight:900;
+      font-size:.900rem;
+      display:inline-block;
+      transition:transform .15s ease, filter .15s ease, box-shadow .15s ease;
+      white-space:nowrap;
+    }
+    nav a:hover,
+    nav a:focus-visible{
+      transform:translateY(-1px);
+      filter:brightness(.96);
+      box-shadow:0 6px 16px rgba(13,30,48,.25);
+    }
+
+    .social-head{display:flex;gap:10px;margin-right:8px}
+    .social-head a{
+      color:var(--brand-accent);font-size:1rem;line-height:0;
+      transition:transform .15s ease, filter .15s ease;
+    }
+    .social-head a:hover,
+    .social-head a:focus-visible{
+      transform:translateY(-1px) scale(1.05);
+      filter:brightness(1.1);
+    }
+
+    /* Dropdowns */
+    .dropdown{position:relative; display:inline-flex; align-items:center}
+    .dropdown > a.drop-toggle{ position:relative; padding-right:1.1rem; }
+    .dropdown > a.drop-toggle::after{
+      content:"\f0d7";
+      font-family:"Font Awesome 6 Free"; font-weight:900;
+      position:absolute; right:.4rem; top:50%; transform:translateY(-50%); font-size:1rem;
+      color:var(--brand-dark);
+      transition:color .2s ease;
+    }
+    .dropdown:hover > a.drop-toggle::after{ color:var(--brand-accent); }
+    .dropdown-menu{
+      position:absolute; top:calc(100% + 8px); left:50%; transform:translateX(-50%);
+      min-width:220px; background:#f4f0f0;
+      border-radius:12px; box-shadow:0 14px 34px rgba(13,30,48,.18);
+      border:1px solid rgba(13,30,48,.10); padding:8px; display:none; z-index:1400;
+    }
+    .dropdown-menu a{
+      display:block; background:#fff; color:#0b1e31 !important;
+      border-radius:10px; padding:.48rem .6rem; font-weight:800; font-size:.82rem;
+      transition:background .15s ease, transform .15s ease;
+    }
+    .dropdown-menu a:hover,
+    .dropdown-menu a:focus-visible{ background:#8ae1c4; transform:translateX(2px); }
+    .dropdown:hover .dropdown-menu,
+    .dropdown:focus-within .dropdown-menu{ display:block; }
+
+    /* FB circular badge */
+    .fb-badge{
+      position:fixed; top:88px; right:16px; z-index:1100;
+      width:92px; height:92px; border-radius:50%;
+      background:rgba(13,30,48,.55);
+      border:2px solid var(--brand-accent);
+      display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px;
+      text-align:center; color:#fff; font-weight:800;
+      box-shadow:0 0 0 6px rgba(255,224,68,.18), 0 12px 26px rgba(0,0,0,.28);
+      text-shadow:0 1px 2px rgba(0,0,0,.35);
+      padding:6px;
+      transition:transform .15s ease, filter .15s ease;
+    }
+    .fb-badge:hover,
+    .fb-badge:focus-visible{ transform:translateY(-2px); filter:brightness(1.05); }
+    .fb-badge i{
+      display:inline-flex; align-items:center; justify-content:center;
+      width:30px; height:30px; border-radius:50%;
+      background:#1877F2; color:#fff; font-size:1rem;
+      box-shadow:0 2px 6px rgba(0,0,0,.25);
+    }
+    .fb-badge .count{
+      display:inline-block; max-width:72px;
+      font-size:11px; font-weight:900; color:var(--brand-accent);
+      white-space:normal; line-height:1.1;
+    }
+
+    /* ====== HERO ====== */
+    .container{max-width:var(--container);margin:0 auto;padding:0 20px}
+    .hero{
+      position:relative; min-height:46vh; display:grid; align-items:end;
+      background:url('https://source.unsplash.com/1600x900/?travel,landmarks,world') center/cover no-repeat;
+      border-bottom-left-radius:28px; border-bottom-right-radius:28px; overflow:hidden;
+    }
+    .hero::after{
+      content:""; position:absolute; inset:0;
+      background:linear-gradient(180deg, rgba(13,30,48,.15) 0%, rgba(13,30,48,.55) 65%);
+    }
+    .hero .inner{
+      position:relative; z-index:1; padding:36px 0 28px; color:#eaf2fb;
+    }
+    .hero h1{
+      margin:0 0 6px; font-size:clamp(28px, 3.6vw, 44px); line-height:1.18; font-weight:800;
+      text-shadow:0 2px 10px rgba(0,0,0,.25);
+    }
+    .hero p{ margin:0; max-width:860px; color:#d6e3ef; font-weight:600; text-shadow:0 1px 6px rgba(0,0,0,.2); }
+
+    /* Country listing */
+    .pagehead{padding:42px 0 12px; text-align:center}
+    .pagehead h2{margin:0 0 10px; font-size:clamp(22px, 3vw, 30px); line-height:1.2; color:#e9edf3; font-weight:800}
+    .pagehead p{margin:0 auto 6px; max-width:760px; color:#c7d2e1}
+
+    .country{padding:18px 0 8px}
+    .country .banner{display:flex; align-items:center; justify-content:space-between; gap:16px; margin:8px 0 14px}
+    .titlechip{
+      display:inline-flex; align-items:center; gap:10px; background:#fff; border:1px solid #e5e7eb;
+      border-radius:999px; box-shadow:var(--shadow-sm); padding:10px 14px; font-weight:800; color:#0d1e30;
+    }
+    .desc{color:#dbe4ee; font-size:14px}
+
+    .grid{display:grid; gap:34px; grid-template-columns:repeat(4,1fr)}
+    @media (max-width:1100px){ .grid{grid-template-columns:repeat(3,1fr)} }
+    @media (max-width:800px){ .grid{grid-template-columns:repeat(2,1fr)} }
+    @media (max-width:520px){ .grid{grid-template-columns:1fr} }
+
+    .card{background:#fff; border-radius:20px; box-shadow:var(--shadow-sm); padding:0; position:relative; overflow:hidden; transition:transform .18s ease, box-shadow .18s ease}
+    .card::before{
+      content:""; position:absolute; inset:0 0 auto 0; height:6px;
+      background:linear-gradient(90deg, #ffe044, #86e7f5, #ffe044);
+      background-size:200% 100%; animation:bar 4s linear infinite;
+    }
+    @keyframes bar { 0%{background-position:0% 50%} 100%{background-position:200% 50%} }
+
+    .thumb{position:relative; aspect-ratio:4/3; overflow:hidden; margin:10px; border-radius:20px}
+    .thumb img{width:100%; height:100%; object-fit:cover; transform:scale(1.03); filter:opacity(0); transition:transform .35s ease, filter .6s ease}
+    .card:hover{transform:translateY(-4px); box-shadow:var(--shadow-md)}
+    .card:hover .thumb img{transform:scale(1.08)}
+
+    .caption{
+      position:absolute; left:18px; right:18px; bottom:18px; background:rgba(0,0,0,.55); color:#fff; font-weight:800;
+      border-radius:12px; padding:10px 12px; letter-spacing:.02em; display:flex; align-items:center; justify-content:space-between; gap:10px; backdrop-filter:blur(2px);
+    }
+    .caption small{font-weight:700; opacity:.9}
+
+    .reveal{opacity:0; transform:translateY(16px) scale(.985); filter:blur(4px); transition:opacity .7s ease, transform .7s ease, filter .7s ease}
+    .reveal.in{opacity:1; transform:none; filter:none}
+
+    @media (prefers-reduced-motion:reduce){ *{animation:none!important; transition:none!important} }
+
+    /* ===== Footer (replicated) ===== */
+    footer{background:#0d1e30;color:#fff;margin-top:40px}
+    .footer-wrap{max-width:var(--container);margin:0 auto;padding:28px 20px}
+    .fgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+    .fcol{padding-right:18px;border-right:1px solid var(--foot-sep)}
+    .fcol:last-child{border-right:none;padding-right:0}
+    @media (max-width:900px){
+      .fgrid{grid-template-columns:repeat(2,1fr)}
+      .fcol{border-right:none;padding-right:0;border-bottom:1px solid var(--foot-sep);padding-bottom:18px;margin-bottom:18px}
+      .fcol:last-child{border-bottom:none;margin-bottom:0}
+    }
+    @media (max-width:540px){.fgrid{grid-template-columns:1fr}}
+    .fcol h3{margin:0 0 12px;color:var(--brand-accent)}
+    .fcol ul{list-style:none;padding:0;margin:0}
+    .fcol li{margin:6px 0}
+    .fcol a{
+      color:#fff; opacity:.95;
+      transition:opacity .15s ease, transform .15s ease, filter .15s ease;
+    }
+    .fcol a:hover,
+    .fcol a:focus-visible{
+      opacity:1;
+      transform:translateX(2px);
+      filter:brightness(1.08);
+    }
+    .footer-social{display:flex;gap:12px;align-items:center}
+    .footer-social a{
+      display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:transparent;
+      transition:transform .15s ease, filter .15s ease;
+    }
+    .footer-social a:hover,
+    .footer-social a:focus-visible{
+      transform:translateY(-1px) scale(1.05);
+      filter:brightness(1.1);
+    }
+    .footer-social i{color:var(--brand-accent);font-size:1.2rem;filter:drop-shadow(0 0 3px rgba(255,224,68,.35))}
+    .copy{border-top:1px solid var(--foot-sep);text-align:center;padding:12px;color:#d7dbe2}
+
+    .btn{
+      height:38px; border:0; border-radius:8px; padding:0 .9rem; font-weight:800;
+      background:var(--brand-accent); color:#111; cursor:pointer;
+      transition:transform .15s ease, filter .15s ease, box-shadow .15s ease;
+    }
+    .btn:hover,.btn:focus-visible{ transform:translateY(-1px); filter:brightness(.97); box-shadow:0 8px 18px rgba(13,30,48,.18); }
+  </style>
+
+<style>
+  /* Remove underline ONLY in header, footer, and FB badge */
+  header.site-header a,
+  header.site-header nav a,
+  header.site-header .social-head a,
+  a.fb-badge,
+  a.fb-badge i,
+  footer .fcol a,
+  footer .footer-social a{
+    text-decoration: none !important;
+  }
+  header.site-header a:hover,
+  header.site-header a:focus-visible,
+  a.fb-badge:hover,
+  a.fb-badge:focus-visible,
+  footer .fcol a:hover,
+  footer .fcol a:focus-visible,
+  footer .footer-social a:hover,
+  footer .footer-social a:focus-visible{
+    text-decoration: none !important;
+  }
+</style>
+
+
+<style>
+  /* === Auto hero header (scoped) === */
+  .page-hero{position:relative;background:#f4f7fb;border-bottom:1px solid rgba(13,30,48,.08);color:#0d1e30;overflow:hidden}
+  .page-hero .wrap{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1.2fr .8fr;gap:18px;align-items:center;padding:calc(var(--header-h,72px) + 12px) 20px 24px}
+  .page-hero .eyebrow{display:inline-block;font-weight:800;font-size:.9rem;color:#0b6b4f;background:#c9f2e4;padding:.22rem .5rem;border-radius:.5rem;margin-bottom:8px}
+  .page-hero h1{margin:0 0 8px;font-size:clamp(1.6rem,2.8vw,2.4rem);font-weight:900;letter-spacing:-.02em}
+  .page-hero p.subcopy{margin:6px 0 0;opacity:.9;max-width:60ch}
+  .page-hero .hero-media{min-height:200px;border-radius:16px;overflow:hidden;box-shadow:0 12px 28px rgba(13,30,48,.12);background-position:center;background-size:cover;background-repeat:no-repeat}
+  @media (max-width:840px){.page-hero .wrap{grid-template-columns:1fr;padding-bottom:18px}.page-hero .hero-media{min-height:180px}}
+</style>
+
+
+<style>
+  /* Full-width hero background slideshow */
+  .page-hero{ position:relative; background:#111; color:#fff; }
+  .page-hero .wrap{ position:relative; z-index:2; }
+  .page-hero .bg-layer{ position:absolute; inset:0; background-size:cover; background-position:center; opacity:0; transition:opacity .9s ease; z-index:0; }
+  .page-hero .bg-layer.show{ opacity:1; }
+  .page-hero::after{
+    content:""; position:absolute; inset:0; z-index:1;
+    background:linear-gradient(180deg, rgba(0,0,0,.45) 0%, rgba(0,0,0,.35) 45%, rgba(0,0,0,.35) 100%);
+    pointer-events:none;
+  }
+</style>
+
+</head>
+<body>
+
+  <!-- ===== Fixed translucent header (replicated) ===== -->
+  <header class="site-header">
+    <div class="head-left">
+      <div class="social-head">
+        <a href="https://facebook.com/akashbariholidays" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://youtube.com/@akashbariholidays" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        <a href="https://instagram.com/akashbariholidays" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+      </div>
+      <a class="brand" href="index.html">
+        <img src="images/logo.png" alt="Akashbari Holidays">
+        <span class="name">Akashbari Holidays</span>
+      </a>
+    </div>
+
+    <!-- Pill-style centered nav with dropdowns -->
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="Holidays.html">Holiday</a>
+
+      <div class="dropdown">
+        <a href="Attraction Asia_heroized_hero_fullbg_no-pagehead_fixed.html" class="drop-toggle">Attractions</a>
+        <div class="dropdown-menu">
+          <a href="Attraction First_page.html">First World</a>
+          <a href="Attraction Asia_heroized_hero_fullbg_no-pagehead_fixed.html">Asian</a>
+        </div>
+      </div>
+
+      <a href="Akashbari Health Tourism_heroized_hero_fullbg.html">Medical Tourism</a>
+
+      
+        <a href="Akashbari Global Study.html" class="drop-toggle">Study Abroad</a>
+        
+      </div>
+
+      <a href="Top operator.html">Operators</a>
+
+        <a href="Branches.html" class="drop-toggle">Contact</a>
+        
+
+      <div class="dropdown">
+        <a href="#" class="drop-toggle">Others</a>
+        <div class="dropdown-menu">
+          <a href="About.html">About</a>
+          <a href="Why Akashbari.html">Why Akashbari?</a>
+          <a href="faq_support.html">FAQ &amp; Support</a>
+          <a href="news.html">News</a>
+          <a href="careenfinal.html">Career</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+<section class="page-hero" data-hero="Attraction Asia">
+
+<script>
+  (function(){
+    try{
+      var hero = document.querySelector('.page-hero');
+      if(!hero) return;
+      // Create two layers for crossfade
+      var a = document.createElement('div'); a.className = 'bg-layer show';
+      var b = document.createElement('div'); b.className = 'bg-layer';
+      hero.prepend(b); hero.prepend(a);
+      var imgs = ['https://source.unsplash.com/1600x900/?asia,landscape', 'https://source.unsplash.com/1600x900/?tokyo,city', 'https://source.unsplash.com/1600x900/?bali,beach'];
+      var idx = 0;
+      function setBg(el, url){ el.style.backgroundImage = 'url("' + url + '")'; }
+      setBg(a, imgs[0]);
+      // use local slide image as the second slide
+      setBg(a, 'images/slide5.jpg');
+      imgs[1] = 'images/slide2.jpg';
+      imgs[2] = 'images/slide6.jpg';
+      imgs[3] = 'images/slide5.jpg';
+      // preload it
+      (new Image()).src = imgs[1];
+      setInterval(function(){
+        idx = (idx + 1) % imgs.length;
+        setBg(b, imgs[idx]);
+        // crossfade
+        b.classList.add('show');
+        a.classList.remove('show');
+        // swap refs
+        var tmp = a; a = b; b = tmp;
+      }, 4500);
+    }catch(e){}
+  })();
+
+
+
+</script>
+
+  <div class="wrap">
+    <div class="copy">
+      <span class="eyebrow">Akashbari Holidays</span>
+      <h1>Akashbari Holidays — Asian Natural Beauty</h1>
+      <p class="subcopy">Explore curated experiences, compare options, and plan with confidence.</p>
+    </div>
+
+    <!--<div class="hero-media" style="background-image:url('images/Coral\ Reefs\ \(Snorkeling\).jpg');"></div>-->
+  </div>
+</section>
+
+  <!-- ===== End header ===== -->
+
+  <!-- FB badge -->
+  <a class="fb-badge" href="https://www.facebook.com/akashbariholidays/" target="_blank" aria-label="Facebook Page">
+    <i class="fab fa-facebook-f"></i>
+    <span class="count">2M+ Followers</span>
+  </a>
+
+  <!-- ===== HERO ===== -->
+
+  
+
+  <main>
+
+    <!-- Thailand -->
+    <section class="country container reveal">
+      <div class="banner">
+        <div class="titlechip">Thailand</div>
+        <div class="desc">Golden temples, street food, and turquoise seas.</div>
+      </div>
+      <div class="grid">
+        <article class="card"><figure class="thumb">
+          <img loading="lazy" alt="Wat Arun, Bangkok" src="https://images.unsplash.com/photo-1548013146-72479768bada?q=80&w=1400&auto=format&fit=crop">
+          <figcaption class="caption">Wat Arun <small>Bangkok</small></figcaption>
+        </figure></article>
+        <article class="card"><figure class="thumb">
+          <img loading="lazy" alt="Phi Phi Islands, Krabi" src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1400&auto=format&fit=crop">
+          <figcaption class="caption">Phi Phi Islands <small>Krabi</small></figcaption>
+        </figure></article>
+        <article class="card"><figure class="thumb">
+          <img loading="lazy" alt="Old City, Chiang Mai" src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?q=80&w=1400&auto=format&fit=crop">
+          <figcaption class="caption">Old City <small>Chiang Mai</small></figcaption>
+        </figure></article>
+        <article class="card"><figure class="thumb">
+          <img loading="lazy" alt="Railay Beach, Krabi" src="https://images.unsplash.com/photo-1503602642458-232111445657?q=80&w=1400&auto=format&fit=crop">
+          <figcaption class="caption">Railay Beach <small>Krabi</small></figcaption>
+        </figure></article>
+      </div>
+    </section>
+
+    <!-- Singapore -->
+    <section class="country container reveal">
+      <div class="banner">
+        <div class="titlechip">Singapore</div>
+        <div class="desc">Futuristic skyline, lush gardens, and vibrant hawker culture.</div>
+      </div>
+      <div class="grid">
+        <article class="card"><figure class="thumb">
+          <img loading="lazy" alt="Marina Bay Sands" src="https://images.unsplash.com/photo-1525625293386-3f8f99389edd?q=80&w=1400&auto=format&fit=crop">
+          <figcaption class="caption">Marina Bay Sands <small>Marina Bay</small></figcaption>
+        </figure></article>
+        <article class="card"><figure class="thumb">
+          <img loading="lazy" alt="Supertree Grove, Gardens by the Bay" src="https://images.unsplash.com/photo-1506806732259-39c2d0268443?q=80&w=1400&auto=format&fit=crop">
+          <figcaption class="caption">Supertree Grove <small>Gardens by the Bay</small></figcaption>
+        </figure></article>
+        <article class="card"><figure class="thumb">
+          <img loading="lazy" alt="Merlion Park" src="https://images.unsplash.com/photo-1551672749-52bd8b6b6634?q=80&w=1400&auto=format&fit=crop">
+          <figcaption class="caption">Merlion Park <small>Downtown</small></figcaption>
+        </figure></article>
+        <article class="card"><figure class="thumb">
+          <img loading="lazy" alt="Jewel Changi Rain Vortex" src="https://images.unsplash.com/photo-1563941400948-cc0b79f0c6c2?q=80&w=1400&auto=format&fit=crop">
+          <figcaption class="caption">Rain Vortex <small>Jewel Changi</small></figcaption>
+        </figure></article>
+      </div>
+    </section>
+
+    <!-- Indonesia -->
+    <section class="country container reveal">
+      <div class="banner">
+        <div class="titlechip">Indonesia</div>
+        <div class="desc">Islands, temples, and tropical escapes.</div>
+      </div>
+      <div class="grid">
+        <article class="card"><figure class="thumb">
+          <img loading="lazy" alt="Tanah Lot, Bali" src="https://images.unsplash.com/photo-1470116945706-e6bf5d5a53ca?q=80&w=1400&auto=format&fit=crop">
+          <figcaption class="caption">Tanah Lot <small>Bali</small></figcaption>
+        </figure></article>
+        <article class="card"><figure class="thumb">
+          <img loading="lazy" alt="Borobudur, Central Java" src="https://images.unsplash.com/photo-1523785570314-8ad39091d99f?q=80&w=1400&auto=format&fit=crop">
+          <figcaption class="caption">Borobudur <small>Central Java</small></figcaption>
+        </figure></article>
+        <article class="card"><figure class="thumb">
+          <img loading="lazy" alt="Komodo National Park" src="https://images.unsplash.com/photo-1543248939-4296e1fea89f?q=80&w=1400&auto=format&fit=crop">
+          <figcaption class="caption">Komodo National Park <small>Flores</small></figcaption>
+        </figure></article>
+        <article class="card"><figure class="thumb">
+          <img loading="lazy" alt="Raja Ampat, West Papua" src="https://images.unsplash.com/photo-1505738451185-7cd9b1769bb0?q=80&w=1400&auto=format&fit=crop">
+          <figcaption class="caption">Raja Ampat <small>West Papua</small></figcaption>
+        </figure></article>
+      </div>
+    </section>
+
+    <!-- Maldives -->
+    <section class="country container reveal">
+      <div class="banner">
+        <div class="titlechip">Maldives</div>
+        <div class="desc">Turquoise lagoons, overwater villas, and coral reefs.</div>
+      </div>
+      <div class="grid">
+        <article class="card"><figure class="thumb">
+          <img loading="lazy" alt="Overwater Villas" src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1400&auto=format&fit=crop">
+          <figcaption class="caption">Overwater Villas <small>Various Atolls</small></figcaption>
+        </figure></article>
+        <article class="card"><figure class="thumb">
+          <img loading="lazy" alt="Maafushi Island" src="https://images.unsplash.com/photo-1515921011400-495b6c87a643?q=80&w=1400&auto=format&fit=crop">
+          <figcaption class="caption">Maafushi <small>Kaafu Atoll</small></figcaption>
+        </figure></article>
+        <article class="card"><figure class="thumb">
+          <img loading="lazy" alt="Hanifaru Bay" src="https://images.unsplash.com/photo-1500375592092-40eb2168fd21?q=80&w=1400&auto=format&fit=crop">
+          <figcaption class="caption">Hanifaru Bay <small>Baa Atoll</small></figcaption>
+        </figure></article>
+        <article class="card"><figure class="thumb">
+          <img loading="lazy" alt="Sea of Stars, Vaadhoo" src="https://images.unsplash.com/photo-1502082553048-f009c37129b9?q=80&w=1400&auto=format&fit=crop">
+          <figcaption class="caption">Sea of Stars <small>Vaadhoo</small></figcaption>
+        </figure></article>
+      </div>
+    </section>
+
+    <!-- Sri Lanka -->
+    <section class="country container reveal">
+      <div class="banner">
+        <div class="titlechip">Sri Lanka</div>
+        <div class="desc">Tea hills, ancient fortresses, and coastal forts.</div>
+      </div>
+      <div class="grid">
+        <article class="card"><figure class="thumb">
+          <img loading="lazy" alt="Sigiriya Rock Fortress" src="https://images.unsplash.com/photo-1605649487212-47c73b4a1d80?q=80&w=1400&auto=format&fit=crop">
+          <figcaption class="caption">Sigiriya <small>Matale District</small></figcaption>
+        </figure></article>
+        <article class="card"><figure class="thumb">
+          <img loading="lazy" alt="Nine Arches Bridge, Ella" src="https://images.unsplash.com/photo-1534447677768-be436bb09401?q=80&w=1400&auto=format&fit=crop">
+          <figcaption class="caption">Nine Arches Bridge <small>Ella</small></figcaption>
+        </figure></article>
+        <article class="card"><figure class="thumb">
+          <img loading="lazy" alt="Temple of the Tooth, Kandy" src="https://images.unsplash.com/photo-1549880338-65ddcdfd017b?q=80&w=1400&auto=format&fit=crop">
+          <figcaption class="caption">Temple of the Tooth <small>Kandy</small></figcaption>
+        </figure></article>
+        <article class="card"><figure class="thumb">
+          <img loading="lazy" alt="Galle Fort" src="https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=1400&auto=format&fit=crop">
+          <figcaption class="caption">Galle Fort <small>Galle</small></figcaption>
+        </figure></article>
+      </div>
+    </section>
+
+    <!-- Nepal -->
+    <section class="country container reveal">
+      <div class="banner">
+        <div class="titlechip">Nepal</div>
+        <div class="desc">Himalayan peaks and sacred sites.</div>
+      </div>
+      <div class="grid">
+        <article class="card"><figure class="thumb">
+          <img loading="lazy" alt="Mount Everest, Sagarmatha" src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?q=80&w=1400&auto=format&fit=crop">
+          <figcaption class="caption">Mount Everest <small>Sagarmatha</small></figcaption>
+        </figure></article>
+        <article class="card"><figure class="thumb">
+          <img loading="lazy" alt="Pashupatinath Temple, Kathmandu" src="https://images.unsplash.com/photo-1589308078053-af1c82be8b0a?q=80&w=1400&auto=format&fit=crop">
+          <figcaption class="caption">Pashupatinath Temple <small>Kathmandu</small></figcaption>
+        </figure></article>
+        <article class="card"><figure class="thumb">
+          <img loading="lazy" alt="Bhaktapur Durbar Square" src="https://images.unsplash.com/photo-1589308077852-2b9962a084de?q=80&w=1400&auto=format&fit=crop">
+          <figcaption class="caption">Durbar Square <small>Bhaktapur</small></figcaption>
+        </figure></article>
+        <article class="card"><figure class="thumb">
+          <img loading="lazy" alt="Phewa Lake, Pokhara" src="https://images.unsplash.com/photo-1545259741-2ea3ebf61fa9?q=80&w=1400&auto=format&fit=crop">
+          <figcaption class="caption">Phewa Lake <small>Pokhara</small></figcaption>
+        </figure></article>
+      </div>
+    </section>
+
+    <!-- Bhutan -->
+    <section class="country container reveal">
+      <div class="banner">
+        <div class="titlechip">Bhutan</div>
+        <div class="desc">Clifftop monasteries and serene valleys.</div>
+      </div>
+      <div class="grid">
+        <article class="card"><figure class="thumb">
+          <img loading="lazy" alt="Paro Taktsang (Tiger’s Nest)" src="https://images.unsplash.com/photo-1544989164-31dc3c645987?q=80&w=1400&auto=format&fit=crop">
+          <figcaption class="caption">Tiger’s Nest <small>Paro</small></figcaption>
+        </figure></article>
+        <article class="card"><figure class="thumb">
+          <img loading="lazy" alt="Punakha Dzong" src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?q=80&w=1400&auto=format&fit=crop">
+          <figcaption class="caption">Punakha Dzong <small>Punakha</small></figcaption>
+        </figure></article>
+        <article class="card"><figure class="thumb">
+          <img loading="lazy" alt="Dochula Pass" src="https://images.unsplash.com/photo-1566917440317-5a481f2e15d0?q=80&w=1400&auto=format&fit=crop">
+          <figcaption class="caption">Dochula Pass <small>Thimphu Hwy</small></figcaption>
+        </figure></article>
+        <article class="card"><figure class="thumb">
+          <img loading="lazy" alt="Buddha Dordenma, Thimphu" src="https://images.unsplash.com/photo-1564495584622-4e8f5d0f08ad?q=80&w=1400&auto=format&fit=crop">
+          <figcaption class="caption">Buddha Dordenma <small>Thimphu</small></figcaption>
+        </figure></article>
+      </div>
+    </section>
+
+    <!-- United Kingdom -->
+    <section class="country container reveal">
+      <div class="banner">
+        <div class="titlechip">United Kingdom</div>
+        <div class="desc">Royal history, dramatic coasts, and green countryside.</div>
+      </div>
+      <div class="grid">
+        <article class="card"><figure class="thumb">
+          <img loading="lazy" alt="Tower Bridge, London" src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?q=80&w=1400&auto=format&fit=crop">
+          <figcaption class="caption">Tower Bridge <small>London</small></figcaption>
+        </figure></article>
+        <article class="card"><figure class="thumb">
+          <img loading="lazy" alt="Stonehenge, Wiltshire" src="https://images.unsplash.com/photo-1543342386-1cf6624b9987?q=80&w=1400&auto=format&fit=crop">
+          <figcaption class="caption">Stonehenge <small>Wiltshire</small></figcaption>
+        </figure></article>
+        <article class="card"><figure class="thumb">
+          <img loading="lazy" alt="Edinburgh Castle, Scotland" src="https://images.unsplash.com/photo-1528150177507-5bbf0b1a0dd3?q=80&w=1400&auto=format&fit=crop">
+          <figcaption class="caption">Edinburgh Castle <small>Edinburgh</small></figcaption>
+        </figure></article>
+        <article class="card"><figure class="thumb">
+          <img loading="lazy" alt="Giant's Causeway, Northern Ireland" src="https://images.unsplash.com/photo-1482859602406-7651a899d37d?q=80&w=1400&auto=format&fit=crop">
+          <figcaption class="caption">Giant’s Causeway <small>County Antrim</small></figcaption>
+        </figure></article>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== Footer (replicated) ===== -->
+  <footer>
+    <div class="footer-wrap">
+      <div class="fgrid">
+        <div class="fcol">
+          <h3>Newsletter</h3>
+          <form onsubmit="return false;" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+            <input style="height:38px;border:1px solid #d9d9d9;border-radius:8px;padding:0 .7rem;min-width:220px" type="email" placeholder="Enter your email">
+            <button class="btn">Subscribe</button>
+          </form>
+        </div>
+        <div class="fcol">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="tours.html">Tours</a></li>
+            <li><a href="operators.html">Operators</a></li>
+            <li><a href="branches.html">Branches</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="fcol">
+          <h3>Information</h3>
+          <ul>
+            <li><a href="#">Help</a></li>
+            <li><a href="#">Privacy</a></li>
+            <li><a href="#">Terms</a></li>
+          </ul>
+        </div>
+        <div class="fcol">
+          <h3>Follow Us</h3>
+          <div class="footer-social">
+            <a href="https://facebook.com/akashbariholidays" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://youtube.com/@akashbariholidays" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+            <a href="https://instagram.com/akashbariholidays" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="https://linkedin.com/company/akashbariholidays" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="copy">© 2025 Akashbari Holidays</div>
+    </div>
+  </footer>
+
+  <script>
+    // mark page loaded + fade images when ready
+    window.addEventListener('load', () => {
+      document.body.classList.add('loaded');
+      document.querySelectorAll('.thumb img').forEach(img=>{
+        if(img.complete){ img.style.filter='opacity(1)'; }
+        else{ img.addEventListener('load', ()=> img.style.filter='opacity(1)'); }
+      });
+    });
+
+    // scroll-reveal
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){ entry.target.classList.add('in'); io.unobserve(entry.target); }
+      });
+    }, {threshold:.12, rootMargin:'0px 0px -40px 0px'});
+    document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+  </script>
+</body>
+</html>

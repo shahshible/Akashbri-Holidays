@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Careers — Akashbari Holidays</title>
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    /* ===== Site tokens (adds header/footer vars without disturbing page styles) ===== */
+    :root{
+      /* Existing careers page palette (kept) */
+      --ink:#223843; --muted:#223843; --bg:#eff1f3; --paper:#ffffff;
+      --accent:#d77a61; --ring:rgba(34,56,67,.18); --green:#d77a61; --red:#223843;
+      --radius:14px; --shadow:0 10px 30px rgba(34,56,67,.10); --container:1100px;
+
+      /* Header/Footer globals from site */
+      --brand-dark:#0d1e30;
+      --brand-accent:#ffe044;
+      --site-green:#25d366;
+      --header-h:72px;
+      --foot-sep: rgba(255,255,255,.14);
+    }
+
+    *{box-sizing:border-box}
+    html, body, button, input, select, textarea { font-family: Arial, Helvetica, sans-serif; }
+    html, body{margin:0}
+    body{background:var(--bg);color:var(--ink); padding-top:var(--header-h)}
+
+    a{text-decoration:none;color:inherit}
+
+    /* ===========================
+       Fixed Header (replicated)
+       =========================== */
+    header{
+      position:fixed; inset:0 0 auto 0; height:var(--header-h); z-index:1200;
+      display:flex; align-items:center; gap:5px; padding:20px 20px;
+      background:rgba(13,30,48,.55);
+      -webkit-backdrop-filter:saturate(120%) blur(8px);
+      backdrop-filter:saturate(120%) blur(8px);
+      border-bottom:1px solid rgba(255,255,255,.08);
+    }
+    .head-left{display:flex;align-items:center;gap:12px}
+    .brand{display:flex;align-items:center;gap:10px}
+    .brand img{height:75px;}
+    .brand .name{font-weight:800;color:#dc8e07;font-size:1.1rem;}
+    a,a:visited,a:hover,a:focus,a:active{ text-decoration:none!important }
+
+    /* Centered navigation (pill-style) */
+    nav{
+      position:absolute; left:50%; top:50%;
+      transform:translate(-50%,-50%);
+      display:flex; gap:8px; flex-wrap:wrap; justify-content:center;
+      z-index:1300;
+    }
+    nav a{
+      background:var(--brand-accent);
+      color:var(--brand-dark) !important;
+      padding:.24rem .48rem;
+      border-radius:999px;
+      font-weight:800;
+      font-size:.78rem;
+      display:inline-block;
+      transition:transform .15s ease, filter .15s ease, box-shadow .15s ease;
+      white-space:nowrap;
+    }
+    nav a:hover,
+    nav a:focus-visible{
+      transform:translateY(-1px);
+      filter:brightness(.96);
+      box-shadow:0 6px 16px rgba(13,30,48,.25);
+    }
+
+    /* Dropdowns */
+    .dropdown{position:relative; display:inline-flex; align-items:center}
+    .dropdown > a.drop-toggle{ position:relative; padding-right:1.1rem; }
+    .dropdown > a.drop-toggle::after{
+      content:"\f0d7";
+      font-family:"Font Awesome 6 Free"; font-weight:900;
+      position:absolute; right:.4rem; top:50%; transform:translateY(-50%);
+      font-size:.65rem; color:var(--brand-dark);
+      transition:color .2s ease;
+    }
+    .dropdown:hover > a.drop-toggle::after{ color:var(--brand-accent); }
+    .dropdown-menu{
+      position:absolute; top:calc(100% + 8px); left:50%; transform:translateX(-50%);
+      min-width:220px; background:#f4f0f0;
+      border-radius:12px; box-shadow:0 14px 34px rgba(13,30,48,.18);
+      border:1px solid rgba(13,30,48,.10); padding:8px; display:none; z-index:1400;
+    }
+    .dropdown-menu a{
+      display:block; background:#fff; color:#0b1e31 !important;
+      border-radius:10px; padding:.48rem .6rem; font-weight:800; font-size:.8rem;
+      transition:background .15s ease, transform .15s ease;
+    }
+    .dropdown-menu a:hover,
+    .dropdown-menu a:focus-visible{ background:#8ae1c4; transform:translateX(2px); }
+    .dropdown:hover .dropdown-menu,
+    .dropdown:focus-within .dropdown-menu{ display:block; }
+
+    /* FB circular badge */
+    .fb-badge{
+      position:fixed; top:88px; right:16px; z-index:1100;
+      width:92px; height:92px; border-radius:50%;
+      background:rgba(13,30,48,.55);
+      border:2px solid var(--brand-accent);
+      display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px;
+      text-align:center; color:#fff; font-weight:800;
+      box-shadow:0 0 0 6px rgba(255,224,68,.18), 0 12px 26px rgba(0,0,0,.28);
+      text-shadow:0 1px 2px rgba(0,0,0,.35);
+      padding:6px;
+      transition:transform .15s ease, filter .15s ease;
+    }
+    .fb-badge:hover,
+    .fb-badge:focus-visible{ transform:translateY(-2px); filter:brightness(1.05); }
+    .fb-badge i{
+      display:inline-flex; align-items:center; justify-content:center;
+      width:30px; height:30px; border-radius:50%;
+      background:#1877F2; color:#fff; font-size:1rem;
+      box-shadow:0 2px 6px rgba(0,0,0,.25);
+    }
+    .fb-badge .count{
+      display:inline-block; max-width:72px;
+      font-size:11px; font-weight:900; color:var(--brand-accent);
+      white-space:normal; line-height:1.1;
+    }
+
+    /* ===========================
+       Careers page original styles (unchanged)
+       =========================== */
+    .wrap{max-width:var(--container);margin:0 auto;padding:34px 18px}
+    .hero{
+      background:
+        radial-gradient(700px 300px at 80% 20%, rgba(215,122,97,.25), transparent 60%),
+        radial-gradient(600px 260px at 90% 10%, rgba(34,56,67,.18), transparent 55%),
+        #eff1f3;
+      border:1px solid var(--ring); border-radius:20px; padding:28px; box-shadow:var(--shadow)
+    }
+    .badge{
+      display:inline-flex;align-items:center;gap:8px;padding:.4rem .7rem;border-radius:999px;
+      background:#d77a61;color:#fff;font-weight:800;font-size:.84rem
+    }
+    .hero h1{font-size:clamp(28px,4vw,44px);margin:14px 0 8px}
+    .hero p{color:rgba(34,56,67,.85);margin:0 0 16px;max-width:700px}
+    .filters{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:8px}
+    .pill{
+      display:inline-flex;align-items:center;gap:8px;padding:.44rem .74rem;border-radius:999px;
+      border:2px solid #d77a61;background:transparent;color:#d77a61;font-weight:800;font-size:.86rem;cursor:pointer;
+      transition:transform .15s, background .15s, color .15s
+    }
+    .pill:hover{transform:translateY(-1px)}
+    .pill.active{background:#d77a61;color:#fff}
+
+    .divider{height:1px;background:var(--ring);margin:22px 0}
+
+    .job{
+      display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;
+      padding:16px;
+      margin:14px 0;
+      border:1px solid var(--ring);
+      border-radius:var(--radius);
+      background:var(--paper);
+      box-shadow:var(--shadow);
+      overflow:hidden;
+    }
+    .job:last-child{border-bottom:none}
+    .job h3{margin:0 0 6px;font-size:1.15rem}
+    .job p{margin:0 0 10px;color:rgba(34,56,67,.85)}
+    .tags{display:flex;gap:10px;flex-wrap:wrap}
+    .tag{
+      display:inline-flex;align-items:center;gap:8px;padding:.34rem .62rem;border-radius:999px;
+      border:1.5px solid rgba(34,56,67,.25);background:#fff;font-weight:800;font-size:.82rem;color:#223843
+    }
+
+    .actions-right{display:flex;align-items:center;gap:10px}
+    .apply{
+      color:#223843;font-weight:900;white-space:nowrap;display:inline-flex;align-items:center;gap:8px;
+      padding:.44rem .64rem;border-radius:12px;border:1px solid transparent
+    }
+    .apply:hover{background:#d77a61;color:#fff}
+    .apply.disabled{color:rgba(34,56,67,.45);border:1px dashed rgba(34,56,67,.35);pointer-events:none}
+
+    .switch{
+      display:inline-flex;align-items:center;gap:8px;border-radius:999px;border:1.5px solid var(--ring);
+      padding:.3rem .6rem;background:#fff;font-weight:900;font-size:.82rem;cursor:pointer;
+      transition:filter .15s ease, transform .15s ease, background .15s ease;
+      color:#223843;
+    }
+    .switch:hover{transform:translateY(-1px)}
+    .switch .dot{width:10px;height:10px;border-radius:50%}
+    .switch.open{border-color:rgba(215,122,97,.35); background:rgba(215,122,97,.10); color:#223843}
+    .switch.open .dot{background:#d77a61}
+    .switch.closed{border-color:var(--ring); background:#eff1f3; color:rgba(34,56,67,.7)}
+    .switch.closed .dot{background:#223843}
+
+    .cta{
+      margin-top:26px;background:#223843;color:#fff;border-radius:16px;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px
+    }
+    .cta a{
+      background:#d77a61;color:#fff;font-weight:900;padding:.6rem .9rem;border-radius:12px
+    }
+    .cta a:hover{filter:brightness(.95)}
+
+    @media (max-width:680px){
+      .job{grid-template-columns:1fr}
+      .actions-right{justify-self:start}
+    }
+
+    /* ===== Footer (replicated) ===== */
+    footer{background:#0d1e30;color:#fff;margin-top:40px}
+    .footer-wrap{max-width:1180px;margin:0 auto;padding:28px 20px}
+    .fgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+    .fcol{padding-right:18px;border-right:1px solid var(--foot-sep)}
+    .fcol:last-child{border-right:none;padding-right:0}
+    @media (max-width:900px){
+      .fgrid{grid-template-columns:repeat(2,1fr)}
+      .fcol{border-right:none;padding-right:0;border-bottom:1px solid var(--foot-sep);padding-bottom:18px;margin-bottom:18px}
+      .fcol:last-child{border-bottom:none;margin-bottom:0}
+    }
+    @media (max-width:540px){.fgrid{grid-template-columns:1fr}}
+    .fcol h3{margin:0 0 12px;color:var(--brand-accent)}
+    .fcol ul{list-style:none;padding:0;margin:0}
+    .fcol li{margin:6px 0}
+    .fcol a{
+      color:#fff; opacity:.95;
+      transition:opacity .15s ease, transform .15s ease, filter .15s ease;
+    }
+    .fcol a:hover,
+    .fcol a:focus-visible{
+      opacity:1;
+      transform:translateX(2px);
+      filter:brightness(1.08);
+    }
+    .footer-social{display:flex;gap:12px;align-items:center}
+    .footer-social a{
+      display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:transparent;
+      transition:transform .15s ease, filter .15s ease;
+    }
+    .footer-social a:hover,
+    .footer-social a:focus-visible{
+      transform:translateY(-1px) scale(1.05);
+      filter:brightness(1.1);
+    }
+    .footer-social i{color:var(--brand-accent);font-size:1.2rem;filter:drop-shadow(0 0 3px rgba(255,224,68,.35))}
+    .copy{border-top:1px solid var(--foot-sep);text-align:center;padding:12px;color:#d7dbe2}
+
+    /* Subscribe button utility */
+    .btn{
+      height:38px; border:0; border-radius:8px; padding:0 .9rem; font-weight:800;
+      background:var(--brand-accent); color:#111; cursor:pointer;
+      transition:transform .15s ease, filter .15s ease, box-shadow .15s ease;
+    }
+    .btn:hover,.btn:focus-visible{ transform:translateY(-1px); filter:brightness(.97); box-shadow:0 8px 18px rgba(13,30,48,.18); }
+  </style>
+
+<style>
+  /* Remove underline ONLY in header, footer, and FB badge */
+  header.site-header a,
+  header.site-header nav a,
+  header.site-header .social-head a,
+  a.fb-badge,
+  a.fb-badge i,
+  footer .fcol a,
+  footer .footer-social a{
+    text-decoration: none !important;
+  }
+  header.site-header a:hover,
+  header.site-header a:focus-visible,
+  a.fb-badge:hover,
+  a.fb-badge:focus-visible,
+  footer .fcol a:hover,
+  footer .fcol a:focus-visible,
+  footer .footer-social a:hover,
+  footer .footer-social a:focus-visible{
+    text-decoration: none !important;
+  }
+</style>
+
+</head>
+<body>
+
+  <!-- ===== Fixed translucent header (replicated) ===== -->
+  <header>
+    <div class="head-left">
+      <div class="social-head">
+        <a href="https://facebook.com/akashbariholidays" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://youtube.com/@akashbariholidays" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        <a href="https://instagram.com/akashbariholidays" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+      </div>
+      <a class="brand" href="index.html">
+        <img src="images/logo.png" alt="Akashbari Holidays">
+        <span class="name">Akashbari Holidays</span>
+      </a>
+    </div>
+
+    <!-- Pill-style centered nav with dropdowns -->
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="mon_morning_tours.html">Holiday</a>
+
+      <div class="dropdown">
+        <a href="attractions.html" class="drop-toggle">Attractions</a>
+        <div class="dropdown-menu">
+          <a href="attractions-FirstWorld.html">First World</a>
+          <a href="attractions-Asian.html">Asian</a>
+        </div>
+      </div>
+
+      <a href="Akashbari Health Tourism.html">Medical Tourism</a>
+
+      <div class="dropdown">
+        <a href="#" class="drop-toggle">Study Abroad</a>
+        <div class="dropdown-menu">
+          <a href="Akashbari Global Study.html">Akashbari Global Study</a>
+          <a href="rupkotha_education.html">Rupkotha Education</a>
+        </div>
+      </div>
+
+      <a href="mon_morning_branches_oparetors.html">Operators</a>
+
+      <div class="dropdown">
+        <a href="#" class="drop-toggle">Contact</a>
+        <div class="dropdown-menu">
+          <a href="contact_head_office.html">Head Office</a>
+          <a href="contact_dhanmondi.html">Dhanmondi</a>
+          <a href="contact_uttara.html">Uttara</a>
+          <a href="contact_mirpur.html">Mirpur</a>
+          <a href="contact_sylhet.html">Sylhet</a>
+        </div>
+      </div>
+
+      <div class="dropdown">
+        <a href="#" class="drop-toggle">Others</a>
+        <div class="dropdown-menu">
+          <a href="About.html">About</a>
+          <a href="Why Akashbari.html">Why Akashbari?</a>
+          <a href="faq_support.html">FAQ &amp; Support</a>
+          <a href="news.html">News</a>
+          <a href="careenfinal.html">Career</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+  <!-- ===== End header ===== -->
+
+  <!-- FB badge -->
+  <a class="fb-badge" href="https://www.facebook.com/akashbariholidays/" target="_blank" aria-label="Facebook Page">
+    <i class="fab fa-facebook-f"></i>
+    <span class="count">2M+ Followers</span>
+  </a>
+
+  <!-- ===== Careers content (unchanged) ===== -->
+  <main class="wrap">
+    <section class="hero">
+      <span class="badge"><i class="fa-solid fa-bullhorn"></i> We’re hiring!</span>
+      <h1>Be part of our mission</h1>
+      <p>Send your application directly by email. Please include your CV and any portfolio links.</p>
+
+      <div class="filters" id="deptFilters">
+        <button class="pill active" data-dept="all">View all</button>
+        <button class="pill" data-dept="Development">Development</button>
+        <button class="pill" data-dept="Design">Design</button>
+        <button class="pill" data-dept="Marketing">Marketing</button>
+        <button class="pill" data-dept="Customer Service">Customer Service</button>
+        <button class="pill" data-dept="Operations">Operations</button>
+        <button class="pill" data-dept="Finance">Finance</button>
+        <button class="pill" data-dept="Management">Management</button>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <section id="jobs">
+      <article class="job" data-dept="Design" data-open="true" style="background: rgba(215,122,97,.10); border-top:1px solid var(--ring);">
+        <div>
+          <h3 style="background:#d77a61;">Product Designer</h3>
+          <p>We’re looking for a mid-level product designer to join our team.</p>
+          <div class="tags">
+            <span class="tag"><i class="fa-solid fa-house-laptop"></i> Remote</span>
+            <span class="tag"><i class="fa-regular fa-circle"></i> Full-time</span>
+            <span class="tag"><i class="fa-solid fa-layer-group"></i> Design</span>
+          </div>
+        </div>
+        <div class="actions-right">
+          <a class="apply" href="#" data-job="Product Designer">Apply <i class="fa-solid fa-envelope"></i></a>
+          <button class="switch"><span class="dot"></span><span class="label">Open</span></button>
+        </div>
+      </article>
+
+      <article class="job" data-dept="Development" data-open="false" style="background: rgba(34,56,67,.06); border-top:1px solid var(--ring);">
+        <div>
+          <h3 style="background:#d77a61;">Engineering Manager</h3>
+          <p>We’re looking for an experienced engineering manager to join our team.</p>
+          <div class="tags">
+            <span class="tag"><i class="fa-regular fa-circle"></i> Full-time</span>
+            <span class="tag"><i class="fa-solid fa-code"></i> Development</span>
+          </div>
+        </div>
+        <div class="actions-right">
+          <a class="apply" href="#" data-job="Engineering Manager">Apply <i class="fa-solid fa-envelope"></i></a>
+          <button class="switch"><span class="dot"></span><span class="label">Closed</span></button>
+        </div>
+      </article>
+
+      <article class="job" data-dept="Customer Service" data-open="true" style="background: rgba(215,122,97,.10); border-top:1px solid var(--ring);">
+        <div>
+          <h3 style="background:#d77a61;">Customer Success Manager</h3>
+          <p>Support our travelers across channels and ensure great experiences.</p>
+          <div class="tags">
+            <span class="tag"><i class="fa-solid fa-headset"></i> Customer Service</span>
+            <span class="tag"><i class="fa-regular fa-circle"></i> Full-time</span>
+          </div>
+        </div>
+        <div class="actions-right">
+          <a class="apply" href="#" data-job="Customer Success Manager">Apply <i class="fa-solid fa-envelope"></i></a>
+          <button class="switch"><span class="dot"></span><span class="label">Open</span></button>
+        </div>
+      </article>
+
+      <article class="job" data-dept="Operations" data-open="true" style="background: rgba(34,56,67,.06); border-top:1px solid var(--ring);">
+        <div>
+          <h3 style="background:#d77a61;">Operations Coordinator</h3>
+          <p>Coordinate tours, vendor relations, and on-ground logistics with excellence.</p>
+          <div class="tags">
+            <span class="tag"><i class="fa-solid fa-location-dot"></i> Dhaka, Hybrid</span>
+            <span class="tag"><i class="fa-regular fa-circle"></i> Full-time</span>
+          </div>
+        </div>
+        <div class="actions-right">
+          <a class="apply" href="#" data-job="Operations Coordinator">Apply <i class="fa-solid fa-envelope"></i></a>
+          <button class="switch"><span class="dot"></span><span class="label">Closed</span></button>
+        </div>
+      </article>
+
+      <article class="job" data-dept="Finance" data-open="false" style="background: rgba(215,122,97,.10); border-top:1px solid var(--ring);">
+        <div>
+          <h3 style="background:#d77a61;">Finance Associate</h3>
+          <p>Help us keep numbers tidy—billing, reconciliations, and reporting.</p>
+          <div class="tags">
+            <span class="tag"><i class="fa-solid fa-calculator"></i> Finance</span>
+            <span class="tag"><i class="fa-regular fa-circle"></i> Full-time</span>
+          </div>
+        </div>
+        <div class="actions-right">
+          <a class="apply" href="#" data-job="Finance Associate">Apply <i class="fa-solid fa-envelope"></i></a>
+          <button class="switch"><span class="dot"></span><span class="label">Closed</span></button>
+        </div>
+      </article>
+
+      <article class="job" data-dept="Marketing" data-open="true" style="background: rgba(34,56,67,.06); border-top:1px solid var(--ring);">
+        <div>
+          <h3 style="background:#d77a61;">Marketing Specialist</h3>
+          <p>Run performance campaigns across social and search for our key markets.</p>
+          <div class="tags">
+            <span class="tag"><i class="fa-solid fa-bullhorn"></i> Marketing</span>
+            <span class="tag"><i class="fa-regular fa-circle"></i> Full-time</span>
+          </div>
+        </div>
+        <div class="actions-right">
+          <a class="apply" href="#" data-job="Marketing Specialist">Apply <i class="fa-solid fa-envelope"></i></a>
+          <button class="switch"><span class="dot"></span><span class="label">closed</span></button>
+        </div>
+      </article>
+
+      <article class="job" data-dept="Management" data-open="true" style="background: rgba(215,122,97,.10); border-top:1px solid var(--ring);">
+        <div>
+          <h3 style="background:#d77a61;">General Manager, Branch</h3>
+          <p>Lead a high-performing branch with P&amp;L responsibility and team growth.</p>
+          <div class="tags">
+            <span class="tag"><i class="fa-solid fa-user-tie"></i> Management</span>
+            <span class="tag"><i class="fa-regular fa-circle"></i> Full-time</span>
+          </div>
+        </div>
+        <div class="actions-right">
+          <a class="apply" href="#" data-job="General Manager, Branch">Apply <i class="fa-solid fa-envelope"></i></a>
+          <button class="switch"><span class="dot"></span><span class="label">closed</span></button>
+        </div>
+      </article>
+    </section>
+
+    <div class="cta">
+      <div><strong>General applications:</strong><br/>Email your CV and details to our team.</div>
+      <a href="mailto:careers@akashbari.com?subject=General%20Application%20—%20Akashbari%20Holidays&body=Hello%20Akashbari%20Team,%0D%0A%0D%0AI'm%20interested%20in%20joining.%20Please%20find%20my%20CV%20attached.%0D%0A%0D%0AName:%20%0D%0APhone:%20%0D%0ALocation:%20%0D%0ADepartment:%20%0D%0ARole:%20%0D%0APortfolio/LinkedIn:%20%0D%0A%0D%0AThanks!">Email careers@akashbari.com</a>
+    </div>
+  </main>
+
+  <!-- ===== Footer (replicated) ===== -->
+  <footer>
+    <div class="footer-wrap">
+      <div class="fgrid">
+        <div class="fcol">
+          <h3>Newsletter</h3>
+          <form onsubmit="return false;" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+            <input style="height:38px;border:1px solid #d9d9d9;border-radius:8px;padding:0 .7rem;min-width:220px" type="email" placeholder="Enter your email">
+            <button class="btn">Subscribe</button>
+          </form>
+        </div>
+        <div class="fcol">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="Holidays.html">Tours</a></li>
+            <li><a href="Top operator.html">Operators</a></li>
+            <li><a href="Branches.html">Branches</a></li>
+            <li><a href="Branches.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="fcol">
+          <h3>Information</h3>
+          <ul>
+            <li><a href="#">Help</a></li>
+            <li><a href="#">Privacy</a></li>
+            <li><a href="#">Terms</a></li>
+          </ul>
+        </div>
+        <div class="fcol">
+          <h3>Follow Us</h3>
+          <div class="footer-social">
+            <a href="https://facebook.com/akashbariholidays" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://youtube.com/@akashbariholidays" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+            <a href="https://instagram.com/akashbariholidays" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="https://linkedin.com/company/akashbariholidays" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="copy">© 2025 Akashbari Holidays</div>
+    </div>
+  </footer>
+  <script>
+    /* ===== Department filter ===== */
+    const pills = [...document.querySelectorAll('.pill[data-dept]')];
+    const jobs  = [...document.querySelectorAll('.job')];
+
+    pills.forEach(p => {
+      p.addEventListener('click', () => {
+        pills.forEach(x => x.classList.remove('active'));
+        p.classList.add('active');
+        const dept = p.dataset.dept;
+        jobs.forEach(job => job.style.display = (dept === 'all' || job.dataset.dept === dept) ? '' : 'none');
+      });
+    });
+
+    /* ===== Switch + Apply (mailto) ===== */
+    const MAIL = 'careers@akashbari.com';
+
+    function syncJobUI(job){
+      const isOpen = String(job.dataset.open).toLowerCase() === 'true';
+      const apply = job.querySelector('.apply');
+      const sw = job.querySelector('.switch');
+      const label = sw.querySelector('.label');
+      const role = apply.dataset.job;
+
+      const subject = encodeURIComponent(`Application - ${role}`);
+      const body = encodeURIComponent(
+`Hello Akashbari Team,
+
+I'm applying for the "${role}" position. Please find my CV attached.
+
+Name:
+Phone:
+Location:
+Portfolio/LinkedIn:
+
+Thanks!`
+      );
+      apply.href = `mailto:${MAIL}?subject=${subject}&body=${body}`;
+
+      sw.classList.toggle('open', isOpen);
+      sw.classList.toggle('closed', !isOpen);
+      label.textContent = isOpen ? 'Open' : 'Closed';
+      if(isOpen){
+        apply.classList.remove('disabled');
+        apply.setAttribute('aria-disabled','false');
+        apply.title = `Apply via email to ${MAIL}`;
+      }else{
+        apply.classList.add('disabled');
+        apply.setAttribute('aria-disabled','true');
+        apply.title = 'Position closed';
+      }
+    }
+
+    document.querySelectorAll('.job').forEach(syncJobUI);
+
+    document.querySelectorAll('.switch').forEach(sw=>{
+      sw.addEventListener('click', ()=>{
+        const job = sw.closest('.job');
+        const current = String(job.dataset.open).toLowerCase() === 'true';
+        job.dataset.open = String(!current);
+        syncJobUI(job);
+      });
+    });
+  </script>
+
+</body>
+</html>

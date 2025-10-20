@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Added to <head> -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Akashbari Global service — Study Abroad, Simplified</title>
+  <meta name="description" content="Akashbari GLOBAL Study helps Bangladeshi students choose programs, apply to top universities, secure visas and scholarships, and launch global careers." />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+     :root{
+    --brand-dark:#0d1e30;
+    --brand-accent:#ffe044;      /* brand yellow */
+    --green:#25d366;             /* section headline & “View All” */
+    --container:1180px;
+    --radius:14px;
+    --shadow-sm:0 4px 14px rgba(13,30,48,.10);
+    --shadow-md:0 14px 34px rgba(13,30,48,.18);
+    --foot-sep:rgba(255,255,255,.14);
+    --bg-overlay:rgba(221, 214, 12, 0.985);
+    --header-h:72px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    font-family:Arial,Helvetica,sans-serif;
+    background:#0a1626 url("images/page-BG.jpg") center/cover fixed no-repeat;
+    color:#222;
+    padding-top:var(--header-h);
+  }
+    /* Never underline links (even hover/focus) */
+  a,a:visited,a:hover,a:focus,a:active{ text-decoration:none!important }
+
+  /* ===== Fixed header (transparent) ===== */
+  header{
+    position:fixed; inset:0 0 auto 0; height:var(--header-h); z-index:1200;
+    display:flex; align-items:center; gap:5px; padding:20px 20px;
+    background:rgba(13,30,48,.55);
+    -webkit-backdrop-filter:saturate(120%) blur(8px);
+    backdrop-filter:saturate(120%) blur(8px);
+    border-bottom:1px solid rgba(255,255,255,.08);
+  }
+  .head-left{display:flex;align-items:center;gap:12px}
+  .brand{display:flex;align-items:center;gap:10px}
+  .brand img{height:5px}
+  .brand .name{font-weight:800;color:#dc8e07}
+
+  /* Centered navigation */
+  nav{
+    position:absolute; left:50%; top:50%;
+    transform:translate(-50%,-50%);
+    display:flex; gap:10px; flex-wrap:wrap; justify-content:center;
+    z-index:1300;
+  }
+  nav a{
+    background:var(--brand-accent);
+    color:var(--brand-dark) !important;
+    padding:.324rem .612rem;
+    border-radius:999px;
+    font-weight:900;
+    font-size:.900rem;
+    display:inline-block;
+    transition:transform .15s ease, filter .15s ease, box-shadow .15s ease;
+    white-space:nowrap;
+    box-shadow:0 0 0 rgba(0,0,0,0);
+  }
+  nav a:hover,
+  nav a:focus-visible{
+    transform:translateY(-1px);
+    filter:brightness(.96);
+    box-shadow:0 6px 16px rgba(13,30,48,.25);
+  }
+
+  .social-head{display:flex;gap:10px;margin-right:8px}
+  .social-head a{
+    color:var(--brand-accent);font-size:1rem;line-height:0;
+    transition:transform .15s ease, filter .15s ease;
+  }
+  .social-head a:hover,
+  .social-head a:focus-visible{
+    transform:translateY(-1px) scale(1.05);
+    filter:brightness(1.1);
+  }
+
+  /* ===== Dropdown styles ===== */
+  .dropdown{position:relative; display:inline-flex; align-items:center}
+  .dropdown > a.drop-toggle{ position:relative; padding-right:1.1rem; }
+  .dropdown > a.drop-toggle::after{
+    content:"\f0d7"; 
+    font-family:"Font Awesome 6 Free"; font-weight:900;
+    position:absolute; right:.4rem; top:50%; transform:translateY(-50%); font-size:1rem;
+    color:var(--brand-dark);
+      transition:color .2s ease;
+  }
+  .dropdown:hover > a.drop-toggle::after{
+      color:var(--brand-accent);
+    }
+  .dropdown-menu{
+    position:absolute; top:calc(100% + 8px); left:50%; transform:translateX(-50%);
+    min-width:220px; background:#f4f0f0; 
+    border-radius:12px; box-shadow:0 14px 34px rgba(13,30,48,.18);
+    border:1px solid rgba(13,30,48,.10); padding:8px; display:none; z-index:1400;
+  }
+  .dropdown-menu a{
+    display:block; background:#fff; color:#0b1e31 !important;
+    border-radius:10px; padding:.48rem .6rem; font-weight:800; font-size:.82rem;
+    transition:background .15s ease, transform .15s ease;
+  }
+  .dropdown-menu a:hover,
+  .dropdown-menu a:focus-visible{
+    background:#8ae1c4; transform:translateX(2px);
+  }
+  .dropdown:hover .dropdown-menu,
+  .dropdown:focus-within .dropdown-menu{ display:block; }
+
+  /* ===== FB badge (fixed, right-top) ===== */
+  .fb-badge{
+    position:fixed; top:88px; right:16px; z-index:1100;
+    width:92px; height:92px; border-radius:50%;
+    background:rgba(13,30,48,.55);
+    border:2px solid var(--brand-accent);
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px;
+    text-align:center; color:#fff; font-weight:800;
+    box-shadow:0 0 0 6px rgba(255,224,68,.18), 0 12px 26px rgba(0,0,0,.28);
+    text-shadow:0 1px 2px rgba(0,0,0,.35);
+    padding:6px;
+    transition:transform .15s ease, filter .15s ease;
+  }
+  .fb-badge:hover,
+  .fb-badge:focus-visible{
+    transform:translateY(-2px);
+    filter:brightness(1.05);
+  }
+  .fb-badge i{
+    display:inline-flex; align-items:center; justify-content:center;
+      width:30px; height:30px; border-radius:50%;
+      background:#1877F2;
+      color:#fff; font-size:1rem;
+      box-shadow:0 2px 6px rgba(0,0,0,.25);
+    }
+  
+  .fb-badge .count
+  {display:inline-block; max-width:72px; 
+      font-size:11px; font-weight:900; color:var(--brand-accent);
+    font-size:11px; font-weight:900; color:var(--brand-accent); 
+    white-space:normal; line-height:1.1;}
+    :root{
+      
+
+      /* === 5-color palette === */
+      --hunyadi-yellow:#edae49ff;
+      --amaranth:#d1495bff;
+      --caribbean-current:#00798cff;
+      --lapis-lazuli:#30638eff;
+      --indigo-dye:#003d5bff;
+
+      /* soft tints */
+      --tint-hunyadi:#fff0da;
+      --tint-amaranth:#fde8ec;
+      --tint-caribbean:#e0f6fa;
+      --tint-lapis:#e7f0f8;
+      --tint-indigo:#e0ecf3;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,Segoe UI,Arial,sans-serif}
+    img{max-width:100%;display:block}
+    a{color:inherit;text-decoration:none}
+    .container{max-width:var(--container);margin:0 auto;padding:0 20px}
+
+    /* Header */
+    .header{position:sticky;top:0;z-index:50;background:rgba(14,34,53,.72);backdrop-filter:saturate(140%) blur(10px);border-bottom:1px solid rgba(255,255,255,.08)}
+    .header-in{display:flex;align-items:center;justify-content:space-between;padding:2px 0px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .brand img{width:40px;height:40px;border-radius:12px;box-shadow:var(--shadow)}
+    .brand h1{font-size:18px;color:#fff;font-weight:800;letter-spacing:.2px;margin:0}
+    .cta{display:flex;gap:10px}
+
+    /* Buttons */
+    .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border:2px solid transparent;border-radius:12px;font-weight:800;cursor:pointer;transition:.2s ease}
+    .btn-wa{background:var(--caribbean-current);color:#fff;box-shadow:0 8px 20px rgba(0,121,140,.25)}
+    .btn-wa:hover{filter:brightness(0.95)}
+    .btn-call{background:transparent;color:#fff;border-color:rgba(255,255,255,.32)}
+    .btn-call:hover{background:rgba(255,255,255,.08)}
+    .btn-primary{background:var(--indigo-dye);color:#fff;border-color:var(--indigo-dye)}
+    .btn-primary:hover{filter:brightness(1.05)}
+    .btn-accent{background:var(--amaranth);color:#fff;border-color:var(--amaranth)}
+    .btn-accent:hover{filter:brightness(1.05)}
+    .btn-ghost{background:#fff;color:var(--indigo-dye);border-color:var(--indigo-dye)}
+    .btn-ghost:hover{background:#f7fbff}
+
+    /* Hero */
+    .hero{position:relative}
+    .slides{position:relative;height:66vh;min-height:520px;overflow:hidden;border-radius:0 0 var(--radius-lg) var(--radius-lg);background:#f3fae1}
+    .slide{position:absolute;inset:0;opacity:0;transition:opacity .9s ease}
+    .slide.active{opacity:1}
+    .slide img{width:100%;height:100%;object-fit:cover;filter:brightness(.75)}
+    .overlay{position:absolute;inset:0;display:grid;align-items:center}
+    .hero-card{
+      width:min(980px,94vw);margin-left:20px;background:rgba(255,255,255,.78);
+      border:1px solid rgba(255,255,255,.6);backdrop-filter:blur(12px);
+      border-radius:26px;box-shadow:var(--shadow);padding:22px;
+    }
+    .eyebrow{display:inline-flex;align-items:center;gap:10px;padding:6px 12px;background:#fff;border:1px solid #e6eef7;border-radius:999px;font-weight:800}
+    .hero-title{font-size:34px;line-height:1.15;margin:12px 0 6px}
+    .hero-sub{color:var(--muted);font-weight:600;margin:0 0 12px}
+    .hero-pills{display:flex;gap:8px;flex-wrap:wrap}
+    .pill{padding:8px 12px;border:1px solid #dfeaf4;background:#fff;border-radius:999px;font-weight:700;font-size:13px}
+
+    /* Search */
+    .search{margin-top:14px;display:grid;grid-template-columns:1.2fr 1fr 1fr auto;gap:8px;background:#f6f0ed;border:1px solid #e6dfdb;border-radius:16px;padding:8px}
+    .search select,.search input{height:40px;border:1px solid #d9d2cd;border-radius:10px;padding:0 10px;font-weight:600}
+    .search .go{height:40px;border-radius:10px;background:var(--indigo-dye);color:#fff;border:2px solid var(--indigo-dye);font-weight:800;cursor:pointer}
+    .search .go:hover{filter:brightness(1.05)}
+
+    /* Sections */
+    .section{padding:48px 0}
+    .head{display:flex;align-items:end;justify-content:space-between;margin-bottom:16px}
+    .head h2{margin:0;font-size:28px}
+    .muted{color:var(--muted)}
+
+    /* Filters */
+    .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+    .chip{padding:8px 12px;border:2px solid var(--lapis-lazuli);background:#fff;border-radius:999px;font-weight:800;cursor:pointer;color:var(--lapis-lazuli);transition:.15s}
+    .chip:hover{background:#f0f6fc}
+    .chip.active{background:var(--tint-lapis);border-color:var(--indigo-dye);color:var(--indigo-dye)}
+
+    /* Grids + cards */
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .card{background:var(--card);border:1px solid #e8f0f7;border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
+    .thumb{height:180px;overflow:hidden}
+    .thumb img{width:100%;height:100%;object-fit:cover}
+    .body{padding:14px}
+    .tag{display:inline-flex;gap:8px;align-items:center;font-weight:800}
+    .tag b{color:var(--lapis-lazuli)}
+
+    /* Policy highlights */
+    .highlights{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .hl{background:#fff;border:1px solid #e8f0f7;border-radius:16px;padding:14px;box-shadow:var(--shadow)}
+    .hl h3{margin:0 0 6px;font-size:16px}
+    .hl p{margin:6px 0 0;font-size:14px;color:#334b63}
+
+    /* Services */
+    .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+    .tile{background:#fff;border:1px solid #e8f0f7;border-radius:16px;padding:16px;box-shadow:var(--shadow)}
+    .tile h3{margin:0 0 8px;font-size:16px}
+
+    /* CTA band */
+    .band{background:linear-gradient(135deg,var(--indigo-dye),var(--lapis-lazuli));color:#eaf2fb;border-radius:22px;padding:18px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;box-shadow:var(--shadow)}
+    .band h3{margin:0;font-size:20px}
+    .band .mini{opacity:.95}
+
+    /* FAQ */
+    .faq{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+    .qa{background:#fff;border:1px solid #e8f0f7;border-radius:14px;overflow:hidden}
+    .q{margin:0;padding:14px;font-weight:800;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+    .a{max-height:0;overflow:hidden;transition:max-height .3s ease;background:#fbfdff;border-top:1px dashed #e6eef7}
+    .a p{margin:0;padding:12px 14px;color:#35516b}
+
+    /* Footer */
+    .footer{background:#0e2235;color:#cfe0ef;border-top:4px solid var(--hunyadi-yellow);margin-top:40px}
+    .footer .cols{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:18px;padding:32px 0}
+    .footer a{color:#eaf2fb}
+    .copy{border-top:1px solid rgba(255,255,255,.12);padding:14px 0;color:#9fb6c9}
+
+    /* Floating WhatsApp */
+    .wa{position:fixed;right:18px;bottom:18px;width:58px;height:58px;background:var(--caribbean-current);border-radius:50%;display:grid;place-items:center;box-shadow:0 12px 30px rgba(0,121,140,.35);z-index:60}
+
+    /* === 5-color card system === */
+    .card, .hl, .tile, .qa{border-width:2px}
+    #grid .card:nth-child(5n+1){ border-color:var(--hunyadi-yellow); background:var(--tint-hunyadi); }
+    #grid .card:nth-child(5n+2){ border-color:var(--amaranth);        background:var(--tint-amaranth); }
+    #grid .card:nth-child(5n+3){ border-color:var(--caribbean-current);background:var(--tint-caribbean); }
+    #grid .card:nth-child(5n+4){ border-color:var(--lapis-lazuli);     background:var(--tint-lapis); }
+    #grid .card:nth-child(5n+5){ border-color:var(--indigo-dye);       background:var(--tint-indigo); }
+    .highlights .hl:nth-child(5n+1){ border-color:var(--hunyadi-yellow); background:var(--tint-hunyadi); }
+    .highlights .hl:nth-child(5n+2){ border-color:var(--amaranth);        background:var(--tint-amaranth); }
+    .highlights .hl:nth-child(5n+3){ border-color:var(--caribbean-current);background:var(--tint-caribbean); }
+    .highlights .hl:nth-child(5n+4){ border-color:var(--lapis-lazuli);     background:var(--tint-lapis); }
+    .highlights .hl:nth-child(5n+5){ border-color:var(--indigo-dye);       background:var(--tint-indigo); }
+    .tiles .tile:nth-child(5n+1){ border-color:var(--hunyadi-yellow); background:var(--tint-hunyadi); }
+    .tiles .tile:nth-child(5n+2){ border-color:var(--amaranth);        background:var(--tint-amaranth); }
+    .tiles .tile:nth-child(5n+3){ border-color:var(--caribbean-current);background:var(--tint-caribbean); }
+    .tiles .tile:nth-child(5n+4){ border-color:var(--lapis-lazuli);     background:var(--tint-lapis); }
+    .tiles .tile:nth-child(5n+5){ border-color:var(--indigo-dye);       background:var(--tint-indigo); }
+    .faq .qa:nth-child(5n+1){ border-color:var(--hunyadi-yellow); background:var(--tint-hunyadi); }
+    .faq .qa:nth-child(5n+2){ border-color:var(--amaranth);        background:var(--tint-amaranth); }
+    .faq .qa:nth-child(5n+3){ border-color:var(--caribbean-current);background:var(--tint-caribbean); }
+    .faq .qa:nth-child(5n+4){ border-color:var(--lapis-lazuli);     background:var(--tint-lapis); }
+    .faq .qa:nth-child(5n+5){ border-color:var(--indigo-dye);       background:var(--tint-indigo); }
+    .card h3, .hl h3, .tile h3, .qa .q { color:#0e2235; }
+
+    /* Consultants */
+    .consultants{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .consultant{background:#fff;border:2px solid var(--lapis-lazuli);border-radius:16px;box-shadow:var(--shadow);overflow:hidden;display:grid;grid-template-rows:180px auto}
+    .consultant .thumb{height:180px;overflow:hidden}
+    .consultant .thumb img{width:100%;height:100%;object-fit:cover}
+    .consultant .body{padding:14px}
+    .consultant .meta{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+    .consultant .name{font-weight:800}
+    .consultant .country{color:#47627c;font-weight:700}
+    .consultant .call{display:inline-flex;align-items:center;gap:8px;padding:10px 12px;border-radius:10px;background:var(--caribbean-current);color:#fff;font-weight:800;border:2px solid var(--caribbean-current)}
+
+    /* Visa ratio table */
+    .ratio{background:#fff;border:2px solid var(--indigo-dye);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
+    .ratio table{width:100%;border-collapse:separate;border-spacing:0}
+    .ratio th,.ratio td{padding:12px 14px;text-align:left;border-top:1px solid #e8f0f7}
+    .ratio thead th{background:var(--tint-indigo);border-top:none}
+    .ratio tbody tr:nth-child(odd){background:#fbfdff}
+    .ratio small a{color:var(--lapis-lazuli);text-decoration:underline}
+
+    /* ==== Tighter destination grid (fit 24 cards) ==== */
+    #grid.grid, .grid#grid{ grid-template-columns: repeat(5, 1fr); gap: 14px; }
+    #grid .thumb{ height: 140px; }
+    #grid .body{ padding: 12px; }
+    #grid .body h3{ margin: 0 0 4px; font-size: 17px; }
+    #grid .muted{ font-size: 13px; line-height: 1.3; }
+
+    @media (max-width: 1280px){
+      #grid.grid{ grid-template-columns: repeat(4, 1fr); }
+    }
+    @media (max-width:1024px){
+      .grid{grid-template-columns:repeat(2,1fr)}
+      .tiles{grid-template-columns:repeat(2,1fr)}
+      .highlights{grid-template-columns:repeat(2,1fr)}
+      .consultants{grid-template-columns:repeat(2,1fr)}
+      #grid.grid{ grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width:800px){
+      #grid.grid{ grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width:640px){
+      .search{grid-template-columns:1fr}
+      .grid{grid-template-columns:1fr}
+      .tiles,.highlights,.faq{grid-template-columns:1fr}
+      .consultants{grid-template-columns:1fr}
+      .hero-card{margin:0 16px}
+      .footer .cols{grid-template-columns:1fr 1fr}
+      #grid.grid{ grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="head-left">
+      <div class="social-head">
+        <a href="https://facebook.com/akashbariholidays" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://youtube.com/@akashbariholidays" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        <a href="https://instagram.com/akashbariholidays" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+      </div>
+      <a class="brand" href="index.html">
+        <img src="images/logo.png" alt="Akashbari Holidays">
+        <span class="name">Akashbari Holidays</span>
+      </a>
+    </div>
+
+    <!-- Pill-style centered nav with dropdowns -->
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="Holidays.html">Holiday</a>
+
+      <div class="dropdown">
+        <a href="Attraction Asia_heroized_hero_fullbg_no-pagehead_fixed.html" class="drop-toggle">Attractions</a>
+        <div class="dropdown-menu">
+          <a href="Attraction First_page.html">First World</a>
+          <a href="Attraction Asia_heroized_hero_fullbg_no-pagehead_fixed.html">Asian</a>
+        </div>
+      </div>
+
+      <a href="Akashbari Health Tourism_heroized_hero_fullbg.html">Medical Tourism</a>
+
+      
+        <a href="Akashbari Global Study.html" class="drop-toggle">Study Abroad</a>
+        
+      </div>
+
+      <a href="Top operator.html">Operators</a>
+
+        <a href="Branches.html" class="drop-toggle">Contact</a>
+        
+
+      <div class="dropdown">
+        <a href="#" class="drop-toggle">Others</a>
+        <div class="dropdown-menu">
+          <a href="About.html">About</a>
+          <a href="Why Akashbari.html">Why Akashbari?</a>
+          <a href="faq_support.html">FAQ &amp; Support</a>
+          <a href="news.html">News</a>
+          <a href="careenfinal.html">Career</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+<!-- FB badge (fixed) -->
+<a class="fb-badge" href="https://www.facebook.com/akashbariholidays/" target="_blank" aria-label="Facebook Page">
+  <i class="fab fa-facebook-f"></i>
+  <span class="count">2M+ Followers</span>
+</a>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="slides" id="slides">
+      <div class="slide active"><img src="https://images.unsplash.com/photo-1523580846011-d3a5bc25702b?q=80&w=1600&auto=format&fit=crop" alt="Campus life"></div>
+      <div class="slide"><img src="https://images.unsplash.com/photo-1552196563-55cd4e45efb3?q=80&w=1600&auto=format&fit=crop" alt="Library study"></div>
+      <div class="slide"><img src="https://images.unsplash.com/photo-1529070538774-1843cb3265df?q=80&w=1600&auto=format&fit=crop" alt="Graduation"></div>
+    </div>
+    <div class="overlay">
+      <div class="hero-card">
+        <span class="eyebrow">New horizons • real outcomes</span>
+        <h2 class="hero-title">Study abroad with confidence — <span style="color:var(--caribbean-current)">offers that turn into visas, and degrees that turn into careers.</span></h2>
+        <p class="hero-sub">Personalized university lists • Application & SoP polishing • Visa & travel • Pre-departure & career launch.</p>
+
+        <!-- Quick search -->
+        <form class="search" onsubmit="event.preventDefault(); document.querySelector('#destinations').scrollIntoView({behavior:'smooth'})">
+          <select aria-label="Program">
+            <option>Computer Science / Data</option>
+            <option>Business / Management</option>
+            <option>Engineering</option>
+            <option>Health / Nursing</option>
+            <option>Arts & Design</option>
+          </select>
+          <select aria-label="Intake">
+            <option>Jan/Feb</option><option>May/July</option><option>Sep/Nov</option>
+          </select>
+          <input type="text" placeholder="Budget (BDT or USD)" />
+          <button class="go">Find Options</button>
+        </form>
+
+        <div class="hero-pills" style="margin-top:12px">
+          <span class="pill">SOP/Essay feedback in 48h</span>
+          <span class="pill">Scholarship shortlisting</span>
+          <span class="pill">Visa file review</span>
+          <span class="pill">Accommodation help</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Destinations -->
+  <section class="section" id="destinations">
+    <div class="container">
+      <div class="head">
+        <div>
+          <div class="eyebrow" style="border-color:var(--hunyadi-yellow)">Top study routes in 2025</div>
+          <h2>Pick your destination — we’ll handle the rest</h2>
+        </div>
+        <span class="muted">Filter by region</span>
+      </div>
+
+      <div class="filters" id="filters">
+        <button class="chip active" data-filter="all">All</button>
+        <button class="chip" data-filter="europe">Europe</button>
+        <button class="chip" data-filter="northamerica">North America</button>
+        <button class="chip" data-filter="asia">Asia</button>
+        <button class="chip" data-filter="oceania">Oceania</button>
+      </div>
+
+      <div class="grid" id="grid">
+        <!-- 1–16 (core) -->
+        <article class="card" data-cat="europe"><div class="thumb"><img src="images/uk.jpg" alt="United Kingdom"></div><div class="body"><h3>United Kingdom</h3><p class="muted">1-year master’s • industry links • vibrant cities</p><div class="tag">Stayback: <b>Graduate Route</b></div></div></article>
+        <article class="card" data-cat="northamerica"><div class="thumb"><img src="images/Canada.jfif" alt="Canada"></div><div class="body"><h3>Canada</h3><p class="muted">Co-op programs • research • multicultural campuses</p><div class="tag">Update: <b>Study permit caps</b></div></div></article>
+        <article class="card" data-cat="northamerica"><div class="thumb"><img src="images/United States.jfif" alt="United States"></div><div class="body"><h3>United States</h3><p class="muted">Top research • assistantships • flexible curricula</p><div class="tag">Work: <b>OPT + STEM OPT</b></div></div></article>
+        <article class="card" data-cat="oceania"><div class="thumb"><img src="images/Australia.jfif" alt="Australia"></div><div class="body"><h3>Australia</h3><p class="muted">High grad salaries • global rankings • lifestyle</p><div class="tag">Update: <b>485 changes</b></div></div></article>
+        <article class="card" data-cat="europe"><div class="thumb"><img src="images/Germany.jfif" alt="Germany"></div><div class="body"><h3>Germany</h3><p class="muted">Low tuition • engineering strength • internships</p><div class="tag">New: <b>Opportunity Card</b></div></div></article>
+        <article class="card" data-cat="europe"><div class="thumb"><img src="images/Ireland.jfif" alt="Ireland"></div><div class="body"><h3>Ireland</h3><p class="muted">Tech & pharma hub • English-speaking EU</p><div class="tag">Stayback: <b>Stamp 1G</b></div></div></article>
+        <article class="card" data-cat="europe"><div class="thumb"><img src="images/Netherlands.jfif" alt="Netherlands"></div><div class="body"><h3>Netherlands</h3><p class="muted">English-taught • design & innovation</p><div class="tag">Pathway: <b>Orientation Year</b></div></div></article>
+        <article class="card" data-cat="europe"><div class="thumb"><img src="images/Finland.jfif" alt="Finland"></div><div class="body"><h3>Finland</h3><p class="muted">High-tech education • safe & innovative</p><div class="tag">Work: <b>Post-study options</b></div></div></article>
+        <article class="card" data-cat="europe"><div class="thumb"><img src="images/Sweden.jfif" alt="Sweden"></div><div class="body"><h3>Sweden</h3><p class="muted">Project-based learning • global companies</p><div class="tag">Stayback: <b>Seek-work permit</b></div></div></article>
+        <article class="card" data-cat="europe"><div class="thumb"><img src="images/France.png" alt="France"></div><div class="body"><h3>France</h3><p class="muted">Grande Écoles • affordable tuition • culture</p><div class="tag">Stayback: <b>APS</b></div></div></article>
+        <article class="card" data-cat="europe"><div class="thumb"><img src="images/Spain.png" alt="Spain"></div><div class="body"><h3>Spain</h3><p class="muted">More English-taught courses • warm climate</p><div class="tag">Stayback: <b>Job-seeker</b></div></div></article>
+        <article class="card" data-cat="europe"><div class="thumb"><img src="images/Portugal.png" alt="Portugal"></div><div class="body"><h3>Portugal</h3><p class="muted">Great value • growing tech ecosystem</p><div class="tag">Pathway: <b>Post-study</b></div></div></article>
+        <article class="card" data-cat="europe"><div class="thumb"><img src="images/Austria.jfif" alt="Austria"></div><div class="body"><h3>Austria</h3><p class="muted">Music & engineering • central EU</p><div class="tag">Stayback: <b>Job-seeker</b></div></div></article>
+        <article class="card" data-cat="oceania"><div class="thumb"><img src="images/New Zealand.png" alt="New Zealand"></div><div class="body"><h3>New Zealand</h3><p class="muted">Student-friendly • safe • work-while-study</p><div class="tag">Work: <b>Post-study visa</b></div></div></article>
+        <article class="card" data-cat="asia"><div class="thumb"><img src="images/Malaysia.jfif" alt="Malaysia"></div><div class="body"><h3>Malaysia</h3><p class="muted">Branch campuses • affordable living</p><div class="tag">Pathway: <b>Transfer</b></div></div></article>
+        <article class="card" data-cat="asia"><div class="thumb"><img src="images/Türkiye.jfif" alt="Türkiye"></div><div class="body"><h3>Türkiye</h3><p class="muted">Scholarships • English-medium programs</p><div class="tag">Work: <b>Internships</b></div></div></article>
+
+        <!-- Added countries (no UAE) -->
+        <article class="card" data-cat="europe"><div class="thumb"><img src="images/Italy.jpg" alt="Italy"></div><div class="body"><h3>Italy</h3><p class="muted">Design, architecture, humanities • low tuition options</p><div class="tag">Stayback: <b>Job-seeker</b></div></div></article>
+        <article class="card" data-cat="europe"><div class="thumb"><img src="images/Denmark.jpg" alt="Denmark"></div><div class="body"><h3>Denmark</h3><p class="muted">Sustainability & design • quality of life</p><div class="tag">Pathway: <b>Graduate search</b></div></div></article>
+        <article class="card" data-cat="europe"><div class="thumb"><img src="images/Poland.jfif" alt="Poland"></div><div class="body"><h3>Poland</h3><p class="muted">Engineering & medicine • budget-friendly</p><div class="tag">Stayback: <b>Job-seeker</b></div></div></article>
+        <article class="card" data-cat="europe"><div class="thumb"><img src="images/Czechia.png" alt="Czechia"></div><div class="body"><h3>Czechia</h3><p class="muted">Medicine & engineering • lively student cities</p><div class="tag">Pathway: <b>Post-study</b></div></div></article>
+        <article class="card" data-cat="europe"><div class="thumb"><img src="images/Estonia.jpg" alt="Estonia"></div><div class="body"><h3>Estonia</h3><p class="muted">Digital society • CS & startups hotspot</p><div class="tag">Stayback: <b>Job-seeker</b></div></div></article>
+        <article class="card" data-cat="europe"><div class="thumb"><img src="images/Cyprus.jfif" alt="Cyprus"></div><div class="body"><h3>Cyprus</h3><p class="muted">English-medium • affordable tuition & living</p><div class="tag">Pathway: <b>Work while study</b></div></div></article>
+        <article class="card" data-cat="asia"><div class="thumb"><img src="images/Japan.jfif" alt="Japan"></div><div class="body"><h3>Japan</h3><p class="muted">STEM & robotics • scholarships • safe cities</p><div class="tag">Work: <b>Part-time allowed</b></div></div></article>
+        <article class="card" data-cat="asia"><div class="thumb"><img src="images/South Korea.jfif" alt="South Korea"></div><div class="body"><h3>South Korea</h3><p class="muted">Top tech & design • growing English programs</p><div class="tag">Pathway: <b>D-2 → D-10</b></div></div></article>
+        <!-- (UAE removed) -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Policy Highlights -->
+  <section class="section">
+    <div class="container">
+      <div class="head">
+        <div>
+          <div class="eyebrow" style="border-color:var(--amaranth)">Policy highlights • updated for 2024–2025</div>
+          <h2>Know the rules before you choose</h2>
+        </div>
+      </div>
+
+      <div class="highlights">
+        <div class="hl"><h3>UK • Graduate Route</h3><p>Post-study route retained after 2024 review.</p></div>
+        <div class="hl"><h3>Canada • Caps & PAL</h3><p>National caps, most need Provincial Attestation Letter.</p></div>
+        <div class="hl"><h3>Australia • 485 changes</h3><p>Temporary Graduate settings updated from 1 July 2024.</p></div>
+        <div class="hl"><h3>Germany • Opportunity Card</h3><p>Points-based Chancenkarte alongside studies.</p></div>
+        <div class="hl"><h3>Ireland • Stamp 1G</h3><p>Stay-back permission for graduates.</p></div>
+        <div class="hl"><h3>USA • STEM OPT</h3><p>24-month extension for eligible STEM grads.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- What we do -->
+  <section class="section">
+    <div class="container">
+      <div class="head">
+        <div>
+          <div class="eyebrow" style="border-color:var(--caribbean-current)">End-to-end support</div>
+          <h2>Admissions to arrival — we’re in your corner</h2>
+        </div>
+      </div>
+      <div class="tiles">
+        <div class="tile"><h3>Personalized shortlisting</h3><p class="muted">We map programs to your GPA, budget, test scores & goals.</p></div>
+        <div class="tile"><h3>Application polish</h3><p class="muted">Impactful SoP/Essay edits, CV rebuild, recommender guidance.</p></div>
+        <div class="tile"><h3>Scholarships & funding</h3><p class="muted">Merit, RA/TA, country & university awards—curated for you.</p></div>
+        <div class="tile"><h3>Visa, housing & pre-departure</h3><p class="muted">Mock interviews, file review, accommodation & travel help.</p></div>
+      </div>
+
+      <div class="band" style="margin-top:16px">
+        <div>
+          <h3>Ready to build your short-list?</h3>
+          <div class="mini">Chat with a counselor. Get 3–5 target programs within 72 hours.</div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <a class="btn btn-primary" href="https://wa.me/8801884711107" target="_blank" rel="noopener">Start on WhatsApp</a>
+          <a class="btn btn-ghost" href="tel:+8801884711107">Call Now</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Top Consultants -->
+  <section class="section" id="consultants">
+    <div class="container">
+      <div class="head">
+        <div>
+          <div class="eyebrow" style="border-color:var(--hunyadi-yellow)">Top Consultants</div>
+          <h2>Talk to a country-specialist counselor</h2>
+        </div>
+      </div>
+
+      <div class="consultants">
+        <div class="consultant">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1556157382-97eda2d62296?q=80&w=1200&auto=format&fit=crop" alt="Consultant"></div>
+          <div class="body">
+            <div class="name">Ayesha Rahman</div>
+            <div class="meta"><span class="country">UK & Ireland</span><a class="call" href="https://wa.me/880188000000" target="_blank" rel="noopener">WhatsApp Call</a></div>
+          </div>
+        </div>
+        <div class="consultant">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1544717305-2782549b5136?q=80&w=1200&auto=format&fit=crop" alt="Consultant"></div>
+          <div class="body">
+            <div class="name">Md. Fahim</div>
+            <div class="meta"><span class="country">Canada</span><a class="call" href="https://wa.me/880188000000" target="_blank" rel="noopener">WhatsApp Call</a></div>
+          </div>
+        </div>
+        <div class="consultant">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1527980965255-d3b416303d12?q=80&w=1200&auto=format&fit=crop" alt="Consultant"></div>
+          <div class="body">
+            <div class="name">Sadia Karim</div>
+            <div class="meta"><span class="country">USA</span><a class="call" href="https://wa.me/880188000000" target="_blank" rel="noopener">WhatsApp Call</a></div>
+          </div>
+        </div>
+        <div class="consultant">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1512314889357-e157c22f938d?q=80&w=1200&auto=format&fit=crop" alt="Consultant"></div>
+          <div class="body">
+            <div class="name">Tanzim Ahmed</div>
+            <div class="meta"><span class="country">Australia & NZ</span><a class="call" href="https://wa.me/880188000000" target="_blank" rel="noopener">WhatsApp Call</a></div>
+          </div>
+        </div>
+        <div class="consultant">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?q=80&w=1200&auto=format&fit=crop" alt="Consultant"></div>
+          <div class="body">
+            <div class="name">Nadia Chowdhury</div>
+            <div class="meta"><span class="country">Germany & Netherlands</span><a class="call" href="https://wa.me/880188000000" target="_blank" rel="noopener">WhatsApp Call</a></div>
+          </div>
+        </div>
+        <div class="consultant">
+          <div class="thumb"><img src="images/reza hasan.jpg" alt="Consultant"></div>
+          <div class="body">
+            <div class="name">Reaz Hossain</div>
+            <div class="meta"><span class="country">Sweden, France & Spain</span><a class="call" href="https://wa.me/880188000000" target="_blank" rel="noopener">WhatsApp Call</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Student Visa Ratios (only rows with a % or indicative %) -->
+  <section class="section" id="ratios">
+    <div class="container">
+      <div class="head">
+        <div>
+          <div class="eyebrow" style="border-color:var(--indigo-dye)">Student Visa Ratios • 2024–2025</div>
+          <h2>Latest approval ratios (best-available public data)</h2>
+        </div>
+      </div>
+
+      <div class="ratio">
+        <table>
+          <thead>
+            <tr><th>Country</th><th>Approval ratio (published/indicative)</th><th>Notes / Source</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>United Kingdom</td><td><strong>~94%</strong> (Sponsored Study, 2024)</td><td><small>Home Office summary via StudyTravel Network. <a href="https://studytravel.network/magazine/news/0/31243" target="_blank" rel="noopener">Source</a></small></td></tr>
+            <tr><td>Canada</td><td><strong>~60%</strong> (overall 2023) • <strong>~49%</strong> (Jan 2024 snapshot)</td><td><small>IRCC dashboards / committee briefings. <a href="https://www.canada.ca/en/immigration-refugees-citizenship/corporate/transparency/committees/cimm-feb-28-2024/intake-output-issued.html" target="_blank" rel="noopener">Source</a></small></td></tr>
+            <tr><td>Australia</td><td><strong>75.6%</strong> (onshore) • <strong>89.9%</strong> (offshore), Oct–Dec 2024</td><td><small>Dept. of Home Affairs Q4 report (PDF). <a href="https://www.homeaffairs.gov.au/research-and-stats/files/student-temporary-grad-program-report-dec-2024.pdf" target="_blank" rel="noopener">Source</a></small></td></tr>
+            <tr><td>New Zealand</td><td><strong>~45%</strong> (Bangladesh offshore 2024)</td><td><small>INZ country decision data. <a href="https://www.immigration.govt.nz/study/for-education-providers/data-and-processing-times-for-international-student-visas/offshore-student-visa-application-decision-data/overseas-student-visa-application-decisions-for-2024/" target="_blank" rel="noopener">Source</a></small></td></tr>
+            <tr><td>Netherlands</td><td><em>Indicative</em> ~<strong>80–90%</strong></td><td><small>General guidance; not an official national rate. <a href="https://studyabroad.careers360.com/articles/netherlands-student-visa" target="_blank" rel="noopener">Reference</a></small></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="muted" style="margin-top:10px">
+        <strong>Note:</strong> Ratios vary by intake, nationality and caseload. Use as a directional guide only; individual outcomes depend on case strength.
+      </p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section">
+    <div class="container">
+      <div class="head"><h2>FAQs</h2></div>
+      <div class="faq" id="faq">
+        <div class="qa"><h3 class="q">How early should I apply?<span>＋</span></h3><div class="a"><p>Ideally 9–12 months before intake for tests, documents, funding and visas. We can fast-track in special cases.</p></div></div>
+        <div class="qa"><h3 class="q">Do you help with scholarships?<span>＋</span></h3><div class="a"><p>Yes—university merit, assistantships, and select external awards. We’ll align essays and timelines to maximize odds.</p></div></div>
+        <div class="qa"><h3 class="q">Can you review my visa file?<span>＋</span></h3><div class="a"><p>Absolutely. We check financials, ties, travel history, and visa forms for consistency before submission.</p></div></div>
+        <div class="qa"><h3 class="q">Will you help with housing?<span>＋</span></h3><div class="a"><p>Yes—shortlists of verified accommodation near campus, plus arrival guidance and airport pickup coordination.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+<footer>
+    <div class="footer-wrap">
+      <div class="fgrid">
+        <div class="fcol">
+          <h3>Newsletter</h3>
+          <form onsubmit="return false;" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+            <input style="height:38px;border:1px solid #d9d9d9;border-radius:8px;padding:0 .7rem;min-width:220px" type="email" placeholder="Enter your email">
+            <button class="btn">Subscribe</button>
+          </form>
+        </div>
+        <div class="fcol">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="Holidays.html">Tours</a></li>
+            <li><a href="Top operator.html">Operators</a></li>
+            <li><a href="Branches.html">Branches</a></li>
+            <li><a href="Branches.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="fcol">
+          <h3>Information</h3>
+          <ul>
+            <li><a href="#">Help</a></li>
+            <li><a href="#">Privacy</a></li>
+            <li><a href="#">Terms</a></li>
+          </ul>
+        </div>
+        <div class="fcol">
+          <h3>Follow Us</h3>
+          <div class="footer-social">
+            <a href="https://facebook.com/akashbariholidays" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://youtube.com/@akashbariholidays" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+            <a href="https://instagram.com/akashbariholidays" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="https://linkedin.com/company/akashbariholidays" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="copy">© 2025 Akashbari Holidays</div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp -->
+  <a class="wa" href="https://wa.me/8801884711107" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+    <svg viewBox="0 0 32 32" width="28" height="28" fill="#fff" aria-hidden="true"><path d="M16 3a12 12 0 0 0-10 18.8L5 29l7.4-1.9A12 12 0 1 0 16 3zm5 15.5c-.2-.1-1.6-.8-1.9-.9-.3-.1-.5-.1-.7.2l-.9 1.1c-.2.2-.4.2-.6.1-.3-.1-1.2-.4-2.3-1.4-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.6l.4-.5c.2-.3.1-.5 0-.7s-.7-1.7-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1.1 2.8 1.3 3.1 2.2 3.3 5.1 4.6c.7.3 1.3.5 1.7.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 2-1.4.3-.7.3-1.2.2-1.4-.1-.2-.3-.2-.6-.3z"/></svg>
+  </a>
+
+  <script>
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Hero slider
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    let i = 0;
+    setInterval(()=>{ slides[i].classList.remove('active'); i=(i+1)%slides.length; slides[i].classList.add('active'); }, 4200);
+
+    // Destination filter
+    const chips = document.querySelectorAll('.chip');
+    const cards = document.querySelectorAll('#grid .card');
+    chips.forEach(c=>c.addEventListener('click',()=>{
+      chips.forEach(x=>x.classList.remove('active'));
+      c.classList.add('active');
+      const f = c.dataset.filter;
+      cards.forEach(card=>{
+        const show = (f==='all') || card.dataset.cat.includes(f);
+        card.style.display = show ? '' : 'none';
+      });
+    }));
+
+    // FAQ accordion
+    document.querySelectorAll('.q').forEach(q=>{
+      q.addEventListener('click', ()=>{
+        const a = q.nextElementSibling;
+        const open = a.style.maxHeight;
+        document.querySelectorAll('.a').forEach(x=>x.style.maxHeight=null);
+        a.style.maxHeight = open ? null : a.scrollHeight + 'px';
+      });
+    });
+  </script>
+</body>
+</html>

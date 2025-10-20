@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>About Us | Akashbari Holidays</title>
+
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+  <style>
+    /* ===== Base tokens (unchanged) ===== */
+    :root{
+      --brand-dark:#0d1e30;   /* primary */
+      --accent:#ffe044;       /* yellow */
+      --green:#25d366;        /* WA green */
+      --ink:#0b1e31;
+      --muted:#6c7a89;
+      --card:#ffffff;
+      --radius:14px;
+      --shadow:0 10px 28px rgba(13,30,48,.14);
+      --container:1180px;
+      --header-h:72px; /* reserved space for fixed header */
+
+      /* For header/footer */
+      --brand-accent: var(--accent);
+      --foot-sep: rgba(255,255,255,.14);
+    }
+
+    *{box-sizing:border-box}
+    html,body{margin:0}
+    body{
+      font-family:"Poppins",system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      color:var(--ink);
+      background:#f7f9fc;
+      padding-top:var(--header-h); /* keep content below fixed header */
+    }
+
+    /* ===========================
+       Fixed Header (already integrated)
+       =========================== */
+    header{
+      position:fixed; inset:0 0 auto 0; height:var(--header-h); z-index:1200;
+      display:flex; align-items:center; gap:5px; padding:20px 20px;
+      background:rgba(13,30,48,.55);
+      -webkit-backdrop-filter:saturate(120%) blur(8px);
+      backdrop-filter:saturate(120%) blur(8px);
+      border-bottom:1px solid rgba(255,255,255,.08);
+    }
+    .head-left{display:flex;align-items:center;gap:12px}
+    .brand{display:flex;align-items:center;gap:10px}
+    .brand img{height:75px;}
+    .brand .name{font-weight:800;color:#dc8e07;font-size:1.1rem;}
+
+    a,a:visited,a:hover,a:focus,a:active{ text-decoration:none!important }
+
+    /* Centered navigation (pill-style) */
+    nav{
+      position:absolute; left:50%; top:50%;
+      transform:translate(-50%,-50%);
+      display:flex; gap:8px; flex-wrap:wrap; justify-content:center;
+      z-index:1300;
+    }
+    nav a{
+      background:var(--brand-accent);
+      color:var(--brand-dark) !important;
+      padding:.24rem .48rem;
+      border-radius:999px;
+      font-weight:800;
+      font-size:.78rem;
+      display:inline-block;
+      transition:transform .15s ease, filter .15s ease, box-shadow .15s ease;
+      white-space:nowrap;
+    }
+    nav a:hover,
+    nav a:focus-visible{
+      transform:translateY(-1px);
+      filter:brightness(.96);
+      box-shadow:0 6px 16px rgba(13,30,48,.25);
+    }
+
+    /* Dropdowns */
+    .dropdown{position:relative; display:inline-flex; align-items:center}
+    .dropdown > a.drop-toggle{ position:relative; padding-right:1.1rem; }
+    .dropdown > a.drop-toggle::after{
+      content:"\f0d7";
+      font-family:"Font Awesome 6 Free"; font-weight:900;
+      position:absolute; right:.4rem; top:50%; transform:translateY(-50%);
+      font-size:.65rem; color:var(--brand-dark);
+      transition:color .2s ease;
+    }
+    .dropdown:hover > a.drop-toggle::after{ color:var(--brand-accent); }
+    .dropdown-menu{
+      position:absolute; top:calc(100% + 8px); left:50%; transform:translateX(-50%);
+      min-width:220px; background:#f4f0f0;
+      border-radius:12px; box-shadow:0 14px 34px rgba(13,30,48,.18);
+      border:1px solid rgba(13,30,48,.10); padding:8px; display:none; z-index:1400;
+    }
+    .dropdown-menu a{
+      display:block; background:#fff; color:#0b1e31 !important;
+      border-radius:10px; padding:.48rem .6rem; font-weight:800; font-size:.8rem;
+      transition:background .15s ease, transform .15s ease;
+    }
+    .dropdown-menu a:hover,
+    .dropdown-menu a:focus-visible{ background:#8ae1c4; transform:translateX(2px); }
+    .dropdown:hover .dropdown-menu,
+    .dropdown:focus-within .dropdown-menu{ display:block; }
+
+    /* FB circular badge */
+    .fb-badge{
+      position:fixed; top:88px; right:16px; z-index:1100;
+      width:92px; height:92px; border-radius:50%;
+      background:rgba(13,30,48,.55);
+      border:2px solid var(--brand-accent);
+      display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px;
+      text-align:center; color:#fff; font-weight:800;
+      box-shadow:0 0 0 6px rgba(255,224,68,.18), 0 12px 26px rgba(0,0,0,.28);
+      text-shadow:0 1px 2px rgba(0,0,0,.35);
+      padding:6px;
+      transition:transform .15s ease, filter .15s ease;
+    }
+    .fb-badge:hover,
+    .fb-badge:focus-visible{ transform:translateY(-2px); filter:brightness(1.05); }
+    .fb-badge i{
+      display:inline-flex; align-items:center; justify-content:center;
+      width:30px; height:30px; border-radius:50%;
+      background:#1877F2; color:#fff; font-size:1rem;
+      box-shadow:0 2px 6px rgba(0,0,0,.25);
+    }
+    .fb-badge .count{
+      display:inline-block; max-width:72px;
+      font-size:11px; font-weight:900; color:var(--brand-accent);
+      white-space:normal; line-height:1.1;
+    }
+
+    /* ======= About page styles (unchanged) ======= */
+
+    /* Hero */
+    .about-hero{
+      background:linear-gradient(135deg,#0d1e30,#1a3855);
+      color:#fff;padding:86px 18px 72px;text-align:center
+    }
+    .about-hero .inner{max-width:900px;margin:0 auto}
+    .about-hero h1{margin:0 0 10px;font-size:clamp(1.8rem,3.2vw,2.6rem)}
+    .about-hero p{margin:6px auto 0;line-height:1.7;color:#eaf0f6}
+    .about-hero .badges{
+      display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px
+    }
+    .about-hero .badge{
+      display:inline-flex;align-items:center;gap:8px;
+      background:rgba(255,255,255,.10);
+      border:1px solid rgba(255,255,255,.22);
+      color:#fff;padding:.44rem .72rem;border-radius:999px;font-weight:700
+    }
+    .about-hero .badge i{color:var(--accent)}
+
+    /* Matrix */
+    .matrix{max-width:var(--container);margin:34px auto;padding:0 18px}
+    .matrix h2{margin:0 0 16px;font-size:clamp(1.3rem,2.2vw,1.8rem);color:var(--ink)}
+    .matrix p.sub{margin:0 0 20px;color:#4b5a68}
+    .mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    @media(max-width:900px){.mgrid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:560px){.mgrid{grid-template-columns:1fr}}
+    .mcard{
+      background:var(--card);border:1px solid rgba(13,30,48,.08);
+      border-radius:var(--radius);box-shadow:var(--shadow);
+      padding:22px;display:flex;gap:14px;align-items:flex-start
+    }
+    .mcard i{font-size:1.6rem;color:var(--green);filter:drop-shadow(0 4px 8px rgba(37,211,102,.25))}
+    .mcard h3{margin:0 0 6px;color:var(--ink);font-size:1.12rem}
+    .mcard p{margin:0;color:#5a6a79;font-size:.98rem}
+
+    /* Team Section */
+    .team-section{margin:46px 0 0;background:var(--brand-dark);color:#fff;padding:70px 18px 88px;text-align:center}
+    .team-section .inner{max-width:var(--container);margin:0 auto;text-align:center}
+    .team-header{display:flex;align-items:center;justify-content:center;gap:14px;margin:0 0 34px}
+    .team-logo{
+      width:66px;height:66px;border-radius:50%;
+      display:grid;place-items:center;background:#fff;color:var(--brand-dark);
+      font-weight:900;object-fit:contain;padding:6px
+    }
+    .team-header h2{margin:0;font-size:clamp(1.3rem,2.5vw,1.9rem);letter-spacing:.5px}
+
+    .team-stack{display:flex;align-items:flex-end;justify-content:center;gap:0;flex-wrap:nowrap}
+    .member{--size:200px;position:relative;width:var(--size);text-align:center;margin-left:-2%}
+    .member:first-child{margin-left:0}
+    .photo-wrap{
+      position:relative;width:100%;aspect-ratio:1/1;border-radius:50%;overflow:hidden;
+      margin:0 auto 14px;box-shadow:0 0 0 6px #222,0 0 0 12px var(--accent);
+      transition:transform .25s ease
+    }
+    .photo-wrap img{width:100%;height:100%;object-fit:cover;display:block}
+    .role-tag{
+      position:absolute;bottom:-10px;left:50%;transform:translateX(-50%);
+      background:var(--accent);color:#111;padding:6px 12px;border-radius:999px;
+      font-weight:800;font-size:.78rem;text-transform:uppercase;box-shadow:0 8px 16px rgba(0,0,0,.35)
+    }
+    .member:hover .photo-wrap{transform:translateY(-6px)}
+    .member:nth-child(1){--size:260px;z-index:6}
+    .member:nth-child(2){--size:230px;z-index:5}
+    .member:nth-child(3){--size:200px;z-index:4}
+    .member:nth-child(4){--size:180px;z-index:3}
+    .member:nth-child(5){--size:160px;z-index:2}
+    .member.ceo  .photo-wrap{box-shadow:0 0 0 6px #222,0 0 0 12px #1A4200}
+    .member.coo  .photo-wrap{box-shadow:0 0 0 6px #222,0 0 0 12px #ffc107}
+    .member.gm   .photo-wrap{box-shadow:0 0 0 6px #222,0 0 0 12px #ff4500}
+    .member.vp   .photo-wrap{box-shadow:0 0 0 6px #222,0 0 0 12px #8cc63f}
+    .member.dgm  .photo-wrap{box-shadow:0 0 0 6px #222,0 0 0 12px #2196f3}
+    .member.ceo .role-tag{background:var(--accent);color:#111}
+    .member.coo .role-tag{background:#ffc107;color:#111}
+    .member.gm  .role-tag{background:#ff4500;color:#fff}
+    .member.vp  .role-tag{background:#8cc63f;color:#111}
+    .member.dgm .role-tag{background:#2196f3;color:#fff}
+    .member h3{margin:8px 0 4px;font-size:1.02rem;font-weight:800}
+    .member p{margin:0;color:#d7e0ea;font-size:.94rem}
+    @media(max-width:780px){
+      .team-stack{flex-wrap:wrap;gap:26px}
+      .member{--size:200px;margin-left:0}
+    }
+
+    /* Agency Extras */
+    .agency-info{max-width:var(--container);margin:32px auto 50px;padding:0 18px}
+    .agency-info h2{margin:0 0 14px;color:var(--ink)}
+    .agency-info ul{list-style:none;padding:0;margin:12px 0 0;display:grid;grid-template-columns:repeat(2,1fr);gap:8px 18px}
+    .agency-info li{display:flex;align-items:center;gap:10px;color:#3f5365}
+    .agency-info li i{color:var(--green)}
+    .contact{margin-top:16px;color:#2b3b4a}
+    @media(max-width:700px){.agency-info ul{grid-template-columns:1fr}}
+
+    /* ===== Footer ===== */
+    footer{background:#0d1e30;color:#fff;margin-top:40px}
+    .footer-wrap{max-width:var(--container);margin:0 auto;padding:28px 20px}
+    .fgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+    .fcol{padding-right:18px;border-right:1px solid var(--foot-sep)}
+    .fcol:last-child{border-right:none;padding-right:0}
+    @media (max-width:900px){
+      .fgrid{grid-template-columns:repeat(2,1fr)}
+      .fcol{border-right:none;padding-right:0;border-bottom:1px solid var(--foot-sep);padding-bottom:18px;margin-bottom:18px}
+      .fcol:last-child{border-bottom:none;margin-bottom:0}
+    }
+    @media (max-width:540px){.fgrid{grid-template-columns:1fr}}
+    .fcol h3{margin:0 0 12px;color:var(--brand-accent)}
+    .fcol ul{list-style:none;padding:0;margin:0}
+    .fcol li{margin:6px 0}
+    .fcol a{
+      color:#fff; opacity:.95;
+      transition:opacity .15s ease, transform .15s ease, filter .15s ease;
+    }
+    .fcol a:hover,
+    .fcol a:focus-visible{
+      opacity:1;
+      transform:translateX(2px);
+      filter:brightness(1.08);
+    }
+    .footer-social{display:flex;gap:12px;align-items:center}
+    .footer-social a{
+      display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:transparent;
+      transition:transform .15s ease, filter .15s ease;
+    }
+    .footer-social a:hover,
+    .footer-social a:focus-visible{
+      transform:translateY(-1px) scale(1.05);
+      filter:brightness(1.1);
+    }
+    .footer-social i{color:var(--brand-accent);font-size:1.2rem;filter:drop-shadow(0 0 3px rgba(255,224,68,.35))}
+    .copy{border-top:1px solid var(--foot-sep);text-align:center;padding:12px;color:#d7dbe2}
+
+    /* Small utility for the Subscribe button (optional) */
+    .btn{
+      height:38px; border:0; border-radius:8px; padding:0 .9rem; font-weight:800;
+      background:var(--brand-accent); color:#111; cursor:pointer;
+      transition:transform .15s ease, filter .15s ease, box-shadow .15s ease;
+    }
+    .btn:hover,.btn:focus-visible{ transform:translateY(-1px); filter:brightness(.97); box-shadow:0 8px 18px rgba(13,30,48,.18); }
+  </style>
+</head>
+<body>
+
+  <!-- ===== Fixed translucent header (integrated) ===== -->
+  <header>
+    <div class="head-left">
+      <div class="social-head">
+        <a href="https://facebook.com/akashbariholidays" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://youtube.com/@akashbariholidays" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        <a href="https://instagram.com/akashbariholidays" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+      </div>
+      <a class="brand" href="index.html">
+        <img src="images/logo.png" alt="Akashbari Holidays">
+        <span class="name">Akashbari Holidays</span>
+      </a>
+    </div>
+
+    <!-- Pill-style centered nav with dropdowns -->
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="mon_morning_tours.html">Holiday</a>
+
+      <div class="dropdown">
+        <a href="attractions.html" class="drop-toggle">Attractions</a>
+        <div class="dropdown-menu">
+          <a href="attractions-FirstWorld.html">First World</a>
+          <a href="attractions-Asian.html">Asian</a>
+        </div>
+      </div>
+
+      <a href="Akashbari Health Tourism.html">Medical Tourism</a>
+
+      <div class="dropdown">
+        <a href="#" class="drop-toggle">Study Abroad</a>
+        <div class="dropdown-menu">
+          <a href="Akashbari Global Study.html">Akashbari Global Study</a>
+          <a href="rupkotha_education.html">Rupkotha Education</a>
+        </div>
+      </div>
+
+      <a href="mon_morning_branches_oparetors.html">Operators</a>
+
+      <div class="dropdown">
+        <a href="#" class="drop-toggle">Contact</a>
+        <div class="dropdown-menu">
+          <a href="contact_head_office.html">Head Office</a>
+          <a href="contact_dhanmondi.html">Dhanmondi</a>
+          <a href="contact_uttara.html">Uttara</a>
+          <a href="contact_mirpur.html">Mirpur</a>
+          <a href="contact_sylhet.html">Sylhet</a>
+        </div>
+      </div>
+
+      <div class="dropdown">
+        <a href="#" class="drop-toggle">Others</a>
+        <div class="dropdown-menu">
+          <a href="About.html">About</a>
+          <a href="Why Akashbari.html">Why Akashbari?</a>
+          <a href="faq_support.html">FAQ &amp; Support</a>
+          <a href="news.html">News</a>
+          <a href="careenfinal.html">Career</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+  <!-- ===== End header ===== -->
+
+  <!-- FB badge -->
+  <a class="fb-badge" href="https://www.facebook.com/akashbariholidays/" target="_blank" aria-label="Facebook Page">
+    <i class="fab fa-facebook-f"></i>
+    <span class="count">2M+ Followers</span>
+  </a>
+
+  <!-- Hero -->
+  <section class="about-hero">
+    <div class="inner">
+      <h1>About Akashbari Holidays</h1>
+      <p>
+        For over <strong>15 years</strong>, we’ve served travelers across the globe with expertly crafted
+        <strong>Tour Packages</strong>, <strong>Air Tickets</strong>, <strong>Hotel Bookings</strong> and
+        <strong>Transport Management</strong>. Our goal is to make overseas travel <strong>affordable</strong>,
+        <strong>convenient</strong> and <strong>memorable</strong> for every Bangladeshi citizen.
+      </p>
+      <div class="badges">
+        <span class="badge"><i class="fa-solid fa-earth-asia"></i> 45+ Countries</span>
+        <span class="badge"><i class="fa-solid fa-suitcase-rolling"></i> 1M+ Packages</span>
+        <span class="badge"><i class="fa-solid fa-city"></i> 120+ Locations</span>
+        <span class="badge"><i class="fa-solid fa-star"></i> 15 Years Experience</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Matrix -->
+  <section class="matrix">
+    <h2>Our 15 Years of Global Excellence</h2>
+    <p class="sub">A snapshot of destinations, curated itineraries and cities we’ve successfully operated in.</p>
+    <div class="mgrid">
+      <article class="mcard">
+        <i class="fa-solid fa-earth-asia" aria-hidden="true"></i>
+        <div>
+          <h3>45+ Countries</h3>
+          <p>Asia, Europe, Middle East, Africa, North America &amp; Oceania — we’re there.</p>
+        </div>
+      </article>
+      <article class="mcard">
+        <i class="fa-solid fa-suitcase-rolling" aria-hidden="true"></i>
+        <div>
+          <h3>1M+ Tour Packages</h3>
+          <p>From family holidays to corporate, medical tourism and luxury honeymoons.</p>
+        </div>
+      </article>
+      <article class="mcard">
+        <i class="fa-solid fa-city" aria-hidden="true"></i>
+        <div>
+          <h3>120+ Global Locations</h3>
+          <p>USA, Canada, UK, France, Germany, Spain, Italy, Japan, Maldives, Sri Lanka, Thailand, Indonesia and more.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Team -->
+  <section class="team-section">
+    <div class="inner">
+      <div class="team-header">
+        <img class="team-logo" src="images/logo.png" alt="Akashbari Holidays Logo" />
+        <h2>MEET OUR TEAM</h2>
+      </div>
+
+      <div class="team-stack">
+        <div class="member ceo">
+          <div class="photo-wrap">
+            <img src="https://picsum.photos/seed/ceo/700/700" alt="CEO"/>
+            <span class="role-tag">CEO</span>
+          </div>
+          <h3>Touhidul Alam Milky</h3>
+          <p><em>Visionary Leader</em> guiding Akashbari Holidays towards global excellence.</p>
+        </div>
+
+        <div class="member coo">
+          <div class="photo-wrap">
+            <img src="https://picsum.photos/seed/coo/700/700" alt="COO"/>
+            <span class="role-tag">COO</span>
+          </div>
+          <h3>Mr.Ripon</h3>
+          <p><em>Dynamic Strategist</em> ensuring seamless operations and efficiency worldwide.</p>
+        </div>
+
+        <div class="member gm">
+          <div class="photo-wrap">
+            <img src="https://picsum.photos/seed/gm/700/700" alt="GM"/>
+            <span class="role-tag">GM</span>
+          </div>
+          <h3>Mr.Babu</h3>
+          <p><em>Innovative Manager</em> planning and coordination.</p>
+        </div>
+
+        <div class="member vp">
+          <div class="photo-wrap">
+            <img src="https://picsum.photos/seed/vp/700/700" alt="VP"/>
+            <span class="role-tag">VP</span>
+          </div>
+          <h3>Mr.Maahdi</h3>
+          <p><em>Inspiring Visionary</em> expanding worldwide networks.</p>
+        </div>
+
+        <div class="member dgm">
+          <div class="photo-wrap">
+            <img src="https://picsum.photos/seed/dgm/700/700" alt="DGM"/>
+            <span class="role-tag">DGM</span>
+          </div>
+          <h3>AMr.Tuhin</h3>
+          <p><em>Energetic Achiever</em> innovation and excellence.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Agency extras -->
+  <section class="agency-info">
+    <h2>Why Travel With Us?</h2>
+    <ul>
+      <li><i class="fa-solid fa-passport"></i> Licensed &amp; Registered by the Bangladesh Tourism Board</li>
+      <li><i class="fa-solid fa-headset"></i> 24/7 Customer Support for travelers abroad</li>
+      <li><i class="fa-solid fa-plane-departure"></i> Authorized Air Ticketing Partner of major airlines</li>
+      <li><i class="fa-solid fa-hotel"></i> Partnerships with 2,000+ hotels worldwide</li>
+    </ul>
+    <div class="contact">
+      <p><i class="fa-solid fa-location-dot"></i> House-43, Road-7, Block-G, Banani, Dhaka, Bangladesh</p>
+      <p><i class="fa-solid fa-phone"></i> +88018800000 &nbsp; | &nbsp; <i class="fa-solid fa-envelope"></i> info@akashbariholidays.com</p>
+    </div>
+  </section>
+
+  <!-- ===== New Footer (your exact CSS + HTML) ===== -->
+ <footer>
+    <div class="footer-wrap">
+      <div class="fgrid">
+        <div class="fcol">
+          <h3>Newsletter</h3>
+          <form onsubmit="return false;" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+            <input style="height:38px;border:1px solid #d9d9d9;border-radius:8px;padding:0 .7rem;min-width:220px" type="email" placeholder="Enter your email">
+            <button class="btn">Subscribe</button>
+          </form>
+        </div>
+        <div class="fcol">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="Holidays.html">Tours</a></li>
+            <li><a href="Top operator.html">Operators</a></li>
+            <li><a href="Branches.html">Branches</a></li>
+            <li><a href="Branches.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="fcol">
+          <h3>Information</h3>
+          <ul>
+            <li><a href="#">Help</a></li>
+            <li><a href="#">Privacy</a></li>
+            <li><a href="#">Terms</a></li>
+          </ul>
+        </div>
+        <div class="fcol">
+          <h3>Follow Us</h3>
+          <div class="footer-social">
+            <a href="https://facebook.com/akashbariholidays" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://youtube.com/@akashbariholidays" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+            <a href="https://instagram.com/akashbariholidays" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="https://linkedin.com/company/akashbariholidays" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="copy">© 2025 Akashbari Holidays</div>
+    </div>
+  </footer>
+</body>
+</html>

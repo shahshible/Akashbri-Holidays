@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Akashbari Holidays — Tours</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+  :root{
+    --brand-dark:#0d1e30;
+    --brand-accent:#ffe044;
+    --green:#25d366;
+    --container:1180px;
+    --radius:14px;
+    --shadow-sm:0 4px 14px rgba(13,30,48,.10);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    font-family:Arial,Helvetica,sans-serif;
+    color:#0d1e30;
+    
+  }
+  a{text-decoration:none}
+
+  /* HERO (Santorini by default; swap URL for Petra/Bali if you wish) */
+  .hero{
+    position:relative;
+    min-height:44vh;
+    display:grid; place-items:center;
+    text-align:center;
+    color:#fff;
+    background:
+      linear-gradient(180deg, rgba(13,30,48,.55), rgba(13,30,48,.55)),
+      url('https://images.unsplash.com/photo-1467269204594-9661b134dd2b?q=80&w=1600&auto=format&fit=crop') center/cover no-repeat;
+  }
+  .hero .wrap{max-width:980px; padding:42px 16px}
+  .hero .badge{
+    display:inline-flex; gap:8px; align-items:center;
+    background:var(--brand-accent); color:#0d1e30; font-weight:900;
+    padding:.5rem .8rem; border-radius:999px; margin-bottom:10px;
+    box-shadow:0 10px 22px rgba(255,224,68,.28);
+  }
+  .hero h1{margin:.2rem 0;font-size:clamp(28px,5.2vw,52px);letter-spacing:.2px}
+  .hero p{margin:.4rem 0 0;opacity:.95;font-size:clamp(15px,2.4vw,18px)}
+  .hero small{opacity:.85}
+
+  main{padding:22px 16px 42px; max-width:var(--container); margin:0 auto}
+
+  /* Tabs */
+  .tabs{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:0 0 16px}
+  .tab{background:#ffffffcc;border:1px solid #ddd;padding:.46rem .8rem;border-radius:999px;font-weight:800;cursor:pointer;color:#0d1e30}
+  .tab.active{background:var(--brand-accent);color:#0d1e30;border-color:#e6c743}
+
+  /* Section wrapper */
+  .sec-wrap{
+    background:rgba(255,255,255,.88);
+    border:1px solid rgba(13,30,48,.08);
+    box-shadow:0 8px 24px rgba(13,30,48,.10);
+    border-radius:14px;
+    padding:16px;
+    margin-bottom:28px;
+  }
+  .section-head{display:flex;align-items:center;justify-content:space-between;margin:0 0 10px}
+  .section-head h2{margin:0;background:var(--green);color:#0b1e31;padding:.35rem .75rem;border-radius:10px;line-height:1.1;box-shadow:0 6px 16px rgba(0,0,0,.12)}
+
+  /* Grid (applies to ALL packages) */
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  @media (max-width:1100px){.grid{grid-template-columns:repeat(3,1fr)}}
+  @media (max-width:780px){.grid{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:520px){.grid{grid-template-columns:1fr}}
+
+  /* Unified Trending Tours card design */
+  .tour-card{border-radius:var(--radius);overflow:hidden;background:#fff;box-shadow:var(--shadow-sm);display:flex;flex-direction:column}
+  .tour-card figure{position:relative;margin:0}
+  .tour-card img{width:100%;height:300px;object-fit:cover;display:block}
+  .tour-card figure::after{display:none} /* remove dark overlay */
+  .tour-card .cap{position:static;background:#fff;padding:10px 10px 0;display:block;text-align:center}
+  .tour-card h3{color:#1c2b3f;font-size:.96rem;font-weight:800;line-height:1.25;margin:0 0 6px;width:auto;text-align:center}
+  .price-badge{display:inline-block;background:var(--brand-accent);color:#0d1e30;font-weight:900;padding:2px 6px;border-radius:6px;font-size:.78rem;margin-bottom:8px}
+  .card-actions{padding:8px 10px;background:#fff;border-top:1px solid #eee;display:flex;justify-content:flex-end;align-items:center}
+  .btn{display:inline-block;background:var(--brand-accent);color:#0d1e30;padding:.44rem .8rem;border-radius:8px;font-weight:800;text-align:center;font-size:.82rem;box-shadow:0 0 0 rgba(0,0,0,0);transition:transform .15s ease, filter .15s ease, box-shadow .15s ease}
+  .btn:hover{transform:translateY(-1px);filter:brightness(.96);box-shadow:0 6px 16px rgba(13,30,48,.25)}
+</style>
+
+<style>
+  :root{
+    --header-h:72px;
+    --foot-sep: rgba(255,255,255,.14);
+  }
+  body{ padding-top:var(--header-h) !important; }
+
+  /* ===== Fixed Header (replicated) ===== */
+  header.site-header{
+    position:fixed; inset:0 0 auto 0; height:var(--header-h); z-index: 1400;
+    display:flex; align-items:center; gap:5px; padding:20px 20px;
+    background:rgba(13,30,48,.55);
+    -webkit-backdrop-filter:saturate(120%) blur(8px);
+    backdrop-filter:saturate(120%) blur(8px);
+    border-bottom:1px solid rgba(255,255,255,.08);
+  }
+  header.site-header .head-left{display:flex;align-items:center;gap:12px}
+  header.site-header .brand{display:flex;align-items:center;gap:10px}
+  header.site-header .brand img{height:50px}
+  header.site-header .brand .name{font-weight:800;color:#dc8e07}
+
+
+  header.site-header nav{
+    position:absolute; left:50%; top:50%;
+    transform:translate(-50%,-50%);
+    display:flex; gap:8px; flex-wrap:wrap; justify-content:center;
+    z-index:1300;
+  }
+  header.site-header nav a{
+    background:var(--brand-accent);
+    color:#0d1e30 !important;
+    padding:.24rem .48rem;
+    border-radius:999px;
+    font-weight:800;
+    font-size:.78rem;
+    display:inline-block;
+    transition:transform .15s ease, filter .15s ease, box-shadow .15s ease;
+    white-space:nowrap;
+  }
+  nav a:hover, nav a:focus-visible{ transform:translateY(-1px); filter:brightness(.96); box-shadow:0 6px 16px rgba(13,30,48,.25); }
+
+  header.site-header .dropdown{position:relative; display:inline-flex; align-items:center}
+  header.site-header .dropdown > a.drop-toggle{ position:relative; padding-right:1.1rem; }
+  header.site-header .dropdown > a.drop-toggle::after{
+    content:"\f0d7";
+    font-family:"Font Awesome 6 Free"; font-weight:900;
+    position:absolute; right:.4rem; top:50%; transform:translateY(-50%);
+    font-size:.65rem; color:#0d1e30; transition:color .2s ease;
+  }
+  .dropdown:hover > a.drop-toggle::after{ color:var(--brand-accent); }
+  header.site-header .dropdown-menu{
+    position:absolute; top:calc(100% + 8px); left:50%; transform:translateX(-50%);
+    min-width:220px; background:#f4f0f0;
+    border-radius:12px; box-shadow:0 14px 34px rgba(13,30,48,.18);
+    border:1px solid rgba(13,30,48,.10); padding:8px; display:none; z-index:1400;
+  }
+  header.site-header .dropdown-menu a{
+    display:block; background:#fff; color:#0b1e31 !important;
+    border-radius:10px; padding:.48rem .6rem; font-weight:800; font-size:.8rem;
+    transition:background .15s ease, transform .15s ease;
+  }
+  header.site-header .dropdown-menu a:hover, .dropdown-menu a:focus-visible{ background:#8ae1c4; transform:translateX(2px); }
+  .dropdown:hover .dropdown-menu, .dropdown:focus-within .dropdown-menu{ display:block; }
+
+  /* FB circular badge */
+  .fb-badge{
+    position:fixed; top:88px; right:16px; z-index:1100;
+    width:92px; height:92px; border-radius:50%;
+    background:rgba(13,30,48,.55);
+    border:2px solid var(--brand-accent);
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px;
+    text-align:center; color:#fff; font-weight:800;
+    box-shadow:0 0 0 6px rgba(255,224,68,.18), 0 12px 26px rgba(0,0,0,.28);
+    text-shadow:0 1px 2px rgba(0,0,0,.35);
+    padding:6px;
+    transition:transform .15s ease, filter .15s ease;
+  }
+  .fb-badge:hover, .fb-badge:focus-visible{ transform:translateY(-2px); filter:brightness(1.05); }
+  .fb-badge i{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:30px; height:30px; border-radius:50%;
+    background:#1877F2; color:#fff; font-size:1rem;
+    box-shadow:0 2px 6px rgba(0,0,0,.25);
+  }
+  .fb-badge .count{ display:inline-block; max-width:72px; font-size:11px; font-weight:900; color:var(--brand-accent); white-space:normal; line-height:1.1; }
+
+  /* ===== Footer ===== */
+  footer{background:#0d1e30;color:#fff;margin-top:40px}
+  .footer-wrap{max-width:1180px;margin:0 auto;padding:28px 20px}
+  .fgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .fcol{padding-right:18px;border-right:1px solid var(--foot-sep)}
+  .fcol:last-child{border-right:none;padding-right:0}
+  @media (max-width:900px){
+    .fgrid{grid-template-columns:repeat(2,1fr)}
+    .fcol{border-right:none;padding-right:0;border-bottom:1px solid var(--foot-sep);padding-bottom:18px;margin-bottom:18px}
+    .fcol:last-child{border-bottom:none;margin-bottom:0}
+  }
+  @media (max-width:540px){.fgrid{grid-template-columns:1fr}}
+  .fcol h3{margin:0 0 12px;color:var(--brand-accent)}
+  .fcol ul{list-style:none;padding:0;margin:0}
+  .fcol li{margin:6px 0}
+  .fcol a{ color:#fff; opacity:.95; transition:opacity .15s ease, transform .15s ease, filter .15s ease; }
+  .fcol a:hover, .fcol a:focus-visible{ opacity:1; transform:translateX(2px); filter:brightness(1.08); }
+  .footer-social{display:flex;gap:12px;align-items:center}
+  .footer-social a{
+    display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:transparent;
+    transition:transform .15s ease, filter .15s ease;
+  }
+  .footer-social a:hover, .footer-social a:focus-visible{ transform:translateY(-1px) scale(1.05); filter:brightness(1.1); }
+  .footer-social i{color:var(--brand-accent);font-size:1.2rem;filter:drop-shadow(0 0 3px rgba(255,224,68,.35))}
+  .copy{border-top:1px solid var(--foot-sep);text-align:center;padding:12px;color:#d7dbe2}
+
+  .btn{
+    height:38px; border:0; border-radius:8px; padding:0 .9rem; font-weight:800;
+    background:var(--brand-accent); color:#111; cursor:pointer;
+    transition:transform .15s ease, filter .15s ease, box-shadow .15s ease;
+  }
+  .btn:hover,.btn:focus-visible{ transform:translateY(-1px); filter:brightness(.97); box-shadow:0 8px 18px rgba(13,30,48,.18); }
+</style>
+
+
+<style>
+  /* Remove underline from all Call buttons/links */
+  a[href^="tel:"],
+  a[href^="tel:"] *,
+  a[aria-label^="Call"],
+  a[aria-label^="Call"] * {
+    text-decoration: none !important;
+  }
+  a[href^="tel:"]:hover,
+  a[href^="tel:"]:focus-visible,
+  a[aria-label^="Call"]:hover,
+  a[aria-label^="Call"]:focus-visible,
+  a[href^="tel:"] *:hover,
+  a[href^="tel:"] *:focus-visible,
+  a[aria-label^="Call"] *:hover,
+  a[aria-label^="Call"] *:focus-visible {
+    text-decoration: none !important;
+  }
+</style>
+
+
+<style>
+  /* Links only: remove underlines (preserve decorative heading underlines) */
+  a, a:visited, a:hover, a:focus, a:active,
+  a * { text-decoration: none !important; }
+  /* Preserve explicit <u> underlines, especially in headings */
+  u, h1 u, h2 u, h3 u, h4 u, h5 u, h6 u { text-decoration: underline !important; }
+</style>
+
+</head>
+<body>
+
+<!-- ===== Fixed translucent header (replicated) ===== -->
+<header class="site-header">
+    <div class="head-left">
+      <div class="social-head">
+        <a href="https://facebook.com/akashbariholidays" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://youtube.com/@akashbariholidays" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        <a href="https://instagram.com/akashbariholidays" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+      </div>
+      <a class="brand" href="index.html">
+        <img src="images/logo.png" alt="Akashbari Holidays">
+        <span class="name">Akashbari Holidays</span>
+      </a>
+    </div>
+
+    <!-- Pill-style centered nav with dropdowns -->
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="Holidays.html">Holiday</a>
+
+      <div class="dropdown">
+        <a href="Attraction Asia_heroized_hero_fullbg_no-pagehead_fixed.html" class="drop-toggle">Attractions</a>
+        <div class="dropdown-menu">
+          <a href="Attraction First_page.html">First World</a>
+          <a href="Attraction Asia_heroized_hero_fullbg_no-pagehead_fixed.html">Asian</a>
+        </div>
+      </div>
+
+      <a href="Akashbari Health Tourism_heroized_hero_fullbg.html">Medical Tourism</a>
+
+      
+        <a href="Akashbari Global Study.html" class="drop-toggle">Study Abroad</a>
+        
+      </div>
+
+      <a href="Top operator.html">Operators</a>
+
+        <a href="Branches.html" class="drop-toggle">Contact</a>
+        
+
+      <div class="dropdown">
+        <a href="#" class="drop-toggle">Others</a>
+        <div class="dropdown-menu">
+          <a href="About.html">About</a>
+          <a href="Why Akashbari.html">Why Akashbari?</a>
+          <a href="faq_support.html">FAQ &amp; Support</a>
+          <a href="news.html">News</a>
+          <a href="careenfinal.html">Career</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+<!-- FB badge -->
+<a class="fb-badge" href="https://www.facebook.com/akashbariholidays/" target="_blank" aria-label="Facebook Page">
+  <i class="fab fa-facebook-f"></i>
+  <span class="count">2M+ Followers</span>
+</a>
+
+
+<!-- HERO -->
+<section class="hero" aria-label="Hero">
+  <div class="wrap">
+    <span class="badge"><i class="fa-solid fa-earth-europe"></i> Curated World Tours</span>
+    <h1>Discover More • Spend Less</h1>
+    <p><strong>Akashbari Holidays</strong> hand-picks popular multi-country itineraries—tested by thousands of travelers for comfort, value, and must-see highlights.
+      <br><small>Iconic locations like Santorini, Petra, and Bali combine scenery, culture, and food so you return refreshed.</small></p>
+  </div>
+</section>
+
+<main>
+  <div class="sec-wrap">
+    <div class="section-head">
+      <h2>Packages</h2>
+    </div>
+
+    <div class="tabs" id="tourTabs">
+      <button class="tab active" data-target="asia">Asia</button>
+      <button class="tab" data-target="first">First World</button>
+      <button class="tab" data-target="me">Middle East</button>
+    </div>
+
+    <!-- ============ ASIA (copied from source) ============ -->
+    <section class="tab-panel" id="panel-asia">
+      <div class="grid">
+        <article class="tour-card" data-duration="7 days"><figure><img src="images/images a.jpeg" alt=""><figcaption class="cap"><h3>Singapore Malaysia Thailand &amp; Pattaya (7 days)</h3><span class="price-badge">99,900/-</span></figcaption></figure><div class="card-actions"><a class="btn" href="booking.html?pkg=1">View &amp; Book Now</a></div></article>
+        <article class="tour-card" data-duration="10 days"><figure><img src="images/images a.jpeg" alt=""><figcaption class="cap"><h3>Singapore Malaysia Thailand (10 days)</h3><span class="price-badge">110,000/-</span></figcaption></figure><div class="card-actions"><a class="btn" href="booking.html?pkg=2">View &amp; Book Now</a></div></article>
+        <article class="tour-card"><figure><img src="images/images a.jpeg" alt=""><figcaption class="cap"><h3>Singapore Malaysia Thailand &amp; Pattaya</h3><span class="price-badge">115,000/-</span></figcaption></figure><div class="card-actions"><a class="btn" href="booking.html?pkg=3">View &amp; Book Now</a></div></article>
+        <article class="tour-card" data-duration="5 days"><figure><img src="images/images a.jpeg" alt=""><figcaption class="cap"><h3>Malaysia &amp; Singapore (5 days)</h3><span class="price-badge">79,900/-</span></figcaption></figure><div class="card-actions"><a class="btn" href="booking.html?pkg=4">View &amp; Book Now</a></div></article>
+        <article class="tour-card" data-duration="7 days"><figure><img src="images/images a.jpeg" alt=""><figcaption class="cap"><h3>Malaysia &amp; Singapore (7 days)</h3><span class="price-badge">89,900/-</span></figcaption></figure><div class="card-actions"><a class="btn" href="booking.html?pkg=5">View &amp; Book Now</a></div></article>
+        <article class="tour-card" data-duration="5 days"><figure><img src="images/images a.jpeg" alt=""><figcaption class="cap"><h3>Malaysia &amp; Thailand (5 days)</h3><span class="price-badge">79,900/-</span></figcaption></figure><div class="card-actions"><a class="btn" href="booking.html?pkg=6">View &amp; Book Now</a></div></article>
+        <article class="tour-card" data-duration="7 days"><figure><img src="images/images a.jpeg" alt=""><figcaption class="cap"><h3>Malaysia &amp; Thailand (7 days)</h3><span class="price-badge">89,900/-</span></figcaption></figure><div class="card-actions"><a class="btn" href="booking.html?pkg=7">View &amp; Book Now</a></div></article>
+        <article class="tour-card" data-duration="5 days"><figure><img src="images/images a.jpeg" alt=""><figcaption class="cap"><h3>Singapore &amp; Thailand (5 days)</h3><span class="price-badge">89,900/-</span></figcaption></figure><div class="card-actions"><a class="btn" href="booking.html?pkg=9">View &amp; Book Now</a></div></article>
+        <article class="tour-card" data-duration="7 days"><figure><img src="images/images a.jpeg" alt=""><figcaption class="cap"><h3>Singapore &amp; Thailand (7 days)</h3><span class="price-badge">99,900/-</span></figcaption></figure><div class="card-actions"><a class="btn" href="booking.html?pkg=10">View &amp; Book Now</a></div></article>
+        <article class="tour-card" data-duration="5 days"><figure><img src="images/images a.jpeg" alt=""><figcaption class="cap"><h3>Bangkok &amp; Pattaya (5 days)</h3><span class="price-badge">55,900/-</span></figcaption></figure><div class="card-actions"><a class="btn" href="booking.html?pkg=11">View &amp; Book Now</a></div></article>
+        <article class="tour-card" data-duration="5 days"><figure><img src="images/images a.jpeg" alt=""><figcaption class="cap"><h3>Bangkok &amp; Phuket (5 days)</h3><span class="price-badge">79,900/-</span></figcaption></figure><div class="card-actions"><a class="btn" href="booking.html?pkg=12">View &amp; Book Now</a></div></article>
+        <article class="tour-card" data-duration="6 days"><figure><img src="images/images a.jpeg" alt=""><figcaption class="cap"><h3>Bangkok Pattaya Phuket (6 days)</h3><span class="price-badge">89,900/-</span></figcaption></figure><div class="card-actions"><a class="btn" href="booking.html?pkg=13">View &amp; Book Now</a></div></article>
+        <article class="tour-card" data-duration="7 days"><figure><img src="images/images a.jpeg" alt=""><figcaption class="cap"><h3>Bangkok Phuket Krabi (7 days)</h3><span class="price-badge">99,900/-</span></figcaption></figure><div class="card-actions"><a class="btn" href="booking.html?pkg=14">View &amp; Book Now</a></div></article>
+        <article class="tour-card" data-duration="9 days"><figure><img src="images/images a.jpeg" alt=""><figcaption class="cap"><h3>Singapore Philippine Malaysia (9 days)</h3><span class="price-badge">125,900/-</span></figcaption></figure><div class="card-actions"><a class="btn" href="booking.html?pkg=15">View &amp; Book Now</a></div></article>
+        <article class="tour-card" data-duration="6 days"><figure><img src="images/images a.jpeg" alt=""><figcaption class="cap"><h3>Singapore Philippine (6 days)</h3><span class="price-badge">99,900/-</span></figcaption></figure><div class="card-actions"><a class="btn" href="booking.html?pkg=16">View &amp; Book Now</a></div></article>
+        <article class="tour-card" data-duration="7 days"><figure><img src="images/images a.jpeg" alt=""><figcaption class="cap"><h3>Malaysia Philippine (7 days)</h3><span class="price-badge">99,900/-</span></figcaption></figure><div class="card-actions"><a class="btn" href="booking.html?pkg=17">View &amp; Book Now</a></div></article>
+        <article class="tour-card" data-duration="5 days"><figure><img src="images/images a.jpeg" alt=""><figcaption class="cap"><h3>Singapore &amp; Bali (5 days)</h3><span class="price-badge">99,900/-</span></figcaption></figure><div class="card-actions"><a class="btn" href="booking.html?pkg=18">View &amp; Book Now</a></div></article>
+        <article class="tour-card" data-duration="7 days"><figure><img src="images/images a.jpeg" alt=""><figcaption class="cap"><h3>Singapore &amp; Bali (7 days)</h3><span class="price-badge">110,900/-</span></figcaption></figure><div class="card-actions"><a class="btn" href="booking.html?pkg=19">View &amp; Book Now</a></div></article>
+        <article class="tour-card" data-duration="7 days"><figure><img src="images/images a.jpeg" alt=""><figcaption class="cap"><h3>Malaysia &amp; Bali (7 days)</h3><span class="price-badge">89,900/-</span></figcaption></figure><div class="card-actions"><a class="btn" href="booking.html?pkg=20">View &amp; Book Now</a></div></article>
+        <article class="tour-card" data-duration="7 days"><figure><img src="images/images a.jpeg" alt=""><figcaption class="cap"><h3>Thailand &amp; Bali (7 days)</h3><span class="price-badge">99,900/-</span></figcaption></figure><div class="card-actions"><a class="btn" href="booking.html?pkg=21">View &amp; Book Now</a></div></article>
+        <article class="tour-card" data-duration="5 days"><figure><img src="images/images a.jpeg" alt=""><figcaption class="cap"><h3>Bali (5 days)</h3><span class="price-badge">69,900/-</span></figcaption></figure><div class="card-actions"><a class="btn" href="booking.html?pkg=22">View &amp; Book Now</a></div></article>
+        <article class="tour-card" data-duration="5 days"><figure><img src="images/images a.jpeg" alt=""><figcaption class="cap"><h3>Philippine (5 days)</h3><span class="price-badge">79,900/-</span></figcaption></figure><div class="card-actions"><a class="btn" href="booking.html?pkg=23">View &amp; Book Now</a></div></article>
+        <article class="tour-card" data-duration="5 days"><figure><img src="images/images a.jpeg" alt=""><figcaption class="cap"><h3>Singapore (5 days)</h3><span class="price-badge">79,900/-</span></figcaption></figure><div class="card-actions"><a class="btn" href="booking.html?pkg=24">View &amp; Book Now</a></div></article>
+        <article class="tour-card" data-duration="10 days"><figure><img src="images/images a.jpeg" alt=""><figcaption class="cap"><h3>Singapore Bali Kuala Lumpur (10 days)</h3><span class="price-badge">149,900/-</span></figcaption></figure><div class="card-actions"><a class="btn" href="booking.html?pkg=25">View &amp; Book Now</a></div></article>
+        <article class="tour-card"><figure><img src="images/images a.jpeg" alt=""><figcaption class="cap"><h3>China (Ref: Omi)</h3><span class="price-badge">Ask for quote</span></figcaption></figure><div class="card-actions"><a class="btn" href="booking.html?pkg=26">View &amp; Book Now</a></div></article>
+        <article class="tour-card"><figure><img src="images/images a.jpeg" alt=""><figcaption class="cap"><h3>Japan Packages</h3><span class="price-badge">Ask for quote</span></figcaption></figure><div class="card-actions"><a class="btn" href="booking.html?pkg=30">View &amp; Book Now</a></div></article>
+        <article class="tour-card"><figure><img src="images/images a.jpeg" alt=""><figcaption class="cap"><h3>Korea Packages</h3><span class="price-badge">Ask for quote</span></figcaption></figure><div class="card-actions"><a class="btn" href="booking.html?pkg=31">View &amp; Book Now</a></div></article>
+        <article class="tour-card"><figure><img src="images/images a.jpeg" alt=""><figcaption class="cap"><h3>Japan &amp; Korea</h3><span class="price-badge">Ask for quote</span></figcaption></figure><div class="card-actions"><a class="btn" href="booking.html?pkg=32">View &amp; Book Now</a></div></article>
+        <article class="tour-card"><figure><img src="images/images a.jpeg" alt=""><figcaption class="cap"><h3>Nepal Packages</h3><span class="price-badge">Ask for quote</span></figcaption></figure><div class="card-actions"><a class="btn" href="booking.html?pkg=37">View &amp; Book Now</a></div></article>
+        <article class="tour-card"><figure><img src="images/images a.jpeg" alt=""><figcaption class="cap"><h3>Bhutan Packages</h3><span class="price-badge">Ask for quote</span></figcaption></figure><div class="card-actions"><a class="btn" href="booking.html?pkg=38">View &amp; Book Now</a></div></article>
+        <article class="tour-card"><figure><img src="images/images a.jpeg" alt=""><figcaption class="cap"><h3>Brunei Packages</h3><span class="price-badge">Ask for quote</span></figcaption></figure><div class="card-actions"><a class="btn" href="booking.html?pkg=39">View &amp; Book Now</a></div></article>
+      </div>
+    </section>
+
+    <!-- ============ FIRST WORLD ============ -->
+    <section class="tab-panel" id="panel-first" hidden>
+      <div class="grid">
+        <article class="tour-card"><figure><img src="images/images a.jpeg" alt=""><figcaption class="cap"><h3>Australia Packages</h3><span class="price-badge">Ask for quote</span></figcaption></figure><div class="card-actions"><a class="btn" href="booking.html?pkg=33">View &amp; Book Now</a></div></article>
+        <article class="tour-card"><figure><img src="images/images a.jpeg" alt=""><figcaption class="cap"><h3>UK Packages</h3><span class="price-badge">Ask for quote</span></figcaption></figure><div class="card-actions"><a class="btn" href="booking.html?pkg=34">View &amp; Book Now</a></div></article>
+        <article class="tour-card"><figure><img src="images/images a.jpeg" alt=""><figcaption class="cap"><h3>USA Packages</h3><span class="price-badge">Ask for quote</span></figcaption></figure><div class="card-actions"><a class="btn" href="booking.html?pkg=35">View &amp; Book Now</a></div></article>
+        <article class="tour-card"><figure><img src="images/images a.jpeg" alt=""><figcaption class="cap"><h3>Europe Packages</h3><span class="price-badge">Ask for quote</span></figcaption></figure><div class="card-actions"><a class="btn" href="booking.html?pkg=36">View &amp; Book Now</a></div></article>
+      </div>
+    </section>
+
+    <!-- ============ MIDDLE EAST ============ -->
+    <section class="tab-panel" id="panel-me" hidden>
+      <div class="grid">
+        <article class="tour-card"><figure><img src="images/images a.jpeg" alt=""><figcaption class="cap"><h3>Jordan</h3><span class="price-badge">Ask for quote</span></figcaption></figure><div class="card-actions"><a class="btn" href="booking.html?pkg=28">View &amp; Book Now</a></div></article>
+        <article class="tour-card"><figure><img src="images/images a.jpeg" alt=""><figcaption class="cap"><h3>Egypt (Ref: Babu)</h3><span class="price-badge">Ask for quote</span></figcaption></figure><div class="card-actions"><a class="btn" href="booking.html?pkg=29">View &amp; Book Now</a></div></article>
+        <article class="tour-card"><figure><img src="images/images a.jpeg" alt=""><figcaption class="cap"><h3>Omrah Packages</h3><span class="price-badge">Ask for quote</span></figcaption></figure><div class="card-actions"><a class="btn" href="booking.html?pkg=40">View &amp; Book Now</a></div></article>
+        <article class="tour-card"><figure><img src="images/images a.jpeg" alt=""><figcaption class="cap"><h3>Kenyea (Ref: Mohaimen)</h3><span class="price-badge">Ask for quote</span></figcaption></figure><div class="card-actions"><a class="btn" href="booking.html?pkg=27">View &amp; Book Now</a></div></article>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<script>
+  // Simple tabs
+  const tabs=[...document.querySelectorAll('.tab')];
+  const panels={
+    asia:document.getElementById('panel-asia'),
+    first:document.getElementById('panel-first'),
+    me:document.getElementById('panel-me')
+  };
+  tabs.forEach(t=>t.addEventListener('click',()=>{
+    tabs.forEach(x=>x.classList.remove('active'));
+    t.classList.add('active');
+    Object.values(panels).forEach(p=>p.hidden=true);
+    panels[t.dataset.target].hidden=false;
+    window.scrollTo({top:document.querySelector('main').offsetTop, behavior:'smooth'});
+  }));
+</script>
+
+<!-- ===== Footer (replicated) ===== -->
+<footer>
+    <div class="footer-wrap">
+      <div class="fgrid">
+        <div class="fcol">
+          <h3>Newsletter</h3>
+          <form onsubmit="return false;" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+            <input style="height:38px;border:1px solid #d9d9d9;border-radius:8px;padding:0 .7rem;min-width:220px" type="email" placeholder="Enter your email">
+            <button class="btn">Subscribe</button>
+          </form>
+        </div>
+        <div class="fcol">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="Holidays.html">Tours</a></li>
+            <li><a href="Top operator.html">Operators</a></li>
+            <li><a href="Branches.html">Branches</a></li>
+            <li><a href="Branches.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="fcol">
+          <h3>Information</h3>
+          <ul>
+            <li><a href="#">Help</a></li>
+            <li><a href="#">Privacy</a></li>
+            <li><a href="#">Terms</a></li>
+          </ul>
+        </div>
+        <div class="fcol">
+          <h3>Follow Us</h3>
+          <div class="footer-social">
+            <a href="https://facebook.com/akashbariholidays" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://youtube.com/@akashbariholidays" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+            <a href="https://instagram.com/akashbariholidays" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="https://linkedin.com/company/akashbariholidays" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="copy">© 2025 Akashbari Holidays</div>
+    </div>
+  </footer>
+
+</body>
+</html>

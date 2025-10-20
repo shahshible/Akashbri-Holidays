@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Akashbari Holidays — Home</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+  :root{
+    --brand-dark:#0d1e30;
+    --brand-accent:#ffe044;      /* brand yellow */
+    --green:#25d366;             /* section headline & “View All” */
+    --container:1180px;
+    --radius:14px;
+    --shadow-sm:0 4px 14px rgba(13,30,48,.10);
+    --shadow-md:0 14px 34px rgba(13,30,48,.18);
+    --foot-sep:rgba(255,255,255,.14);
+    --bg-overlay:rgba(255,255,255,.80);
+    --header-h:72px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    font-family:Arial,Helvetica,sans-serif;
+    background:#0b1524 url("images/page-BG.jpg") center/cover fixed no-repeat;
+    color:#222;
+    padding-top:var(--header-h);
+  }
+
+  /* Never underline links (even hover/focus) */
+  a,a:visited,a:hover,a:focus,a:active{ text-decoration:none!important }
+
+  /* ===== Fixed header (transparent) ===== */
+  header{
+    position:fixed; inset:0 0 auto 0; height:var(--header-h); z-index:1200;
+    display:flex; align-items:center; gap:10px; padding:0 20px;
+    background:rgba(13,30,48,.55);
+    -webkit-backdrop-filter:saturate(120%) blur(8px);
+    backdrop-filter:saturate(120%) blur(8px);
+    border-bottom:1px solid rgba(255,255,255,.08);
+  }
+  .head-left{display:flex;align-items:center;gap:12px}
+  .brand{display:flex;align-items:center;gap:10px}
+  .brand img{height:50px}
+  .brand .name{font-weight:800;color:#fff}
+
+  /* Centered navigation */
+  nav{
+    position:absolute; left:50%; top:50%;
+    transform:translate(-50%,-50%);
+    display:flex; gap:10px; flex-wrap:wrap; justify-content:center;
+    z-index:1300;
+  }
+  nav a{
+    background:var(--brand-accent);
+    color:var(--brand-dark) !important;
+    padding:.324rem .612rem;
+    border-radius:999px;
+    font-weight:800;
+    font-size:.828rem;
+    display:inline-block;
+    transition:transform .15s ease, filter .15s ease, box-shadow .15s ease;
+    white-space:nowrap;
+    box-shadow:0 0 0 rgba(0,0,0,0);
+  }
+  nav a:hover,
+  nav a:focus-visible{
+    transform:translateY(-1px);
+    filter:brightness(.96);
+    box-shadow:0 6px 16px rgba(13,30,48,.25);
+  }
+
+  .social-head{display:flex;gap:10px;margin-right:8px}
+  .social-head a{
+    color:var(--brand-accent);font-size:1rem;line-height:0;
+    transition:transform .15s ease, filter .15s ease;
+  }
+  .social-head a:hover,
+  .social-head a:focus-visible{
+    transform:translateY(-1px) scale(1.05);
+    filter:brightness(1.1);
+  }
+
+  /* ===== Dropdown styles ===== */
+  .dropdown{position:relative; display:inline-flex; align-items:center}
+  .dropdown > a.drop-toggle{ position:relative; padding-right:1.4rem; }
+  .dropdown > a.drop-toggle::after{
+    content:"\f107"; font-family:"Font Awesome 6 Free"; font-weight:900;
+    position:absolute; right:.6rem; top:50%; transform:translateY(-50%); font-size:.8rem;
+  }
+  .dropdown-menu{
+    position:absolute; top:calc(100% + 8px); left:50%; transform:translateX(-50%);
+    min-width:220px; background:#fff; color:#0b1e31;
+    border-radius:12px; box-shadow:0 14px 34px rgba(13,30,48,.18);
+    border:1px solid rgba(13,30,48,.10); padding:8px; display:none; z-index:1400;
+  }
+  .dropdown-menu a{
+    display:block; background:#fff; color:#0b1e31 !important;
+    border-radius:10px; padding:.48rem .6rem; font-weight:800; font-size:.82rem;
+    transition:background .15s ease, transform .15s ease;
+  }
+  .dropdown-menu a:hover,
+  .dropdown-menu a:focus-visible{
+    background:#f6f9f8; transform:translateX(2px);
+  }
+  .dropdown:hover .dropdown-menu,
+  .dropdown:focus-within .dropdown-menu{ display:block; }
+
+  /* ===== FB badge (fixed, right-top) ===== */
+  .fb-badge{
+    position:fixed; top:88px; right:16px; z-index:1100;
+    width:92px; height:92px; border-radius:50%;
+    background:rgba(13,30,48,.55);
+    border:2px solid var(--brand-accent);
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px;
+    text-align:center; color:#fff; font-weight:800;
+    box-shadow:0 0 0 6px rgba(255,224,68,.18), 0 12px 26px rgba(0,0,0,.28);
+    text-shadow:0 1px 2px rgba(0,0,0,.35);
+    padding:6px;
+    transition:transform .15s ease, filter .15s ease;
+  }
+  .fb-badge:hover,
+  .fb-badge:focus-visible{
+    transform:translateY(-2px);
+    filter:brightness(1.05);
+  }
+  .fb-badge i{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:30px; height:30px; border-radius:50%; background:var(--brand-dark);
+    color:var(blue); font-size:1rem; box-shadow:0 2px 6px rgba(0,0,0,.25);
+  }
+  .fb-badge .count{display:inline-block; max-width:72px; font-size:11px; font-weight:900; color:var(--brand-accent); white-space:normal; line-height:1.1;}
+
+  /* ===== HERO (slider) ===== */
+  .hero{position:relative;height:70vh;overflow:hidden}
+  .bslide{position:absolute;inset:0;opacity:0;transition:opacity .8s ease}
+  .bslide.active{opacity:1}
+  .bslide img{width:100%;height:100%;object-fit:cover;display:block}
+  .bslide::after{content:"";position:absolute;inset:0;background:linear-gradient(to top, rgba(0,0,0,.55) 0%, rgba(0,0,0,.15) 55%, rgba(0,0,0,0) 100%)}
+  .hero-logo{position:absolute; left:50%; top:12%; transform:translateX(-50%); z-index:4}
+  .hero-logo img{height:230px; filter:drop-shadow(0 6px 16px rgba(0,0,0,.35))}
+  .hero-viewport{position:absolute; left:50%; top:35%; transform:translateX(-50%); width:min(94vw, var(--container)); z-index:4; color:#fff; text-align:center}
+  .hero-pills{
+    display:inline-flex; flex-direction:column; gap:10px; align-items:center;
+    background:rgba(13,30,48,.55); border:1px solid rgba(153, 218, 207, 0.35);
+    border-radius:12px; padding:12px 14px; backdrop-filter:blur(3px)
+  }
+  .mini-row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+  .mini{
+    display:inline-flex; align-items:center; gap:6px; font-weight:900; letter-spacing:.2px;
+    text-transform:uppercase; padding:.32rem .6rem; border-radius:999px; font-size:.78rem
+  }
+  .mini.plan{background:var(--brand-accent); color:#0b1e31}
+  .mini.tour{background:#2a3f5e; color:#fff; border:1px solid rgba(255,255,255,.25)}
+  .caption-sub{margin:.2rem 0;color:#edf2f7}
+  .pkg-info .pill{
+    display:inline-block; margin:0 .25rem .35rem; padding:.34rem .64rem; border-radius:999px;
+    color:#fff; border:1px solid rgba(255,255,255,.55); background:rgba(95, 184, 164, 0.18);
+    font-weight:800; font-size:.78rem
+  }
+  .pkg-info .pill i{margin-right:6px}
+  .actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+
+  /* Buttons */
+  .btn{
+    display:inline-block; background:var(--brand-accent); color:var(--brand-dark);
+    padding:.44rem .72rem; border-radius:8px; font-weight:800; text-align:center; font-size:.82rem; border:none;
+    transition:transform .15s ease, filter .15s ease, box-shadow .15s ease;
+    box-shadow:0 0 0 rgba(0,0,0,0);
+    cursor:pointer;
+  }
+  .btn:hover,
+  .btn:focus-visible{
+    transform:translateY(-1px);
+    filter:brightness(.96);
+    box-shadow:0 6px 16px rgba(13,30,48,.25);
+  }
+
+  /* === Hero buttons (Akashbari tuned) === */
+  /* Call — rich emerald */
+  .btn.btn-wa{
+    background:#16A34A;   /* emerald 600 */
+    color:#052e16;
+  }
+  .btn.btn-wa:hover,
+  .btn.btn-wa:focus-visible{
+    background:#15803D;   /* emerald 700 */
+    transform:translateY(-1px);
+    box-shadow:0 6px 16px rgba(21,128,61,.32);
+  }
+
+  /* Call Now — clean neutral grey */
+  .btn.btn-call{
+    background:#F2F4F7;   /* neutral 100 */
+    color:#0d1e30 !important;  /* brand dark */
+  }
+  .btn.btn-call:hover,
+  .btn.btn-call:focus-visible{
+    background:#E5E7EB;   /* neutral 200 */
+    transform:translateY(-1px);
+    box-shadow:0 6px 16px rgba(13,30,48,.18);
+  }
+
+  /* ===== HERO SEARCH: under pills (static) ===== */
+  .hero-search{
+    position:static; left:auto; top:auto; transform:none;
+    display:flex; gap:10px; align-items:center;
+    background:#fff; padding:.7rem; border-radius:10px;
+    box-shadow:var(--shadow-md); z-index:5; margin:12px auto 0; width:fit-content;
+  }
+  .hero-search input{
+    height:40px; padding:0 .7rem; border:1px solid #d8d8d8; border-radius:8px; min-width:220px
+  }
+
+  /* ===== Section header ===== */
+  .section-head{
+    max-width:var(--container); margin:0 auto 0;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .section-head h2{
+    margin:0; background:var(--green); color:#0b1e31;
+    padding:.35rem .75rem; border-radius:10px; line-height:1.1; box-shadow:0 6px 16px rgba(0,0,0,.12)
+  }
+  .section-head .section-cta .btn{
+    background:var(--green); color:#0b1e31; padding:.44rem .8rem; border-radius:8px; font-weight:800
+  }
+
+  /* ===== Section wrapper ===== */
+  .sec-wrap{
+    max-width:var(--container); margin:0 auto 28px;
+    background:var(--bg-overlay);
+    border:1px solid rgba(13,30,48,.08);
+    box-shadow:0 8px 24px rgba(13,30,48,.10);
+    border-radius:14px; padding:16px;
+  }
+
+  /* ===== Grid & Cards ===== */
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  @media (max-width:1100px){.grid{grid-template-columns:repeat(3,1fr)}}
+  @media (max-width:780px){.grid{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:520px){.grid{grid-template-columns:1fr}}
+
+  .tour-card,.op-card,.branch-card{
+    border-radius:var(--radius); overflow:hidden; background:#fff; box-shadow:var(--shadow-sm);
+    display:flex; flex-direction:column;
+  }
+  .tour-card figure,.op-card figure,.branch-card figure{position:relative;margin:0}
+  .tour-card img,.op-card img,.branch-card img{width:100%;height:300px;object-fit:cover;display:block;max-width:300px}
+  .tour-card figure::after{display:none}
+  .tour-card .cap{display:none}
+  .tour-card .body{padding:10px; display:flex; flex-direction:column; align-items:center; text-align:center}
+  .tour-card .body h4{margin:4px 0; color:#1c2b3f; font-size:.96rem}
+  .tour-card .body .price{margin:0 0 8px; color:#4d4d4d; font-size:.88rem; font-weight:700}
+  .tour-card .body .btn{margin-top:4px}
+
+  .op-card .body,.branch-card .body{padding:10px; display:flex; flex-direction:column; align-items:center; text-align:center}
+  .op-card .body h4,.branch-card .body h4{margin:4px 0;color:#1c2b3f;font-size:.96rem}
+  .op-card .body p,.branch-card .body p{margin:0 0 8px;color:#4d4d4d;font-size:.88rem}
+
+  .call-btn{
+    display:inline-flex; align-items:center; gap:6px;
+    background:#25d366; color:#083a1e;
+    padding:.24rem .52rem; border-radius:8px; font-weight:800; font-size:.76rem;
+    transition:transform .15s ease, box-shadow .15s ease, filter .15s ease;
+  }
+  .call-btn:hover,
+  .call-btn:focus-visible{
+    transform:translateY(-1px);
+    filter:brightness(1.03);
+    box-shadow:0 6px 16px rgba(13,30,48,.2);
+  }
+  .call-btn i{color:#083a1e}
+
+  /* ===== Footer ===== */
+  footer{background:#0d1e30;color:#fff;margin-top:40px}
+  .footer-wrap{max-width:var(--container);margin:0 auto;padding:28px 20px}
+  .fgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .fcol{padding-right:18px;border-right:1px solid var(--foot-sep)}
+  .fcol:last-child{border-right:none;padding-right:0}
+  @media (max-width:900px){
+    .fgrid{grid-template-columns:repeat(2,1fr)}
+    .fcol{border-right:none;padding-right:0;border-bottom:1px solid var(--foot-sep);padding-bottom:18px;margin-bottom:18px}
+    .fcol:last-child{border-bottom:none;margin-bottom:0}
+  }
+  @media (max-width:540px){.fgrid{grid-template-columns:1fr}}
+  .fcol h3{margin:0 0 12px;color:var(--brand-accent)}
+  .fcol ul{list-style:none;padding:0;margin:0}
+  .fcol li{margin:6px 0}
+
+  /* Footer links hover (no underline) */
+  .fcol a{
+    color:#fff; opacity:.95;
+    transition:opacity .15s ease, transform .15s ease, filter .15s ease;
+  }
+  .fcol a:hover,
+  .fcol a:focus-visible{
+    opacity:1;
+    transform:translateX(2px);
+    filter:brightness(1.08);
+  }
+
+  .footer-social{display:flex;gap:12px;align-items:center}
+  .footer-social a{
+    display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:transparent;
+    transition:transform .15s ease, filter .15s ease;
+  }
+  .footer-social a:hover,
+  .footer-social a:focus-visible{
+    transform:translateY(-1px) scale(1.05);
+    filter:brightness(1.1);
+  }
+  .footer-social i{color:var(--brand-accent);font-size:1.2rem;filter:drop-shadow(0 0 3px rgba(255,224,68,.35))}
+  .copy{border-top:1px solid var(--foot-sep);text-align:center;padding:12px;color:#d7dbe2}
+
+  @media (max-width:640px){ :root{--header-h:64px} }
+  @media (max-width:900px){
+    .hero{height:60vh}
+    .bslide img{height:58%}
+    .hero-logo{top:10%}
+    .hero-viewport{top:34%}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header>
+  <div class="head-left">
+    <div class="social-head">
+      <a href="https://facebook.com/akashbariholidays" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+      <a href="https://youtube.com/@akashbariholidays" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+      <a href="https://instagram.com/akashbariholidays" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+    </div>
+    <a class="brand" href="index.html">
+      <img src="images/logo.png" alt="Akashbari Holidays">
+      <span class="name">Akashbari Holidays</span>
+    </a>
+  </div>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="mon_morning_tours_hero_full.html">Holiday</a>
+    <div class="dropdown">
+  <a href="attractions.html" class="drop-toggle" aria-haspopup="true" aria-expanded="false">Attractions</a>
+  <div class="dropdown-menu" role="menu" aria-label="Attractions submenu">
+    <a href="Attraction first world.html" role="menuitem">First World</a>
+    <a href="Attraction asia.html" role="menuitem">Asian</a>
+  </div>
+</div>
+
+    <!-- <a href="attractions.html">Attractions</a> -->
+    <a href="Akashbari Health Tourism.html">Medical Tourism</a>
+
+    <!-- Study Abroad dropdown -->
+    
+
+    <div class="dropdown">
+      <a href="#" class="drop-toggle" aria-haspopup="true" aria-expanded="false">Study Abroad</a>
+      <div class="dropdown-menu" role="menu" aria-label="Study Abroad submenu">
+        <a href="Akashbari Global Study.html" role="menuitem">Akashbari Global Study</a>
+        <!-- <a href="rupkotha_education.html" role="menuitem">Rupkotha Education</a> -->
+      </div>
+    </div>
+
+    <a href="mon_morning_branches_oparetors.html">Operators</a>
+
+    <!-- Contact dropdown with branch locations -->
+    <div class="dropdown">
+      <a href="#" class="drop-toggle" aria-haspopup="true" aria-expanded="false">Contact</a>
+      <div class="dropdown-menu" role="menu" aria-label="Contact submenu">
+        <a href="contact_head_office.html" role="menuitem">Head Office</a>
+        <a href="contact_dhanmondi.html" role="menuitem">Dhanmondi Branch</a>
+        <a href="contact_uttara.html" role="menuitem">Uttara Branch</a>
+        <a href="contact_mirpur.html" role="menuitem">Mirpur Branch</a>
+        <a href="contact_sylhet.html" role="menuitem">Sylhet Branch</a>
+      </div>
+    </div>
+
+    <!-- Others dropdown -->
+    <div class="dropdown">
+      <a href="#" class="drop-toggle" aria-haspopup="true" aria-expanded="false">Others</a>
+      <div class="dropdown-menu" role="menu" aria-label="Others submenu">
+        <a href="Anout us.html" role="menuitem">About</a>
+        <a href="Why Akashbari.html" role="menuitem">Why Akashbari ?</a>
+        <a href="faq_support.html" role="menuitem">FAQ &amp; Support</a>
+        <a href="news.html" role="menuitem">News</a>
+        <a href="careenfinal.html" role="menuitem">Career</a>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<!-- FB badge (fixed) -->
+<a class="fb-badge" href="https://www.facebook.com/akashbariholidays/" target="_blank" aria-label="Facebook Page">
+  <i class="fab fa-facebook-f"></i>
+  <span class="count">2M+ Followers</span>
+</a>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="bslide active"><img src="images/slide2.jpg" alt=""></div>
+  <div class="bslide"><img src="images/beach.jpg" alt=""></div>
+  <div class="bslide"><img src="images/slide3.jpg" alt=""></div>
+  <div class="bslide"><img src="images/slide2.jpg" alt=""></div>
+  <div class="bslide"><img src="images/slide5.jpg" alt=""></div>
+  <div class="bslide"><img src="images/beach.jpg" alt=""></div>
+
+  <div class="hero-logo"><img src="images/logo.png" alt="Akashbari Holidays"></div>
+
+  <div class="hero-viewport">
+    <div class="hero-pills">
+      <div class="mini-row">
+        <span class="mini plan"><i class="fa-solid fa-compass"></i> Plan once, travel often</span>
+        <span class="mini tour"><i class="fa-solid fa-route"></i> Tour Plan</span>
+      </div>
+      <h2><span id="hv-name">Find Your Next Escape</span></h2>
+      <div class="caption-sub">Beach &amp; island getaways with everything arranged.</div>
+
+      <div class="pkg-info">
+        <span class="pill"><i class="fa-regular fa-clock"></i> <span id="hv-duration">—</span></span>
+        <span class="pill"><i class="fa-solid fa-tag"></i> from <span id="hv-price">—</span></span>
+        <span class="pill"><i class="fa-solid fa-briefcase"></i> Hotel + Airport</span>
+      </div>
+
+      <div class="actions">
+        <a class="btn" id="hv-browse" href="tours.html"><i class="fa-solid fa-map-location-dot"></i> Browse Tours</a>
+        <a class="btn btn-wa" id="hv-wa" href="#"><i class="fa-brands fa-whatsapp"></i> Call</a>
+        <a class="btn btn-call" id="hv-call" href="#"><i class="fa-solid fa-phone"></i> Call Now</a>
+      </div>
+    </div>
+
+    <form class="hero-search" onsubmit="return false;">
+      <input type="text" placeholder="Destination">
+      <input type="date">
+      <button class="btn">Search</button>
+    </form>
+  </div>
+</section>
+
+<!-- ===== TRENDING TOURS ===== -->
+<div class="section-head">
+  <h2>Trending Tours</h2>
+  <div class="section-cta"><a class="btn" href="mon_morning_tours.html" target="_blank">View All</a></div>
+</div>
+<div class="sec-wrap" id="trending-wrap">
+  <div class="grid" id="trending">
+    <article class="tour-card" data-duration="7 days">
+      <figure>
+        <img src="images/images c.jpeg" alt="Singapore Malaysia Thailand & Pattaya">
+      </figure>
+      <div class="body">
+        <h4>Singapore Malaysia Thailand &amp; Pattaya</h4>
+        <p class="price">99,900/-</p>
+        <a class="btn" href="mon_morning_view&book.html">View &amp; Book Now</a>
+      </div>
+    </article>
+
+    <article class="tour-card" data-duration="10 days">
+      <figure>
+        <img src="images/images d.jpeg" alt="Singapore Malaysia Thailand">
+      </figure>
+      <div class="body">
+        <h4>Singapore Malaysia Thailand</h4>
+        <p class="price">110,000/-</p>
+        <a class="btn" href="mon_morning_view&book.html">View &amp; Book Now</a>
+      </div>
+    </article>
+
+    <article class="tour-card" data-duration="5 days">
+      <figure>
+        <img src="images/images e.jpeg" alt="Malaysia & Singapore">
+      </figure>
+      <div class="body">
+        <h4>Malaysia &amp; Singapore</h4>
+        <p class="price">79,900/-</p>
+        <a class="btn" href="mon_morning_view&book.html">View &amp; Book Now</a>
+      </div>
+    </article>
+
+    <article class="tour-card" data-duration="5 days">
+      <figure>
+        <img src="images/images h.jpeg" alt="Bangkok & Pattaya">
+      </figure>
+      <div class="body">
+        <h4>Bangkok &amp; Pattaya</h4>
+        <p class="price">55,900/-</p>
+        <a class="btn" href="mon_morning_view&book.html">View &amp; Book Now</a>
+      </div>
+    </article>
+  </div>
+</div>
+
+<!-- ===== TOP OPERATORS ===== -->
+<div class="section-head">
+  <h2>Top Operators</h2>
+  <div class="section-cta"><a class="btn" href="mon_morning_branches_oparetors.html" target="_blank">View All Operators</a></div>
+</div>
+<div class="sec-wrap">
+  <div class="grid">
+    <article class="op-card">
+      <figure><img src="images/saosan.jpg" alt="Saoshan"></figure>
+      <div class="body"><h4>Saoshan</h4><p>Asia Specialist</p><a class="call-btn" href="tel:+8801700000001"><i class="fab fa-whatsapp"></i> Call</a></div>
+    </article>
+    <article class="op-card">
+      <figure><img src="images/sadia.jpg" alt="Sadia"></figure>
+      <div class="body"><h4>Sadia</h4><p>Europe Specialist</p><a class="call-btn" href="tel:+8801700000002"><i class="fab fa-whatsapp"></i> Call</a></div>
+    </article>
+    <article class="op-card">
+      <figure><img src="images/khusbu.jpg" alt="Khusbu"></figure>
+      <div class="body"><h4>Khusbu</h4><p>Middle East Specialist</p><a class="call-btn" href="tel:+8801700000003"><i class="fab fa-whatsapp"></i> Call</a></div>
+    </article>
+    <article class="op-card">
+      <figure><img src="images/jara.jpg" alt="Jara"></figure>
+      <div class="body"><h4>Jara</h4><p>First World Specialist</p><a class="call-btn" href="tel:+8801700000004"><i class="fab fa-whatsapp"></i> Call</a></div>
+    </article>
+  </div>
+</div>
+
+<!-- ===== OUR BRANCHES ===== -->
+<div class="section-head">
+  <h2>Our Branches</h2>
+  <div class="section-cta"><a class="btn" href="Branches.html" target="_blank">View All Branches</a></div>
+</div>
+<div class="sec-wrap">
+  <div class="grid">
+    <article class="branch-card">
+      <figure><img src="images/head.jpg" alt="Head Office"></figure>
+      <div class="body"><h4>Head Office</h4><p>House -43, Road-7, Block-G, Banani, Dhaka, Bangladesh.</p><a class="call-btn" href="tel:+8801884711107"><i class="fab fa-whatsapp"></i> Call</a></div>
+    </article>
+    <article class="branch-card">
+      <figure><img src="images/dhanmondi.jpg" alt="Dhanmondi Branch"></figure>
+      <div class="body"><h4>Dhanmondi Branch</h4><p>Sultana Tower, Level-7, 2 Mirpur Road, Kalabagan, Dhanmondi, Dhaka-1205.</p><a class="call-btn" href="tel:+8801884711107"><i class="fab fa-whatsapp"></i> Call</a></div>
+    </article>
+    <article class="branch-card">
+      <figure><img src="images/uttora.jpg" alt="Uttara Branch"></figure>
+      <div class="body"><h4>Uttara Branch</h4><p>Shareef Auckland Center, House-11, Level-7, Road-6, Sector-4, Jashim Uddin, Dhaka-1230.</p><a class="call-btn" href="tel:+8801884711107"><i class="fab fa-whatsapp"></i> Call</a></div>
+    </article>
+    </article>
+    <article class="branch-card">
+      <figure><img src="images/sylhet.jpg" alt="Sylhet"></figure>
+      <div class="body"><h4>Sylhet</h4><p>Milon Monjil, Rasus-4, East Mirabazar, Near all Countries VFS, Sylhet-3351.</p><a class="call-btn" href="tel:+8801884711107"><i class="fab fa-whatsapp"></i> Call</a></div>
+    </article>
+  
+  </div>
+</div>
+
+<!-- ===== FREE CONSULTATION ===== -->
+<div class="section-head">
+  <h2>Get Free Consultation</h2>
+  <div class="section-cta"></div>
+</div>
+<div class="sec-wrap">
+  <div class="consult" style="max-width:520px;margin:0 auto">
+    <input type="text" placeholder="Your Name" required style="height:40px;border:1px solid #d8d8d8;border-radius:8px;padding:0 .7rem;margin-bottom:10px;width:100%">
+    <input type="tel" placeholder="Phone Number" required style="height:40px;border:1px solid #d8d8d8;border-radius:8px;padding:0 .7rem;margin-bottom:10px;width:100%">
+    <button class="btn">Request Callback</button>
+  </div>
+</div>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-wrap">
+    <div class="fgrid">
+      <div class="fcol">
+        <h3>Newsletter</h3>
+        <form onsubmit="return false;" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+          <input style="height:38px;border:1px solid #d9d9d9;border-radius:8px;padding:0 .7rem;min-width:220px" type="email" placeholder="Enter your email">
+          <button class="btn">Subscribe</button>
+        </form>
+      </div>
+      <div class="fcol">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="tours.html">Tours</a></li>
+          <li><a href="operators.html">Operators</a></li>
+          <li><a href="branches.html">Branches</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="fcol">
+        <h3>Information</h3>
+        <ul>
+          <li><a href="#">Help</a></li>
+          <li><a href="#">Privacy</a></li>
+          <li><a href="#">Terms</a></li>
+        </ul>
+      </div>
+      <div class="fcol">
+        <h3>Follow Us</h3>
+        <div class="footer-social">
+          <a href="https://facebook.com/akashbariholidays" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://youtube.com/@akashbariholidays" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          <a href="https://instagram.com/akashbariholidays" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="https://linkedin.com/company/akashbariholidays" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="copy">© 2025 Akashbari Holidays</div>
+  </div>
+</footer>
+
+<script>
+  // Background slider (auto-rotate)
+  (function(){
+    let i=0; const s=[...document.querySelectorAll('.bslide')];
+    function tick(){ s.forEach((el,ix)=>el.classList.toggle('active',ix===i)); i=(i+1)%s.length; setTimeout(tick,5000); }
+    if(s.length){ tick(); }
+  })();
+
+  // Sync hero pills from first Trending card
+  function updateHero(name,dur,price,href){
+    document.getElementById('hv-name').textContent=name||'Featured Package';
+    document.getElementById('hv-duration').textContent=dur||'—';
+    document.getElementById('hv-price').textContent=price||'—';
+    const wa='8801884711107';
+    const msg=`Hi, I'm interested in "${name}" (${dur}, ${price}). Please call me.`;
+    document.getElementById('hv-wa').href=`https://wa.me/${wa}?text=${encodeURIComponent(msg)}`;
+    document.getElementById('hv-call').href=`tel:+${wa}`;
+    if(href) document.getElementById('hv-browse').href=href;
+  }
+  (function(){
+    const card=document.querySelector('#trending .tour-card');
+    if(!card) return;
+    const name=card.querySelector('h4')?.textContent.trim()||'';
+    const price=card.querySelector('.price')?.textContent.trim()||'';
+    const dur=card.dataset.duration||'';
+    const href=card.querySelector('.body .btn')?.href||'tours.html';
+    updateHero(name,dur,price,href);
+  })();
+</script>
+</body>
+</html>

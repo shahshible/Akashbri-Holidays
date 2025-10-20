@@ -1,0 +1,83 @@
+<img class="bg-img show" src="images/hero-<slug-of-filename>.jpg" alt="">
+
+<section class="page-hero" data-hero="Attraction Asia">
+
+<script>
+  (function(){
+    try{
+      var hero = document.querySelector('.page-hero');
+      if(!hero) return;
+      // Create two layers for crossfade
+      var a = document.createElement('div'); a.className = 'bg-layer show';
+      var b = document.createElement('div'); b.className = 'bg-layer';
+      hero.prepend(b); hero.prepend(a);
+      var img = document.createElement('img');
+      img.className = 'bg-img show';
+      img.src = 'images/fu';
+       img.src = 'images/lankawi.jpg';
+        img.src = 'images/mount.jpg';
+      img.alt = '';
+      hero.appendChild(img);
+      var imgs = ['images/beach.jpg', 'images/chinatown.jpg', 'images/phu.jpg'];
+      var idx = 0;
+      function setBg(el, url){ el.style.backgroundImage = 'url("'+url+'")'; }
+      setBg(a, imgs[0]);
+
+      setInterval(function(){
+        idx = (idx + 1) % imgs.length;
+        setBg(b, imgs[idx]);
+        // crossfade
+        b.classList.add('show');
+        a.classList.remove('show');
+        // swap refs
+        var tmp = a; a = b; b = tmp;
+      }, 4500);
+    }catch(e){}
+  })();
+</script>
+
+  <div class="wrap">
+    <div class="copy">
+      <img class="bg-img show" src="images/.jpg" alt="Fushimi">
+
+      <span class="eyebrow">Attraction Asia</span>
+      <h1>Akashbari Holidays — Attraction Asia</h1>
+      <p class="subcopy">Explore curated experiences, compare options, and plan with confidence.</p>
+    
+    </div>
+
+    <div class="hero-media" style="background-image:url('images/Coral Reefs (Snorkeling).jpg');"></div>
+  </div>
+</section>
+
+attraction first 
+
+
+
+<script>
+  (function(){
+    try{
+      var hero = document.querySelector('.page-hero');
+      if(!hero) return;
+      // Create two layers for crossfade
+      var a = document.createElement('div'); a.className = 'bg-layer show';
+      var b = document.createElement('div'); b.className = 'bg-layer';
+      hero.prepend(b); hero.prepend(a);
+
+      var imgs = ['https://source.unsplash.com/1600x900/?europe,travel', 'https://source.unsplash.com/1600x900/?london,skyline', 'https://source.unsplash.com/1600x900/?switzerland,alps'];
+      var idx = 0;
+      function setBg(el, url){ el.style.backgroundImage = 'url("'+url+'")'; }
+      setBg(a, imgs[0]);
+
+      setInterval(function(){
+        idx = (idx + 1) % imgs.length;
+        setBg(b, imgs[idx]);
+        // crossfade
+        b.classList.add('show');
+        a.classList.remove('show');
+        // swap refs
+        var tmp = a; a = b; b = tmp;
+      }, 4500);
+    }catch(e){}
+  })();
+</script>
